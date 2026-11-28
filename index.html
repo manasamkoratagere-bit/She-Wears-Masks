@@ -829,11 +829,16 @@ function buildGuardianScreen(scene, key) {
     scene.appendChild(img);
     return img;
   }
+  if (!setup.cloudsMove) {
+    /* Still clouds: show the guardian's original painting as one picture (no seams) */
+    add("images/screen-" + g.key + ".jpg", "bg", g.name + ", a masked Servant of the Mother, among the clouds");
+    return g;
+  }
   add("images/gs-back.jpg", "bg", "A pale lavender sky with a cream sun behind swirling clouds");
   add("images/gs-" + g.key + ".png", "gs-figure", g.name + ", a masked Servant of the Mother, among the clouds");
   var clouds = setup.clouds.map(function (c) { var el = add(c.src, "cloud"); el._dir = c.dir; return el; });
   add("images/gs-" + g.key + "-front.png", "gs-front");
-  if (setup.cloudsMove) setup.gsapLoaded.then(function () { floatClouds(clouds); });
+  setup.gsapLoaded.then(function () { floatClouds(clouds); });
   return g;
 }
 
