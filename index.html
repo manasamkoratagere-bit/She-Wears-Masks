@@ -500,7 +500,20 @@ body, #story, #passages, .passage { background: transparent !important; }
   outline: none;
 }
 .dialogue .answer-form .answer:focus { box-shadow: 0 0 0 3px rgba(61, 28, 58, 0.25); }
-.dialogue .answer-form .answer::placeholder { color: #8a7385; font-style: italic; }</style><script role="script" id="twine-user-script" type="text/twine-javascript">/* Hide SugarCube's left sidebar so the landing page is full-screen */
+.dialogue .answer-form .answer::placeholder { color: #8a7385; font-style: italic; }
+
+/* Kiriya's short exclamation in the sky - sits at the top so the guardian stays visible */
+.dialogue.cry {
+  top: 4vh; bottom: auto;
+  left: 0; right: 0; margin: 0 auto;   /* centred without transform, so the animation can't shift it */
+  transform: none; width: fit-content;
+  min-width: 12em; max-width: min(80vw, 30em);
+  min-height: 0;
+  padding: 1.1em 1.8em 0.9em;
+  text-align: center;
+  cursor: default;
+}
+.dialogue.cry .text { min-height: 0; font-style: italic; }</style><script role="script" id="twine-user-script" type="text/twine-javascript">/* Hide SugarCube's left sidebar so the landing page is full-screen */
 UIBar.destroy();
 
 /* No "Back" history needed on the landing page */
@@ -667,7 +680,7 @@ $(document).on(":passagedisplay", function () {
    The ORDER of this list is the order they appear in.
    ===================================================================== */
 setup.guardians = [
-  { key: "ram",     name: "The Ram",     box: [1434, 735, 1651, 994] },
+  { key: "ram",     name: "The Ram",     box: [1434, 735, 1651, 994], cry: "The Ram Lord!" },
   { key: "tiger",   name: "The Tiger",   box: [ 814, 647,  973, 831] },
   { key: "dolphin", name: "The Dolphin", box: [ 175, 645,  402, 992] },
   { key: "eagle",   name: "The Eagle",   box: [1296, 240, 1464, 601] },
@@ -738,11 +751,28 @@ function runSky(scene) {
       if (next) {
         gsap.fromTo(next._img, { opacity: 0, scale: 0.85 },
           { opacity: 1, scale: 1, duration: 1.8, ease: "power2.out",
-            onComplete: function () { next._img.classList.add("glow"); scene.classList.add("revealed"); } });
+            onComplete: function () {
+              next._img.classList.add("glow"); scene.classList.add("revealed");
+              if (next.cry) kiriyaCries(next.cry);    /* e.g. "The Ram Lord!" */
+            } });
       } else {
         showEye();
       }
     });
+  }
+
+  /* A short line from Kiriya in a small box at the top (so it doesn't cover the guardian) */
+  function kiriyaCries(line) {
+    var box = document.createElement("div");
+    box.className = "dialogue cry";
+    box.innerHTML = '<span class="speaker">Kiriya</span><p class="text" aria-live="polite"></p>';
+    document.getElementById("passages").appendChild(box);
+    var t = box.querySelector(".text"), n = 0;
+    /* it fades away after a few seconds so the sun shows again */
+    gsap.timeline()
+      .fromTo(box, { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.6 })
+      .to(box, { opacity: 0, y: -10, duration: 0.8, delay: 3.5, onComplete: function () { box.remove(); } });
+    var iv = setInterval(function () { t.textContent = line.slice(0, ++n); if (n >= line.length) clearInterval(iv); }, 45);
   }
 
   function showEye() {
@@ -780,6 +810,9 @@ function runSky(scene) {
    ->  gs-cloud1..5.png (clouds, moving)  ->  gs-<key>-front.png
    (the bits of the guardian drawn in front of the clouds: knees, hands)
    ===================================================================== */
+/* Cloud drift on the guardian screens: true = on, false = off */
+setup.cloudsMove = false;
+
 setup.clouds = [            /* dir: -1 = only rise (touches top edge), 1 = only sink (touches bottom), 0 = both */
   { src: "images/gs-cloud1.png", dir: -1 },
   { src: "images/gs-cloud2.png", dir:  1 },
@@ -800,7 +833,7 @@ function buildGuardianScreen(scene, key) {
   add("images/gs-" + g.key + ".png", "gs-figure", g.name + ", a masked Servant of the Mother, among the clouds");
   var clouds = setup.clouds.map(function (c) { var el = add(c.src, "cloud"); el._dir = c.dir; return el; });
   add("images/gs-" + g.key + "-front.png", "gs-front");
-  setup.gsapLoaded.then(function () { floatClouds(clouds); });
+  if (setup.cloudsMove) setup.gsapLoaded.then(function () { floatClouds(clouds); });
   return g;
 }
 
@@ -1091,7 +1124,7 @@ function runRiddle(scene) {
   async function play() {
     await type(intro);
     await waitClick();
-    var yes = await choose([["Yes", true], ["No", false]]);
+    var yes = await choose([[intro.dataset.yes || "Yes", true], [intro.dataset.no || "No", false]]);
     if (!yes) { Engine.play("Start"); return; }
 
     await type(question);
@@ -1177,7 +1210,7 @@ function runRiddle(scene) {
 &lt;/div&gt;
 
 &lt;div class=&quot;script&quot;&gt;
-  &lt;p&gt;It has been three weeks since the land has run dry.&lt;/p&gt;
+  &lt;p&gt;It has been 3 weeks since the land has run dry.&lt;/p&gt;
   &lt;p&gt;I have three days of food. Hardly any water.&lt;/p&gt;
 &lt;/div&gt;
 
@@ -1213,14 +1246,15 @@ function runRiddle(scene) {
   RIDDLE SCRIPT - copy this whole passage for the other guardians.
   data-key     = the guardian&#39;s key in the sky (ram, tiger, dolphin, eagle, bull, dog)
   data-answers = accepted answers, separated by | (capitals and &quot;a&quot;/&quot;the&quot; don&#39;t matter)
+  data-yes / data-no on the intro = the two button labels.
   Exactly one intro, one question, one right, and one wrong line per try.
 --&gt;
 &lt;div class=&quot;riddle&quot; data-key=&quot;ram&quot; data-answers=&quot;parrot|parrots&quot;&gt;
-  &lt;p class=&quot;intro&quot;&gt;Oh, Kiriya. Answer my question, and I will help you. Do not answer, and I will send you back to your fate.&lt;/p&gt;
+  &lt;p class=&quot;intro&quot; data-yes=&quot;As you say, Lord&quot; data-no=&quot;No, Sire&quot;&gt;Oh, Kiriya. Answer my question, and I will help you. Do not answer, and I will send you back to your fate.&lt;/p&gt;
   &lt;p class=&quot;question&quot;&gt;No betel leaf, no lime paste, no color, yet the lips are red; no rain, no cost, yet the body is green.&lt;/p&gt;
   &lt;p class=&quot;right&quot;&gt;My son, you are correct. I shall grow the jasmine flowers to adorn the Mother. Find my brothers, and they too shall bless the land with her Grace.&lt;/p&gt;
-  &lt;p class=&quot;wrong&quot;&gt;You are incorrect. I will give you 2 more tries.&lt;/p&gt;
-  &lt;p class=&quot;wrong&quot;&gt;You are incorrect. I will give you 1 more try.&lt;/p&gt;
+  &lt;p class=&quot;wrong&quot;&gt;You are incorrect. I will give you two more tries.&lt;/p&gt;
+  &lt;p class=&quot;wrong&quot;&gt;You are incorrect. I will give you one more try.&lt;/p&gt;
   &lt;p class=&quot;wrong&quot;&gt;You are incorrect. Return to your fate, child. Your head is clouded. Be at Peace.&lt;/p&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="7" name="The Goddess" tags="" position="850,100" size="100,100">&lt;div class=&quot;placeholder&quot;&gt;
 &#39;&#39;The Goddess — coming soon&#39;&#39;
