@@ -330,7 +330,28 @@ body, #story, #passages, .passage { background: transparent !important; }
   transition: transform 0.2s ease, background 0.2s ease;
 }
 .dialogue .choices a:hover,
-.dialogue .choices a:focus-visible { transform: scale(1.05); background: #5a2b55; }</style><script role="script" id="twine-user-script" type="text/twine-javascript">/* Hide SugarCube's left sidebar so the landing page is full-screen */
+.dialogue .choices a:focus-visible { transform: scale(1.05); background: #5a2b55; }
+
+/* ===== Music on/off button ===== */
+#mute {
+  position: fixed;
+  top: 14px; right: 14px;
+  z-index: 100;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 2px solid #3d1c3a;
+  background: rgba(239, 229, 202, 0.92);
+  color: #3d1c3a;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(30, 12, 28, 0.35);
+}
+#mute:hover { transform: scale(1.08); }
+#mute.off { opacity: 0.55; text-decoration: line-through; }
+
+/* Kiriya's upper body: breathes from his hands/hips (set in % of the 1920x1080 art) */
+.scene .breathe { transform-origin: 47.4% 57.4%; will-change: transform; }</style><script role="script" id="twine-user-script" type="text/twine-javascript">/* Hide SugarCube's left sidebar so the landing page is full-screen */
 UIBar.destroy();
 
 /* No "Back" history needed on the landing page */
@@ -371,12 +392,19 @@ function runDialogue(scene) {
   var typing  = null;
   var full    = "";
   var audio   = null;
+  var breath  = null;   /* GSAP breathing animation, if the scene has one */
 
   function showLine(i) {
     var line = lines[i];
     full = line.textContent.trim();
     box.classList.remove("ready");
     textEl.textContent = "";
+
+    /* Breathing speed: <p data-breath="fast"> makes Kiriya breathe harder */
+    if (breath) {
+      var fast = line.dataset.breath === "fast";
+      gsap.to(breath, { timeScale: fast ? 2.2 : 1, duration: 1.2 });
+    }
 
     /* Voice-over hook: add data-audio="audio/xyz.mp3" to a line later */
     if (audio) { audio.pause(); audio = null; }
@@ -424,6 +452,15 @@ function runDialogue(scene) {
 
   /* GSAP: picture fades in, box slides up, then the first line starts */
   setup.gsapLoaded.then(function () {
+    /* Chest heaving: any .breathe layer gently rises and settles, forever */
+    var chest = scene.querySelector(".breathe");
+    if (chest) {
+      breath = gsap.to(chest, {
+        scaleY: 1.025, scaleX: 1.008,
+        duration: 1.5, ease: "sine.inOut",
+        yoyo: true, repeat: -1
+      });
+    }
     gsap.timeline()
       .fromTo(scene, { opacity: 0 }, { opacity: 1, duration: 1 })
       .fromTo(box, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, "-=0.3")
@@ -451,7 +488,21 @@ $(document).on(":passagedisplay", function (ev) {
         console.error("GSAP failed to load — page shows without animation.", err);
       });
   }
-});</script><tw-passagedata pid="1" name="StoryInit" tags="" position="100,100" size="100,100">&lt;&lt;set $voiceover to false&gt;&gt;</tw-passagedata><tw-passagedata pid="2" name="Start" tags="nobr" position="225,100" size="100,100">&lt;div id=&quot;landing&quot;&gt;
+});
+
+/* ===== Music on/off button (top-right corner, on every page) ===== */
+$(document).on(":passagedisplay", function () {
+  if (document.getElementById("mute")) return;   /* only make it once */
+  $('<button id="mute" type="button" aria-label="Turn music off">♪</button>')
+    .appendTo("body")
+    .on("click", function () {
+      var muted = !SimpleAudio.mute();
+      SimpleAudio.mute(muted);
+      $(this).toggleClass("off", muted)
+             .attr("aria-label", muted ? "Turn music on" : "Turn music off");
+    });
+});</script><tw-passagedata pid="1" name="StoryInit" tags="" position="100,100" size="100,100">&lt;&lt;set $voiceover to false&gt;&gt;
+&lt;&lt;cacheaudio &quot;bgm&quot; &quot;audio/bgm.mp3&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="2" name="Start" tags="nobr" position="225,100" size="100,100">&lt;div id=&quot;landing&quot;&gt;
   &lt;img class=&quot;layer bg&quot; src=&quot;images/landing.jpg&quot; alt=&quot;She Wears Masks: a pale masked figure standing in a misty forest&quot;&gt;
   &lt;img class=&quot;layer title&quot; src=&quot;images/title.svg&quot; alt=&quot;&quot;&gt;
 
@@ -466,8 +517,11 @@ $(document).on(":passagedisplay", function (ev) {
     &lt;img class=&quot;icon&quot;   src=&quot;images/voice-icon.png&quot;   alt=&quot;&quot;&gt;
     &lt;span class=&quot;label&quot;&gt;Play with voice-over&lt;/span&gt;
   &lt;/a&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="3" name="Chapter 1" tags="nobr" position="350,100" size="100,100">&lt;div class=&quot;scene&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="3" name="Chapter 1" tags="nobr" position="350,100" size="100,100">&lt;&lt;audio &quot;bgm&quot; volume 0.35 loop play&gt;&gt;
+&lt;div class=&quot;scene&quot;&gt;
   &lt;img class=&quot;layer bg&quot; src=&quot;images/ch1-drought.jpg&quot; alt=&quot;Kiriya, wearing a yellow one-eyed mask, stands alone on dry, cracked land between bare trees&quot;&gt;
+  &lt;img class=&quot;layer breathe&quot; src=&quot;images/ch1-kiriya-top.png&quot; alt=&quot;&quot;&gt;
+  &lt;img class=&quot;layer&quot; src=&quot;images/ch1-skirt.png&quot; alt=&quot;&quot;&gt;
 &lt;/div&gt;
 
 &lt;div class=&quot;dialogue&quot; role=&quot;button&quot; tabindex=&quot;0&quot; aria-label=&quot;Next line&quot;&gt;
@@ -486,10 +540,10 @@ $(document).on(":passagedisplay", function (ev) {
   &lt;p&gt;My people have left this land.&lt;/p&gt;
   &lt;p&gt;Yet, I remain the fool I am.&lt;/p&gt;
   &lt;p&gt;But this fool would like to pass with the land that loved him.&lt;/p&gt;
-  &lt;p&gt;…I&#39;m scared to leave my land. I don&#39;t want to leave my Mother.&lt;/p&gt;
-  &lt;p&gt;…I&#39;m so scared.&lt;/p&gt;
-  &lt;p&gt;All I do is pray. Neither her Servants nor She answers. Maybe I shall pass before the land. Will She punish me in death for being a fool? I do not know. I am scared…very scared.&lt;/p&gt;
-  &lt;p&gt;Oh, Servants, show yourself! Please! Mother of All! Grant me guidance? Must I die? Must I live? Why? Your son is scared, lost and cannot live or die.&lt;/p&gt;
+  &lt;p data-breath=&quot;fast&quot;&gt;…I&#39;m scared to leave my land. I don&#39;t want to leave my Mother.&lt;/p&gt;
+  &lt;p data-breath=&quot;fast&quot;&gt;…I&#39;m so scared.&lt;/p&gt;
+  &lt;p data-breath=&quot;fast&quot;&gt;All I do is pray. Neither her Servants nor She answers. Maybe I shall pass before the land. Will She punish me in death for being a fool? I do not know. I am scared…very scared.&lt;/p&gt;
+  &lt;p data-breath=&quot;fast&quot;&gt;Oh, Servants, show yourself! Please! Mother of All! Grant me guidance? Must I die? Must I live? Why? Your son is scared, lost and cannot live or die.&lt;/p&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="4" name="The Sky" tags="" position="475,100" size="100,100">&lt;div class=&quot;placeholder&quot;&gt;
 &#39;&#39;The Sky — coming soon&#39;&#39;
 
