@@ -257,7 +257,7 @@ body, #story, #passages, .passage { background: transparent !important; }
 /* =====================================================================
    STORY SCENES (Chapter 1 and later):  picture + dialogue box
    ===================================================================== */
-.scene { cursor: pointer; }
+.scene { cursor: pointer; overflow: hidden; }   /* hidden: drifting clouds never spill past the picture */
 .scene .layer {
   position: absolute; inset: 0; width: 100%; height: 100%;
   pointer-events: none; user-select: none;
@@ -351,7 +351,156 @@ body, #story, #passages, .passage { background: transparent !important; }
 #mute.off { opacity: 0.55; text-decoration: line-through; }
 
 /* Kiriya's upper body: breathes from his hands/hips (set in % of the 1920x1080 art) */
-.scene .breathe { transform-origin: 47.4% 57.4%; will-change: transform; }</style><script role="script" id="twine-user-script" type="text/twine-javascript">/* Hide SugarCube's left sidebar so the landing page is full-screen */
+.scene .breathe { transform-origin: 47.4% 57.4%; will-change: transform; }
+
+/* =====================================================================
+   THE SKY
+   ===================================================================== */
+.sky-hidden { opacity: 0; }
+
+/* Guardians: invisible click areas sit over the art; JS places them */
+.g-link {
+  position: absolute;
+  z-index: 3;
+  border-radius: 40%;
+  cursor: pointer;
+  pointer-events: none;            /* clickable only once revealed */
+}
+.scene.revealed .g-link, .guardian-screen .g-link { pointer-events: auto; }
+.scene .layer.guardian, .scene .layer.sky-eye { transition: scale 0.35s ease; }
+.scene .layer.guardian.hover, .scene .layer.sky-eye.hover { scale: 1.08; }
+.scene .layer.guardian.glow { animation: guardianGlow 2.6s ease-in-out infinite; }
+@keyframes guardianGlow {
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(255, 240, 200, 0)); }
+  50%      { filter: drop-shadow(0 0 1vw rgba(255, 240, 200, 0.95)); }
+}
+
+/* "Close your eyes" overlay */
+.ritual {
+  position: fixed; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1.2em;
+  z-index: 50;
+  pointer-events: none;
+  text-align: center;
+  font-family: "EB Garamond", Georgia, serif;
+}
+.ritual > * { pointer-events: auto; }
+.ritual-card {
+  max-width: min(90vw, 34em);
+  padding: 1.4em 1.8em;
+  font-size: clamp(16px, 1vw + 0.9vh, 24px);
+  line-height: 1.45;
+  color: #3d1c3a;
+  background: rgba(239, 229, 202, 0.95);
+  border: 3px solid #3d1c3a;
+  border-radius: 14px;
+  box-shadow: 0 6px 24px rgba(30, 12, 28, 0.45);
+}
+.ritual-card p { margin: 0 0 1em; }
+.ritual-buttons { display: flex; gap: 0.8em; justify-content: center; flex-wrap: wrap; }
+.ritual-buttons button {
+  font: inherit; font-style: italic;
+  padding: 0.3em 1.1em;
+  border-radius: 999px;
+  border: 2px solid #3d1c3a;
+  cursor: pointer;
+  color: #efe5ca; background: #3d1c3a;
+}
+.ritual-buttons .no-cam { color: #3d1c3a; background: transparent; }
+.ritual-buttons button:hover, .ritual-buttons button:focus-visible { transform: scale(1.05); }
+.ritual-text {
+  margin: 0;
+  font-style: italic;
+  font-size: clamp(36px, 5vw, 84px);
+  color: #efe5ca;
+  text-shadow: 0 2px 14px rgba(61, 28, 58, 0.9);
+}
+.ritual-hint {
+  margin: 0;
+  font-size: clamp(15px, 0.9vw + 0.8vh, 22px);
+  color: #efe5ca;
+  text-shadow: 0 1px 8px rgba(61, 28, 58, 0.95);
+}
+.blackout {
+  position: fixed; inset: 0;
+  background: #140a12;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 40;
+}
+/* Small mirrored camera preview, so readers know the camera is on */
+.cam-preview {
+  position: fixed; left: 16px; bottom: 16px;
+  width: 110px; height: 110px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #efe5ca;
+  transform: scaleX(-1);
+  z-index: 60;
+  box-shadow: 0 2px 10px rgba(30, 12, 28, 0.5);
+}
+
+/* =====================================================================
+   GUARDIAN CLOSE-UP
+   ===================================================================== */
+.guardian-screen { cursor: pointer; }
+.guardian-name {
+  position: absolute;
+  top: 5%; left: 50%;
+  transform: translateX(-50%);
+  padding: 0.15em 1.1em 0.2em;
+  font-family: "EB Garamond", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  font-size: clamp(18px, 2.2vw, 36px);
+  color: #efe5ca;
+  background: #3d1c3a;
+  border-radius: 999px;
+  z-index: 4;
+}
+.guardian-hint {
+  position: fixed;
+  bottom: 3vh; left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  font-family: "EB Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(14px, 1vw + 0.6vh, 20px);
+  color: #efe5ca;
+  text-shadow: 0 1px 8px rgba(61, 28, 58, 0.95);
+  text-align: center;
+}
+
+/* =====================================================================
+   RIDDLE SCENES
+   ===================================================================== */
+.riddle { display: none; }
+.riddle-controls { display: flex; gap: 0.8em; flex-wrap: wrap; margin-top: 0.5em; }
+.riddle-controls:empty { display: none; }
+.riddle-controls button {
+  font: inherit; font-style: italic;
+  padding: 0.25em 1.2em;
+  border-radius: 999px;
+  border: 2px solid #3d1c3a;
+  color: #efe5ca; background: #3d1c3a;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.riddle-controls button:hover, .riddle-controls button:focus-visible { transform: scale(1.05); background: #5a2b55; }
+.answer-form { display: flex; gap: 0.6em; flex-wrap: wrap; width: 100%; }
+.dialogue .answer-form .answer {      /* !important beats SugarCube's dark default input style */
+  flex: 1 1 12em;
+  font: inherit;
+  padding: 0.25em 0.8em;
+  color: #3d1c3a !important;
+  background: #fbf6e8 !important;
+  border: 2px solid #3d1c3a !important;
+  border-radius: 999px;
+  outline: none;
+}
+.dialogue .answer-form .answer:focus { box-shadow: 0 0 0 3px rgba(61, 28, 58, 0.25); }
+.dialogue .answer-form .answer::placeholder { color: #8a7385; font-style: italic; }</style><script role="script" id="twine-user-script" type="text/twine-javascript">/* Hide SugarCube's left sidebar so the landing page is full-screen */
 UIBar.destroy();
 
 /* No "Back" history needed on the landing page */
@@ -428,6 +577,7 @@ function runDialogue(scene) {
     textEl.textContent = full;
     if (index >= lines.length - 1) {
       box.classList.add("done");               /* show the choices */
+      scene.dispatchEvent(new CustomEvent("dialoguedone"));  /* lets a scene do something after the last line */
       var first = box.querySelector(".choices a");
       if (first) first.focus({ preventScroll: true });
     } else {
@@ -471,6 +621,10 @@ function runDialogue(scene) {
 /* Run the animation every time the Start passage is shown
    (including when the reader comes back after The End) */
 $(document).on(":passagedisplay", function (ev) {
+  /* Guardian riddle screens: <div class="scene" data-guardian="ram"> */
+  var gs = document.querySelector("#passages .scene[data-guardian]");
+  if (gs) buildGuardianScreen(gs, gs.dataset.guardian);
+
   /* Blurred backdrop = the current picture */
   var bg = document.querySelector("#passages .layer.bg");
   if (bg) document.body.style.setProperty("--backdrop", 'url("' + bg.getAttribute("src") + '")');
@@ -479,7 +633,10 @@ $(document).on(":passagedisplay", function (ev) {
   $(document).off("keydown.dialogue");
 
   var scene = document.querySelector("#passages .scene");
-  if (scene) runDialogue(scene);
+  if (scene && scene.classList.contains("riddle-scene")) runRiddle(scene);
+  else if (scene && document.querySelector("#passages .dialogue")) runDialogue(scene);
+  if (scene && scene.classList.contains("sky")) runSky(scene);
+  if (scene && scene.classList.contains("guardian-screen")) runGuardian(scene);
 
   if (ev.passage.title === "Start") {
     setup.gsapLoaded
@@ -501,7 +658,469 @@ $(document).on(":passagedisplay", function () {
       $(this).toggleClass("off", muted)
              .attr("aria-label", muted ? "Turn music on" : "Turn music off");
     });
-});</script><tw-passagedata pid="1" name="StoryInit" tags="" position="100,100" size="100,100">&lt;&lt;set $voiceover to false&gt;&gt;
+});
+
+/* =====================================================================
+   THE SKY - the six guardians and the eye
+   Each guardian is a full-size 1920x1080 PNG cut from the finished sky.
+   box = [left, top, right, bottom] in pixels of the 1920x1080 artwork.
+   The ORDER of this list is the order they appear in.
+   ===================================================================== */
+setup.guardians = [
+  { key: "ram",     name: "The Ram",     box: [1434, 735, 1651, 994] },
+  { key: "tiger",   name: "The Tiger",   box: [ 814, 647,  973, 831] },
+  { key: "dolphin", name: "The Dolphin", box: [ 175, 645,  402, 992] },
+  { key: "eagle",   name: "The Eagle",   box: [1296, 240, 1464, 601] },
+  { key: "bull",    name: "The Bull",    box: [  63, 491,  185, 756] },
+  { key: "dog",     name: "The Dog",     box: [1517,  58, 1636, 225] }
+];
+/* The eye on the sun (3 frames for blinking). Swap in your blink frames here. */
+setup.eye = {
+  box: [900, 20, 1068, 175],
+  frames: { open: "images/sky-eye-open.png", mid: "images/sky-eye-mid.png", closed: "images/sky-eye-closed.png" }
+};
+
+/* helpers: turn a pixel box into % positions on the 16:9 stage */
+function pct(box) {
+  return {
+    left: box[0] / 19.2, top: box[1] / 10.8,
+    width: (box[2] - box[0]) / 19.2, height: (box[3] - box[1]) / 10.8,
+    cx: (box[0] + box[2]) / 2 / 19.2, cy: (box[1] + box[3]) / 2 / 10.8
+  };
+}
+
+function runSky(scene) {
+  var beaten = State.variables.beaten || [];
+  var next = setup.guardians.find(function (g) { return beaten.indexOf(g.key) === -1; });
+
+  /* Build one layer + one invisible click area per guardian */
+  setup.guardians.forEach(function (g) {
+    var p = pct(g.box);
+    var img = document.createElement("img");
+    img.className = "layer guardian";
+    img.src = "images/guardian-" + g.key + ".png";
+    img.alt = g.name;
+    img.style.transformOrigin = p.cx + "% " + p.cy + "%";
+    img.style.opacity = beaten.indexOf(g.key) > -1 ? 1 : 0;   /* beaten ones stay in the sky */
+    scene.appendChild(img);
+    g._img = img;
+
+    if (next && g.key === next.key) {
+      var link = document.createElement("a");
+      link.className = "g-link";
+      link.setAttribute("aria-label", g.name);
+      link.tabIndex = 0;
+      Object.assign(link.style, { left: p.left + "%", top: p.top + "%", width: p.width + "%", height: p.height + "%" });
+      link.addEventListener("mouseenter", function () { img.classList.add("hover"); });
+      link.addEventListener("mouseleave", function () { img.classList.remove("hover"); });
+      /* use the guardian's own passage (e.g. "The Ram") if it exists, else the generic close-up */
+      var go = function () { State.variables.current = g.key; Engine.play(Story.has(g.name) ? g.name : "Guardian"); };
+      link.addEventListener("click", go);
+      link.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+      scene.appendChild(link);
+    }
+  });
+
+  /* The eye (only after all six are beaten) */
+  var eyeP = pct(setup.eye.box);
+  var eye = document.createElement("img");
+  eye.className = "layer sky-eye";
+  eye.src = setup.eye.frames.open;
+  eye.alt = "An eye opens in the sun";
+  eye.style.opacity = 0;
+  eye.style.transformOrigin = eyeP.cx + "% " + eyeP.cy + "%";
+  scene.appendChild(eye);
+  /* preload the blink frames */
+  Object.keys(setup.eye.frames).forEach(function (k) { new Image().src = setup.eye.frames[k]; });
+
+  function revealNext() {
+    setup.gsapLoaded.then(function () {
+      if (next) {
+        gsap.fromTo(next._img, { opacity: 0, scale: 0.85 },
+          { opacity: 1, scale: 1, duration: 1.8, ease: "power2.out",
+            onComplete: function () { next._img.classList.add("glow"); scene.classList.add("revealed"); } });
+      } else {
+        showEye();
+      }
+    });
+  }
+
+  function showEye() {
+    gsap.fromTo(eye, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 1.6, ease: "back.out(1.6)" });
+    var link = document.createElement("a");
+    link.className = "g-link eye-link";
+    link.setAttribute("aria-label", "The eye in the sun");
+    link.tabIndex = 0;
+    Object.assign(link.style, { left: eyeP.left + "%", top: eyeP.top + "%", width: eyeP.width + "%", height: eyeP.height + "%" });
+    link.addEventListener("click", function () { Engine.play("The Goddess"); });
+    link.addEventListener("mouseenter", function () { eye.classList.add("hover"); });
+    link.addEventListener("mouseleave", function () { eye.classList.remove("hover"); });
+    scene.appendChild(link);
+    scene.classList.add("revealed");
+    /* blink: open -> mid -> closed -> mid -> open, every 2.5-5 seconds */
+    var f = setup.eye.frames;
+    (function blink() {
+      if (!document.body.contains(eye)) return;     /* left the passage */
+      var seq = [f.mid, f.closed, f.mid, f.open], i = 0;
+      (function step() {
+        eye.src = seq[i++];
+        if (i < seq.length) setTimeout(step, 70);
+      })();
+      setTimeout(blink, 2500 + Math.random() * 2500);
+    })();
+  }
+
+  if (document.querySelector(".ritual")) runSkyRitual(scene, revealNext);   /* first visit */
+  else setTimeout(revealNext, 600);                                         /* coming back after a guardian */
+}
+
+/* =====================================================================
+   GUARDIAN SCREENS - built from layers so the clouds can drift:
+   gs-back.jpg (sky + sun)  ->  gs-<key>.png (guardian)
+   ->  gs-cloud1..5.png (clouds, moving)  ->  gs-<key>-front.png
+   (the bits of the guardian drawn in front of the clouds: knees, hands)
+   ===================================================================== */
+setup.clouds = [            /* dir: -1 = only rise (touches top edge), 1 = only sink (touches bottom), 0 = both */
+  { src: "images/gs-cloud1.png", dir: -1 },
+  { src: "images/gs-cloud2.png", dir:  1 },
+  { src: "images/gs-cloud3.png", dir:  1 },
+  { src: "images/gs-cloud4.png", dir:  0 },
+  { src: "images/gs-cloud5.png", dir:  0 }
+];
+
+function buildGuardianScreen(scene, key) {
+  var g = setup.guardians.find(function (x) { return x.key === key; }) || setup.guardians[0];
+  function add(src, cls, alt) {
+    var img = document.createElement("img");
+    img.className = "layer " + cls; img.src = src; img.alt = alt || "";
+    scene.appendChild(img);
+    return img;
+  }
+  add("images/gs-back.jpg", "bg", "A pale lavender sky with a cream sun behind swirling clouds");
+  add("images/gs-" + g.key + ".png", "gs-figure", g.name + ", a masked Servant of the Mother, among the clouds");
+  var clouds = setup.clouds.map(function (c) { var el = add(c.src, "cloud"); el._dir = c.dir; return el; });
+  add("images/gs-" + g.key + "-front.png", "gs-front");
+  setup.gsapLoaded.then(function () { floatClouds(clouds); });
+  return g;
+}
+
+/* Subtle, slow up-and-down drift. 0.6% of the picture height = about 6px at 1080p */
+function floatClouds(clouds) {
+  var AMP = 0.6;
+  clouds.forEach(function (el, i) {
+    var lo = el._dir === 1 ? 0 : -AMP, hi = el._dir === -1 ? 0 : AMP;
+    if (el._dir === 0) { lo = -AMP / 2; hi = AMP / 2; }
+    gsap.fromTo(el, { yPercent: lo }, {
+      yPercent: hi,
+      duration: 4 + i * 0.9 + Math.random(),     /* each cloud at its own speed */
+      delay: -Math.random() * 4,                  /* start mid-way, so they're out of step */
+      ease: "sine.inOut", yoyo: true, repeat: -1
+    });
+  });
+}
+
+/* Placeholder screen for guardians whose riddle isn't written yet:
+   click anywhere to beat them. */
+function runGuardian(scene) {
+  var g = buildGuardianScreen(scene, State.variables.current);
+  var tag = document.createElement("span");
+  tag.className = "guardian-name";
+  tag.textContent = g.name;
+  scene.appendChild(tag);
+  scene.addEventListener("click", function () {
+    var b = State.variables.beaten;
+    if (b.indexOf(g.key) === -1) b.push(g.key);
+    Engine.play("The Sky");
+  });
+  setup.gsapLoaded.then(function () {
+    gsap.fromTo(scene, { opacity: 0 }, { opacity: 1, duration: 1 });
+    gsap.fromTo(tag, { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.8, delay: 0.8 });
+  });
+}
+
+/* =====================================================================
+   "Close your eyes" (first visit to the sky)
+   External library: MediaPipe Face Landmarker (Google), loaded from a CDN.
+   It finds the face in the webcam picture and gives each eye a
+   "blink" score from 0 (open) to 1 (closed). Everything runs inside
+   the browser - no video is recorded or sent anywhere.
+   ===================================================================== */
+var MP = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21";
+var FACE_MODEL = "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task";
+
+setup.loadFaceLandmarker = function () {
+  if (!setup._faceLandmarker) {
+    setup._faceLandmarker = import(MP + "/vision_bundle.mjs").then(function (vision) {
+      return vision.FilesetResolver.forVisionTasks(MP + "/wasm").then(function (files) {
+        var opts = function (delegate) {
+          return { baseOptions: { modelAssetPath: FACE_MODEL, delegate: delegate },
+                   runningMode: "VIDEO", numFaces: 1, outputFaceBlendshapes: true };
+        };
+        /* try the graphics card first, fall back to the processor */
+        return vision.FaceLandmarker.createFromOptions(files, opts("GPU"))
+          .catch(function () { return vision.FaceLandmarker.createFromOptions(files, opts("CPU")); });
+      });
+    });
+    setup._faceLandmarker.catch(function () { setup._faceLandmarker = null; });  /* allow a retry later */
+  }
+  return setup._faceLandmarker;
+};
+
+/* Hook for later: play the chime here */
+setup.onEyesClosed = function () { /* e.g. new Audio("audio/chime.mp3").play(); */ };
+
+function runSkyRitual(scene, onOpen) {
+  var ritual  = document.querySelector(".ritual");
+  var card    = ritual.querySelector(".ritual-card");
+  var text    = ritual.querySelector(".ritual-text");
+  var hint    = ritual.querySelector(".ritual-hint");
+  var black   = document.querySelector(".blackout");
+  var video   = document.querySelector(".cam-preview");
+  var box     = document.querySelector(".dialogue");
+  var stream  = null, running = false, finished = false;
+
+  function show(el) { el.hidden = false; gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.8 }); }
+  function say(msg) { hint.textContent = msg; hint.hidden = !msg; }
+
+  function stopCamera() {
+    running = false;
+    if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
+    video.hidden = true;
+  }
+
+  /* Eyes open again -> the sky reveals the next guardian */
+  function opened() {
+    if (finished) return;
+    finished = true;
+    stopCamera();
+    text.hidden = true; say("");
+    gsap.timeline()
+      .to(black, { opacity: 1, duration: 0.3 })
+      .to(black, { opacity: 0, duration: 2.2, ease: "power1.out" })
+      .add(onOpen, "-=1.8");
+  }
+
+  /* No camera (or the reader chose not to use it) */
+  function withoutCamera(reason) {
+    stopCamera();
+    card.hidden = true;
+    if (text.hidden) show(text);
+    say((reason ? reason + " " : "") + "Close your eyes… open them when you're ready, then click.");
+    setTimeout(function () {
+      document.addEventListener("click", function once(e) {
+        document.removeEventListener("click", once, true);
+        e.stopPropagation(); e.preventDefault();
+        opened();
+      }, true);
+    }, 1500);
+  }
+
+  /* With camera: watch the blink scores */
+  function withCamera() {
+    card.hidden = true;
+    say("Waking the sky…");
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: 640, height: 480 } })
+      .then(function (s) {
+        stream = s;
+        video.srcObject = s;
+        video.hidden = false;
+        return video.play().then(function () { return setup.loadFaceLandmarker(); });
+      })
+      .then(function (landmarker) {
+        if (finished) return;
+        show(text);
+        say("Keep them closed for a moment.");
+        running = true;
+        var state = "waiting", since = 0, noFace = 0, lastT = -1;
+
+        (function loop() {
+          if (!running) return;
+          var now = performance.now();
+          if (video.readyState >= 2 && now > lastT) {
+            lastT = now;
+            var res = landmarker.detectForVideo(video, now);
+            var b = res.faceBlendshapes && res.faceBlendshapes[0];
+            if (!b) {
+              if (++noFace > 60 && state === "waiting") say("I can't see your face — move into the camera's view.");
+            } else {
+              noFace = 0;
+              var score = {};
+              b.categories.forEach(function (c) { score[c.categoryName] = c.score; });
+              var L = score.eyeBlinkLeft || 0, R = score.eyeBlinkRight || 0;
+              var closed = L > 0.45 && R > 0.45;
+              var open   = L < 0.30 && R < 0.30;
+
+              if (state === "waiting") {
+                if (closed) {
+                  if (!since) since = now;
+                  if (now - since > 1200) {           /* closed for 1.2 s - not just a blink */
+                    state = "closed"; since = 0;
+                    gsap.to(black, { opacity: 0.94, duration: 1.5 });
+                    text.hidden = true; say("");
+                    setup.onEyesClosed();
+                  }
+                } else {
+                  since = 0;
+                  if (hint.textContent.indexOf("I can't see") === 0) say("Keep them closed for a moment.");
+                }
+              } else if (state === "closed") {
+                if (open) {
+                  if (!since) since = now;
+                  if (now - since > 250) { opened(); return; }
+                } else since = 0;
+              }
+            }
+          }
+          requestAnimationFrame(loop);
+        })();
+      })
+      .catch(function (err) {
+        console.warn("Camera / face tracking not available:", err);
+        withoutCamera("The camera couldn't be used — that's okay.");
+      });
+  }
+
+  card.querySelector(".use-cam").addEventListener("click", withCamera);
+  card.querySelector(".no-cam").addEventListener("click", function () { withoutCamera(""); });
+
+  /* After Kiriya's last line: hide the box, ask about the camera */
+  scene.addEventListener("dialoguedone", function () {
+    setTimeout(function () {
+      gsap.to(box, { opacity: 0, y: 30, duration: 0.6, onComplete: function () { box.hidden = true; } });
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) show(card);
+      else withoutCamera("");
+    }, 1400);
+  });
+
+  /* Leaving the passage turns the camera off */
+  $(document).one(":passagestart", stopCamera);
+}
+
+/* =====================================================================
+   RIDDLE SCENES (The Ram, and later the other guardians)
+   intro -> Yes/No -> question -> typed answer, 3 tries
+   ===================================================================== */
+function runRiddle(scene) {
+  var box   = document.querySelector(".dialogue");
+  var textEl = box.querySelector(".text");
+  var ctrl  = box.querySelector(".riddle-controls");
+  var data  = document.querySelector(".riddle");
+  var key   = data.dataset.key;
+  var answers = data.dataset.answers.split("|").map(clean);
+  var get = function (cls) { return Array.from(data.querySelectorAll("p." + cls)); };
+  var intro = get("intro")[0], question = get("question")[0], right = get("right")[0], wrongs = get("wrong");
+  var typing = null, finishNow = null;
+
+  /* "a Parrot!" -> "parrot" */
+  function clean(s) {
+    return s.toLowerCase().replace(/[^a-z\s]/g, " ").trim()
+            .replace(/^(it s |its |it is |a |an |the )+/, "").replace(/\s+/g, " ").trim();
+  }
+
+  /* type one line; resolves when the whole line is showing */
+  function type(p) {
+    var full = p.textContent.trim();
+    box.classList.remove("ready");
+    if (State.variables.voiceover && p.dataset.audio) new Audio(p.dataset.audio).play().catch(function () {});
+    return new Promise(function (resolve) {
+      var n = 0;
+      finishNow = function () { clearInterval(typing); typing = null; textEl.textContent = full; finishNow = null; resolve(); };
+      typing = setInterval(function () {
+        textEl.textContent = full.slice(0, ++n);
+        if (n >= full.length) finishNow();
+      }, 28);
+    });
+  }
+
+  /* wait for a click / Space / Enter (the blinking arrow shows) */
+  function waitClick() {
+    box.classList.add("ready");
+    return new Promise(function (resolve) {
+      function done(e) {
+        if (e.type === "keydown" && [" ", "Enter", "ArrowRight"].indexOf(e.key) === -1) return;
+        if (e.target.closest && e.target.closest(".riddle-controls")) return;
+        e.preventDefault();
+        scene.removeEventListener("click", done); box.removeEventListener("click", done);
+        document.removeEventListener("keydown", done);
+        box.classList.remove("ready");
+        resolve();
+      }
+      scene.addEventListener("click", done); box.addEventListener("click", done);
+      document.addEventListener("keydown", done);
+    });
+  }
+
+  /* show buttons, resolve with the chosen value */
+  function choose(options) {
+    ctrl.innerHTML = "";
+    return new Promise(function (resolve) {
+      options.forEach(function (o) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = o[0];
+        b.addEventListener("click", function (e) { e.stopPropagation(); ctrl.innerHTML = ""; resolve(o[1]); });
+        ctrl.appendChild(b);
+      });
+      ctrl.querySelector("button").focus({ preventScroll: true });
+    });
+  }
+
+  /* show the text box, resolve with what was typed */
+  function ask() {
+    ctrl.innerHTML =
+      '<form class="answer-form" autocomplete="off">' +
+      '<input type="text" class="answer" placeholder="Type your answer…" aria-label="Your answer">' +
+      '<button type="submit">Answer</button></form>';
+    var form = ctrl.querySelector("form"), input = form.querySelector("input");
+    input.focus({ preventScroll: true });
+    return new Promise(function (resolve) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!input.value.trim()) { input.focus(); return; }
+        var v = input.value; ctrl.innerHTML = ""; resolve(v);
+      });
+    });
+  }
+
+  /* clicking while a line types finishes it */
+  function skip(e) {
+    if (e.target.closest && e.target.closest(".riddle-controls")) return;
+    if (finishNow) finishNow();
+  }
+  scene.addEventListener("click", skip); box.addEventListener("click", skip);
+
+  async function play() {
+    await type(intro);
+    await waitClick();
+    var yes = await choose([["Yes", true], ["No", false]]);
+    if (!yes) { Engine.play("Start"); return; }
+
+    await type(question);
+    await waitClick();
+    for (var i = 0; i < wrongs.length; i++) {
+      var said = clean(await ask());
+      if (answers.indexOf(said) > -1) {
+        await type(right);
+        await choose([["Continue", true]]);
+        var b = State.variables.beaten;
+        if (b.indexOf(key) === -1) b.push(key);
+        Engine.play("The Sky");
+        return;
+      }
+      await type(wrongs[i]);
+    }
+    await choose([["Return home", true]]);   /* out of tries */
+    Engine.play("Start");
+  }
+
+  setup.gsapLoaded.then(function () {
+    gsap.timeline()
+      .fromTo(scene, { opacity: 0 }, { opacity: 1, duration: 1 })
+      .fromTo(box, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, "-=0.3")
+      .add(play);
+  }).catch(play);
+}</script><tw-passagedata pid="1" name="StoryInit" tags="" position="100,100" size="100,100">&lt;&lt;set $voiceover to false&gt;&gt;
+&lt;&lt;set $beaten to []&gt;&gt;
+&lt;&lt;set $current to &quot;&quot;&gt;&gt;
 &lt;&lt;cacheaudio &quot;bgm&quot; &quot;audio/bgm.mp3&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="2" name="Start" tags="nobr" position="225,100" size="100,100">&lt;div id=&quot;landing&quot;&gt;
   &lt;img class=&quot;layer bg&quot; src=&quot;images/landing.jpg&quot; alt=&quot;She Wears Masks: a pale masked figure standing in a misty forest&quot;&gt;
   &lt;img class=&quot;layer title&quot; src=&quot;images/title.svg&quot; alt=&quot;&quot;&gt;
@@ -518,6 +1137,7 @@ $(document).on(":passagedisplay", function () {
     &lt;span class=&quot;label&quot;&gt;Play with voice-over&lt;/span&gt;
   &lt;/a&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="3" name="Chapter 1" tags="nobr" position="350,100" size="100,100">&lt;&lt;audio &quot;bgm&quot; volume 0.35 loop play&gt;&gt;
+&lt;&lt;set $beaten to []&gt;&gt;
 &lt;div class=&quot;scene&quot;&gt;
   &lt;img class=&quot;layer bg&quot; src=&quot;images/ch1-drought.jpg&quot; alt=&quot;Kiriya, wearing a yellow one-eyed mask, stands alone on dry, cracked land between bare trees&quot;&gt;
   &lt;img class=&quot;layer breathe&quot; src=&quot;images/ch1-kiriya-top.png&quot; alt=&quot;&quot;&gt;
@@ -544,11 +1164,69 @@ $(document).on(":passagedisplay", function () {
   &lt;p data-breath=&quot;fast&quot;&gt;…I&#39;m so scared.&lt;/p&gt;
   &lt;p data-breath=&quot;fast&quot;&gt;All I do is pray. Neither her Servants nor She answers. Maybe I shall pass before the land. Will She punish me in death for being a fool? I do not know. I am scared…very scared.&lt;/p&gt;
   &lt;p data-breath=&quot;fast&quot;&gt;Oh, Servants, show yourself! Please! Mother of All! Grant me guidance? Must I die? Must I live? Why? Your son is scared, lost and cannot live or die.&lt;/p&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="4" name="The Sky" tags="" position="475,100" size="100,100">&lt;div class=&quot;placeholder&quot;&gt;
-&#39;&#39;The Sky — coming soon&#39;&#39;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="4" name="The Sky" tags="nobr" position="475,100" size="100,100">&lt;div class=&quot;scene sky&quot;&gt;
+  &lt;img class=&quot;layer bg&quot; src=&quot;images/sky.jpg&quot; alt=&quot;A pale lavender sky full of clouds, with sun rays spreading from a pale sun&quot;&gt;
+  &lt;!-- the guardians and the eye are added here by the Story JavaScript --&gt;
+&lt;/div&gt;
+
+&lt;&lt;if $beaten.length is 0&gt;&gt;
+&lt;div class=&quot;dialogue&quot; role=&quot;button&quot; tabindex=&quot;0&quot; aria-label=&quot;Next line&quot;&gt;
+  &lt;span class=&quot;speaker&quot;&gt;Kiriya&lt;/span&gt;
+  &lt;p class=&quot;text&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+  &lt;span class=&quot;next&quot;&gt;▼&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;script&quot;&gt;
+  &lt;p&gt;It has been three weeks since the land has run dry.&lt;/p&gt;
+  &lt;p&gt;I have three days of food. Hardly any water.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;!-- The &quot;close your eyes&quot; moment (first visit only) --&gt;
+&lt;div class=&quot;ritual&quot; aria-live=&quot;polite&quot;&gt;
+  &lt;div class=&quot;ritual-card&quot; hidden&gt;
+    &lt;p&gt;This moment uses your camera to notice when your eyes are closed.&lt;br&gt;Nothing is recorded, saved or sent anywhere.&lt;/p&gt;
+    &lt;div class=&quot;ritual-buttons&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;use-cam&quot;&gt;Use my camera&lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;no-cam&quot;&gt;Continue without camera&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;ritual-text&quot; hidden&gt;Close your eyes.&lt;/p&gt;
+  &lt;p class=&quot;ritual-hint&quot; hidden&gt;&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;blackout&quot;&gt;&lt;/div&gt;
+&lt;video class=&quot;cam-preview&quot; playsinline muted hidden&gt;&lt;/video&gt;
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="5" name="Guardian" tags="nobr" position="600,100" size="100,100">&lt;div class=&quot;scene guardian-screen&quot;&gt;
+  &lt;!-- the guardian&#39;s screen is built by the Story JavaScript --&gt;
+&lt;/div&gt;
+&lt;p class=&quot;guardian-hint&quot;&gt;(Riddle coming soon. Click to continue.)&lt;/p&gt;</tw-passagedata><tw-passagedata pid="6" name="The Ram" tags="nobr" position="725,100" size="100,100">&lt;div class=&quot;scene riddle-scene&quot; data-guardian=&quot;ram&quot;&gt;
+  &lt;!-- sky, the Ram and the drifting clouds are added by the Story JavaScript --&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;dialogue&quot; role=&quot;button&quot; tabindex=&quot;0&quot; aria-label=&quot;Next line&quot;&gt;
+  &lt;span class=&quot;speaker&quot;&gt;Ram&lt;/span&gt;
+  &lt;p class=&quot;text&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+  &lt;span class=&quot;next&quot;&gt;▼&lt;/span&gt;
+  &lt;div class=&quot;riddle-controls&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!--
+  RIDDLE SCRIPT - copy this whole passage for the other guardians.
+  data-key     = the guardian&#39;s key in the sky (ram, tiger, dolphin, eagle, bull, dog)
+  data-answers = accepted answers, separated by | (capitals and &quot;a&quot;/&quot;the&quot; don&#39;t matter)
+  Exactly one intro, one question, one right, and one wrong line per try.
+--&gt;
+&lt;div class=&quot;riddle&quot; data-key=&quot;ram&quot; data-answers=&quot;parrot|parrots&quot;&gt;
+  &lt;p class=&quot;intro&quot;&gt;Oh, Kiriya. Answer my question, and I will help you. Do not answer, and I will send you back to your fate.&lt;/p&gt;
+  &lt;p class=&quot;question&quot;&gt;No betel leaf, no lime paste, no color, yet the lips are red; no rain, no cost, yet the body is green.&lt;/p&gt;
+  &lt;p class=&quot;right&quot;&gt;My son, you are correct. I shall grow the jasmine flowers to adorn the Mother. Find my brothers, and they too shall bless the land with her Grace.&lt;/p&gt;
+  &lt;p class=&quot;wrong&quot;&gt;You are incorrect. I will give you 2 more tries.&lt;/p&gt;
+  &lt;p class=&quot;wrong&quot;&gt;You are incorrect. I will give you 1 more try.&lt;/p&gt;
+  &lt;p class=&quot;wrong&quot;&gt;You are incorrect. Return to your fate, child. Your head is clouded. Be at Peace.&lt;/p&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="7" name="The Goddess" tags="" position="850,100" size="100,100">&lt;div class=&quot;placeholder&quot;&gt;
+&#39;&#39;The Goddess — coming soon&#39;&#39;
 
 [[Go to the end|The End]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="5" name="The End" tags="" position="600,100" size="100,100">&lt;div class=&quot;placeholder&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="8" name="The End" tags="" position="975,100" size="100,100">&lt;div class=&quot;placeholder&quot;&gt;
 &#39;&#39;The End&#39;&#39;
 
 [[Back to the beginning|Start]]
