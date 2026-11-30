@@ -727,6 +727,22 @@ $(document).on(":passagedisplay", function (ev) {
   }
 });
 
+/* ===== Background music that always starts =====
+   Browsers (Safari especially) only allow sound that starts from a click.
+   So: start it from the Play / voice-over click itself, and if it was
+   blocked or still loading, try again on the reader's next click or key. */
+setup.wantMusic = false;
+setup.ensureMusic = function () {
+  if (!setup.wantMusic || setup.paused) return;
+  try {
+    var t = SimpleAudio.tracks.get("bgm");
+    if (t && !t.isPlaying()) { t.loop(true); t.volume(0.35); t.play(); }
+  } catch (err) { /* no music loaded */ }
+};
+$(document).on("click", "#landing .btn", function () { setup.wantMusic = true; setup.ensureMusic(); });
+document.addEventListener("pointerdown", setup.ensureMusic, true);
+document.addEventListener("keydown", setup.ensureMusic, true);
+
 /* ===== Home, Pause and Music buttons (top-right corner, on every page) ===== */
 setup.paused = false;
 setup.pausedTracks = [];
