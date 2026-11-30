@@ -737,7 +737,7 @@ setup.pause = function () {
   if (window.gsap) gsap.globalTimeline.pause();                 /* breathing, fades, glows */
   setup.pausedTracks = [];
   try {                                                           /* music (add more track names here later, e.g. "chime") */
-    ["bgm"].forEach(function (id) {
+    ["bgm", "chime"].forEach(function (id) {
       var t = SimpleAudio.tracks.get(id);
       if (t && t.isPlaying()) { t.pause(); setup.pausedTracks.push(t); }
     });
@@ -1044,7 +1044,14 @@ setup.loadFaceLandmarker = function () {
 };
 
 /* Hook for later: play the chime here */
-setup.onEyesClosed = function () { /* e.g. new Audio("audio/chime.mp3").play(); */ };
+/* The chime: rings once the eyes have been closed for a moment - the signal to open them */
+setup.playChime = function () {
+  try {
+    var t = SimpleAudio.tracks.get("chime");
+    if (t) { t.time(0); t.volume(0.8); t.play(); }
+  } catch (err) { /* no chime loaded - stay silent */ }
+};
+setup.onEyesClosed = setup.playChime;
 
 function runSkyRitual(scene, onOpen) {
   var ritual  = document.querySelector(".ritual");
@@ -1083,7 +1090,12 @@ function runSkyRitual(scene, onOpen) {
     stopCamera();
     card.hidden = true;
     if (text.hidden) show(text);
-    say((reason ? reason + " " : "") + "Close your eyes… open them when you're ready, then click.");
+    say((reason ? reason + " " : "") + "Close your eyes… and wait for the chime.");
+    setTimeout(function () {
+      if (finished) return;
+      setup.playChime();
+      say("Open your eyes, then click.");
+    }, 5000);
     setTimeout(function () {
       document.addEventListener("click", function once(e) {
         if (setup.paused || (e.target.closest && e.target.closest("#game-controls, #pause-overlay"))) return;
@@ -1512,7 +1524,8 @@ $(document).on(":passagedisplay", function (ev) {
 &lt;&lt;set $beaten to []&gt;&gt;
 &lt;&lt;set $skyAwake to false&gt;&gt;
 &lt;&lt;set $current to &quot;&quot;&gt;&gt;
-&lt;&lt;cacheaudio &quot;bgm&quot; &quot;audio/bgm.mp3&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="2" name="Start" tags="nobr" position="225,100" size="100,100">&lt;div id=&quot;landing&quot;&gt;
+&lt;&lt;cacheaudio &quot;bgm&quot; &quot;audio/bgm.mp3&quot;&gt;&gt;
+&lt;&lt;cacheaudio &quot;chime&quot; &quot;audio/chime.mp3&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="2" name="Start" tags="nobr" position="225,100" size="100,100">&lt;div id=&quot;landing&quot;&gt;
   &lt;img class=&quot;layer bg&quot; src=&quot;images/landing.jpg&quot; alt=&quot;She Wears Masks: a pale masked figure standing in a misty forest&quot;&gt;
   &lt;img class=&quot;layer title&quot; src=&quot;images/title.svg&quot; alt=&quot;&quot;&gt;
 
