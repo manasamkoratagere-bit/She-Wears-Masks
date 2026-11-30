@@ -332,23 +332,60 @@ body, #story, #passages, .passage { background: transparent !important; }
 .dialogue .choices a:hover,
 .dialogue .choices a:focus-visible { transform: scale(1.05); background: #5a2b55; }
 
-/* ===== Music on/off button ===== */
-#mute {
+/* ===== Home / Pause / Music buttons ===== */
+#game-controls {
   position: fixed;
   top: 14px; right: 14px;
   z-index: 100;
+  display: flex;
+  gap: 10px;
+}
+#game-controls button {
   width: 44px; height: 44px;
+  padding: 0;
   border-radius: 50%;
   border: 2px solid #3d1c3a;
   background: rgba(239, 229, 202, 0.92);
   color: #3d1c3a;
-  font-size: 22px;
+  font-size: 20px;
   line-height: 1;
   cursor: pointer;
   box-shadow: 0 2px 8px rgba(30, 12, 28, 0.35);
+  transition: transform 0.2s ease;
 }
-#mute:hover { transform: scale(1.08); }
-#mute.off { opacity: 0.55; text-decoration: line-through; }
+#game-controls button svg { display: block; margin: auto; }
+#game-controls button:hover, #game-controls button:focus-visible { transform: scale(1.08); }
+#game-controls .music.off { opacity: 0.55; text-decoration: line-through; }
+
+/* Pause screen */
+#pause-overlay {
+  position: fixed; inset: 0;
+  z-index: 200;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1em;
+  background: rgba(20, 10, 18, 0.72);
+  font-family: "EB Garamond", Georgia, serif;
+}
+#pause-overlay[hidden] { display: none; }
+#pause-overlay p {
+  margin: 0;
+  font-size: clamp(36px, 5vw, 72px);
+  font-style: italic;
+  color: #efe5ca;
+}
+#pause-overlay .pause-buttons { display: flex; gap: 0.8em; }
+#pause-overlay button {
+  font: inherit; font-size: clamp(16px, 1.4vw, 24px); font-style: italic;
+  padding: 0.3em 1.3em;
+  border-radius: 999px;
+  border: 2px solid #efe5ca;
+  cursor: pointer;
+  color: #3d1c3a; background: #efe5ca;
+}
+#pause-overlay .to-home { color: #efe5ca; background: transparent; }
+#pause-overlay button:hover, #pause-overlay button:focus-visible { transform: scale(1.05); }
+/* freeze CSS animations (glows, blinking arrow) while paused */
+body.is-paused *, body.is-paused *::before, body.is-paused *::after { animation-play-state: paused !important; }
 
 /* Kiriya's upper body: breathes from his hands/hips (set in % of the 1920x1080 art) */
 .scene .breathe { transform-origin: 47.4% 57.4%; will-change: transform; }
@@ -504,7 +541,6 @@ body, #story, #passages, .passage { background: transparent !important; }
 
 /* Kiriya's short exclamation in the sky - sits at the top so the guardian stays visible */
 .dialogue.cry {
-  top: 4vh; bottom: auto;
   left: 0; right: 0; margin: 0 auto;   /* centred without transform, so the animation can't shift it */
   transform: none; width: fit-content;
   min-width: 12em; max-width: min(80vw, 30em);
@@ -513,7 +549,29 @@ body, #story, #passages, .passage { background: transparent !important; }
   text-align: center;
   cursor: default;
 }
-.dialogue.cry .text { min-height: 0; font-style: italic; }</style><script role="script" id="twine-user-script" type="text/twine-javascript">/* Hide SugarCube's left sidebar so the landing page is full-screen */
+.dialogue.cry .text { min-height: 0; font-style: italic; }
+.dialogue.cry.top { top: 4vh; bottom: auto; }
+.dialogue.cry .next { right: 0.6em; bottom: 0.3em; }
+
+/* =====================================================================
+   GODDESS + ENDING
+   ===================================================================== */
+.dialogue .speaker[hidden] { display: none; }
+.dialogue.voice .text { font-style: italic; }       /* a line with no name: the united voice */
+.goddess-scene .beam { opacity: 0; }
+.flood {
+  position: fixed; inset: 0;
+  background: #e4dcbc;                              /* the beam's gold-cream */
+  opacity: 0;
+  pointer-events: none;
+  z-index: 30;
+}
+.flood.start { opacity: 1; }                        /* the ending starts in gold, then fades in */
+.dialogue { z-index: 35; }
+.ritual.on-light .ritual-hint { color: #3d1c3a; text-shadow: none; font-style: italic; }
+.ritual.on-light { z-index: 36; }
+.cam-preview { z-index: 60; }
+.blackout { z-index: 90; }</style><script role="script" id="twine-user-script" type="text/twine-javascript">/* Hide SugarCube's left sidebar so the landing page is full-screen */
 UIBar.destroy();
 
 /* No "Back" history needed on the landing page */
@@ -556,9 +614,16 @@ function runDialogue(scene) {
   var audio   = null;
   var breath  = null;   /* GSAP breathing animation, if the scene has one */
 
+  var speakerEl = box.querySelector(".speaker");
+  var defaultSpeaker = speakerEl ? speakerEl.textContent : "";
   function showLine(i) {
     var line = lines[i];
     full = line.textContent.trim();
+    if (speakerEl) {                       /* <p data-speaker="?"> changes who is talking; "" = no name */
+      var who = line.hasAttribute("data-speaker") ? line.dataset.speaker : defaultSpeaker;
+      speakerEl.textContent = who; speakerEl.hidden = !who;
+      box.classList.toggle("voice", !who);
+    }
     box.classList.remove("ready");
     textEl.textContent = "";
 
@@ -579,6 +644,7 @@ function runDialogue(scene) {
     var n = 0;
     clearInterval(typing);
     typing = setInterval(function () {
+      if (setup.paused) return;
       n++;
       textEl.textContent = full.slice(0, n);
       if (n >= full.length) finishTyping();
@@ -646,7 +712,8 @@ $(document).on(":passagedisplay", function (ev) {
   $(document).off("keydown.dialogue");
 
   var scene = document.querySelector("#passages .scene");
-  if (scene && scene.classList.contains("riddle-scene")) runRiddle(scene);
+  if (scene && scene.classList.contains("goddess-scene")) runGoddess(scene);
+  else if (scene && scene.classList.contains("riddle-scene")) runRiddle(scene);
   else if (scene && document.querySelector("#passages .dialogue")) runDialogue(scene);
   if (scene && scene.classList.contains("sky")) runSky(scene);
   if (scene && scene.classList.contains("guardian-screen")) runGuardian(scene);
@@ -660,18 +727,67 @@ $(document).on(":passagedisplay", function (ev) {
   }
 });
 
-/* ===== Music on/off button (top-right corner, on every page) ===== */
-$(document).on(":passagedisplay", function () {
-  if (document.getElementById("mute")) return;   /* only make it once */
-  $('<button id="mute" type="button" aria-label="Turn music off">♪</button>')
-    .appendTo("body")
-    .on("click", function () {
-      var muted = !SimpleAudio.mute();
-      SimpleAudio.mute(muted);
-      $(this).toggleClass("off", muted)
-             .attr("aria-label", muted ? "Turn music on" : "Turn music off");
+/* ===== Home, Pause and Music buttons (top-right corner, on every page) ===== */
+setup.paused = false;
+setup.pausedTracks = [];
+
+setup.pause = function () {
+  if (setup.paused) return;
+  setup.paused = true;
+  if (window.gsap) gsap.globalTimeline.pause();                 /* breathing, fades, glows */
+  setup.pausedTracks = [];
+  try {                                                           /* music (add more track names here later, e.g. "chime") */
+    ["bgm"].forEach(function (id) {
+      var t = SimpleAudio.tracks.get(id);
+      if (t && t.isPlaying()) { t.pause(); setup.pausedTracks.push(t); }
     });
+  } catch (err) { /* no music loaded - nothing to pause */ }
+  document.body.classList.add("is-paused");
+  document.getElementById("pause-overlay").hidden = false;
+  document.querySelector("#pause-overlay .resume").focus({ preventScroll: true });
+};
+setup.resume = function () {
+  if (!setup.paused) return;
+  setup.paused = false;
+  if (window.gsap) gsap.globalTimeline.resume();
+  setup.pausedTracks.forEach(function (t) { t.play(); });
+  document.body.classList.remove("is-paused");
+  document.getElementById("pause-overlay").hidden = true;
+};
+setup.goHome = function () {
+  setup.resume();
+  Engine.play("Start");
+};
+
+$(document).on(":passagedisplay", function () {
+  if (document.getElementById("game-controls")) return;   /* only make them once */
+  $('<div id="game-controls">' +
+      '<button type="button" class="home"  aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z" fill="currentColor"/></svg></button>' +
+      '<button type="button" class="pause" aria-label="Pause" title="Pause"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.5" fill="currentColor"/><rect x="14" y="4" width="5" height="16" rx="1.5" fill="currentColor"/></svg></button>' +
+      '<button type="button" class="music" aria-label="Turn music off" title="Music">♪</button>' +
+    '</div>' +
+    '<div id="pause-overlay" hidden role="dialog" aria-label="Paused">' +
+      '<p>Paused</p>' +
+      '<div class="pause-buttons">' +
+        '<button type="button" class="resume">Resume</button>' +
+        '<button type="button" class="to-home">Home</button>' +
+      '</div>' +
+    '</div>').appendTo("body");
+  $("#game-controls .home").on("click", setup.goHome);
+  $("#game-controls .pause").on("click", setup.pause);
+  $("#pause-overlay .resume").on("click", setup.resume);
+  $("#pause-overlay .to-home").on("click", setup.goHome);
+  $("#game-controls .music").on("click", function () {
+    var muted = !SimpleAudio.mute();
+    SimpleAudio.mute(muted);
+    $(this).toggleClass("off", muted).attr("aria-label", muted ? "Turn music on" : "Turn music off");
+  });
 });
+/* Escape pauses / resumes. While paused, other keys don't reach the game. */
+window.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") { e.preventDefault(); setup.paused ? setup.resume() : setup.pause(); return; }
+  if (setup.paused) e.stopImmediatePropagation();
+}, true);
 
 /* =====================================================================
    THE SKY - the six guardians and the eye
@@ -681,11 +797,11 @@ $(document).on(":passagedisplay", function () {
    ===================================================================== */
 setup.guardians = [
   { key: "ram",     name: "The Ram",     box: [1434, 735, 1651, 994], cry: "The Ram Lord!" },
-  { key: "tiger",   name: "The Tiger",   box: [ 814, 647,  973, 831] },
-  { key: "dolphin", name: "The Dolphin", box: [ 175, 645,  402, 992] },
-  { key: "eagle",   name: "The Eagle",   box: [1296, 240, 1464, 601] },
-  { key: "bull",    name: "The Bull",    box: [  63, 491,  185, 756] },
-  { key: "dog",     name: "The Dog",     box: [1517,  58, 1636, 225] }
+  { key: "tiger",   name: "The Tiger",   box: [ 814, 647,  973, 831], cry: "The Tiger Lord!" },
+  { key: "dolphin", name: "The Dolphin", box: [ 175, 645,  402, 992], cry: "The Dolphin Lord!" },
+  { key: "eagle",   name: "The Eagle",   box: [1296, 240, 1464, 601], cry: "The Eagle Lord!" },
+  { key: "bull",    name: "The Bull",    box: [  63, 491,  185, 756], cry: "The Bull Lord!" },
+  { key: "dog",     name: "The Dog",     box: [1517,  58, 1636, 225], cry: "The Dog Lord!" }
 ];
 /* The eye on the sun (3 frames for blinking). Swap in your blink frames here. */
 setup.eye = {
@@ -753,26 +869,47 @@ function runSky(scene) {
           { opacity: 1, scale: 1, duration: 1.8, ease: "power2.out",
             onComplete: function () {
               next._img.classList.add("glow"); scene.classList.add("revealed");
-              if (next.cry) kiriyaCries(next.cry);    /* e.g. "The Ram Lord!" */
+              if (next.cry) kiriyaSays([next.cry], true);    /* e.g. "The Ram Lord!" */
             } });
       } else {
-        showEye();
+        kiriyaSays(["Kiriya… come, see me."], false, "Goddess", function () { setTimeout(showEye, 400); });
       }
     });
   }
 
-  /* A short line from Kiriya in a small box at the top (so it doesn't cover the guardian) */
-  function kiriyaCries(line) {
+  /* Kiriya speaks a few lines in a small box.
+     top: true puts it at the top (so it doesn't cover a guardian low on screen).
+     More than one line: click / Space to go on. The box fades away by itself after the last line. */
+  function kiriyaSays(lines, top, speaker, onDone) {
     var box = document.createElement("div");
-    box.className = "dialogue cry";
-    box.innerHTML = '<span class="speaker">Kiriya</span><p class="text" aria-live="polite"></p>';
+    box.className = "dialogue cry" + (top ? " top" : "");
+    box.innerHTML = '<span class="speaker">' + (speaker || "Kiriya") + '</span><p class="text" aria-live="polite"></p><span class="next">▼</span>';
     document.getElementById("passages").appendChild(box);
-    var t = box.querySelector(".text"), n = 0;
-    /* it fades away after a few seconds so the sun shows again */
-    gsap.timeline()
-      .fromTo(box, { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.6 })
-      .to(box, { opacity: 0, y: -10, duration: 0.8, delay: 3.5, onComplete: function () { box.remove(); } });
-    var iv = setInterval(function () { t.textContent = line.slice(0, ++n); if (n >= line.length) clearInterval(iv); }, 45);
+    var t = box.querySelector(".text"), i = 0, iv = null, done = false;
+    gsap.fromTo(box, { opacity: 0, y: top ? -20 : 20 }, { opacity: 1, y: 0, duration: 0.6 });
+    function show() {
+      var line = lines[i], n = 0;
+      box.classList.remove("ready");
+      clearInterval(iv);
+      iv = setInterval(function () {
+        if (setup.paused) return;
+        t.textContent = line.slice(0, ++n);
+        if (n >= line.length) {
+          clearInterval(iv); iv = null;
+          if (i < lines.length - 1) box.classList.add("ready");
+          else { done = true; gsap.to(box, { opacity: 0, duration: 0.8, delay: 3.5, onComplete: function () { box.remove(); if (onDone) onDone(); } }); }
+        }
+      }, 45);
+    }
+    function next(e) {
+      if (e && e.type === "keydown" && [" ", "Enter", "ArrowRight"].indexOf(e.key) === -1) return;
+      if (done || iv) return;                     /* still typing, or finished */
+      if (e) e.preventDefault();
+      i++; show();
+    }
+    box.addEventListener("click", next);
+    $(document).off("keydown.kiriya").on("keydown.kiriya", next);
+    show();
   }
 
   function showEye() {
@@ -787,10 +924,12 @@ function runSky(scene) {
     link.addEventListener("mouseleave", function () { eye.classList.remove("hover"); });
     scene.appendChild(link);
     scene.classList.add("revealed");
+    setTimeout(function () { kiriyaSays(["Is that… no, is that her?", "The Goddess!"], false); }, 1400);
     /* blink: open -> mid -> closed -> mid -> open, every 2.5-5 seconds */
     var f = setup.eye.frames;
     (function blink() {
       if (!document.body.contains(eye)) return;     /* left the passage */
+      if (setup.paused) { setTimeout(blink, 500); return; }
       var seq = [f.mid, f.closed, f.mid, f.open], i = 0;
       (function step() {
         eye.src = seq[i++];
@@ -930,6 +1069,7 @@ function runSkyRitual(scene, onOpen) {
   function opened() {
     if (finished) return;
     finished = true;
+    State.variables.skyAwake = true;          /* don't repeat the ritual when coming back to the sky */
     stopCamera();
     text.hidden = true; say("");
     gsap.timeline()
@@ -946,6 +1086,7 @@ function runSkyRitual(scene, onOpen) {
     say((reason ? reason + " " : "") + "Close your eyes… open them when you're ready, then click.");
     setTimeout(function () {
       document.addEventListener("click", function once(e) {
+        if (setup.paused || (e.target.closest && e.target.closest("#game-controls, #pause-overlay"))) return;
         document.removeEventListener("click", once, true);
         e.stopPropagation(); e.preventDefault();
         opened();
@@ -973,6 +1114,7 @@ function runSkyRitual(scene, onOpen) {
 
         (function loop() {
           if (!running) return;
+          if (setup.paused) { requestAnimationFrame(loop); return; }
           var now = performance.now();
           if (video.readyState >= 2 && now > lastT) {
             lastT = now;
@@ -1018,8 +1160,8 @@ function runSkyRitual(scene, onOpen) {
       });
   }
 
-  card.querySelector(".use-cam").addEventListener("click", withCamera);
-  card.querySelector(".no-cam").addEventListener("click", function () { withoutCamera(""); });
+  card.querySelector(".use-cam").addEventListener("click", function () { setup.cameraChoice = "yes"; withCamera(); });
+  card.querySelector(".no-cam").addEventListener("click", function () { setup.cameraChoice = "no"; withoutCamera(""); });
 
   /* After Kiriya's last line: hide the box, ask about the camera */
   scene.addEventListener("dialoguedone", function () {
@@ -1064,6 +1206,7 @@ function runRiddle(scene) {
       var n = 0;
       finishNow = function () { clearInterval(typing); typing = null; textEl.textContent = full; finishNow = null; resolve(); };
       typing = setInterval(function () {
+        if (setup.paused) return;
         textEl.textContent = full.slice(0, ++n);
         if (n >= full.length) finishNow();
       }, 28);
@@ -1130,7 +1273,7 @@ function runRiddle(scene) {
     await type(intro);
     await waitClick();
     var yes = await choose([[intro.dataset.yes || "Yes", true], [intro.dataset.no || "No", false]]);
-    if (!yes) { Engine.play("Start"); return; }
+    if (!yes) { Engine.play(data.dataset.no || "The Sky"); return; }
 
     await type(question);
     await waitClick();
@@ -1141,13 +1284,14 @@ function runRiddle(scene) {
         await choose([["Continue", true]]);
         var b = State.variables.beaten;
         if (b.indexOf(key) === -1) b.push(key);
-        Engine.play("The Sky");
+        Engine.play(b.length >= setup.guardians.length ? "The Land Returns" : "The Sky");
         return;
       }
       await type(wrongs[i]);
     }
-    await choose([["Return home", true]]);   /* out of tries */
-    Engine.play("Start");
+    var fail = data.dataset.fail || "The Sky";   /* out of tries */
+    await choose([[fail === "Start" ? "Return home" : "Return to the sky", true]]);
+    Engine.play(fail);
   }
 
   setup.gsapLoaded.then(function () {
@@ -1156,8 +1300,217 @@ function runRiddle(scene) {
       .fromTo(box, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, "-=0.3")
       .add(play);
   }).catch(play);
-}</script><tw-passagedata pid="1" name="StoryInit" tags="" position="100,100" size="100,100">&lt;&lt;set $voiceover to false&gt;&gt;
+}
+
+/* =====================================================================
+   A talking box with speakers, clicks and choices (used by the Goddess)
+   ===================================================================== */
+function makeTalker(box, area) {
+  var textEl = box.querySelector(".text"), spk = box.querySelector(".speaker"), ctrl = box.querySelector(".riddle-controls");
+  var finishNow = null;
+  area.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest(".riddle-controls")) return;
+    if (finishNow) finishNow();
+  });
+  function type(speaker, text) {
+    spk.textContent = speaker || ""; spk.hidden = !speaker;
+    box.classList.toggle("voice", !speaker);
+    box.classList.remove("ready");
+    return new Promise(function (resolve) {
+      var n = 0, iv;
+      finishNow = function () { clearInterval(iv); textEl.textContent = text; finishNow = null; resolve(); };
+      iv = setInterval(function () {
+        if (setup.paused) return;
+        textEl.textContent = text.slice(0, ++n);
+        if (n >= text.length) finishNow();
+      }, 28);
+    });
+  }
+  function waitClick() {
+    box.classList.add("ready");
+    return new Promise(function (resolve) {
+      function done(e) {
+        if (e.type === "keydown" && [" ", "Enter", "ArrowRight"].indexOf(e.key) === -1) return;
+        if (e.target.closest && e.target.closest(".riddle-controls")) return;
+        e.preventDefault();
+        area.removeEventListener("click", done); document.removeEventListener("keydown", done);
+        box.classList.remove("ready");
+        resolve();
+      }
+      area.addEventListener("click", done); document.addEventListener("keydown", done);
+    });
+  }
+  function choose(options) {
+    ctrl.innerHTML = "";
+    return new Promise(function (resolve) {
+      options.forEach(function (o) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = o[0];
+        b.addEventListener("click", function (e) { e.stopPropagation(); ctrl.innerHTML = ""; resolve(o[1]); });
+        ctrl.appendChild(b);
+      });
+      ctrl.querySelector("button").focus({ preventScroll: true });
+    });
+  }
+  return {
+    type: type, waitClick: waitClick, choose: choose,
+    say: async function (speaker, text) { await type(speaker, text); await waitClick(); }
+  };
+}
+
+/* =====================================================================
+   "Close your eyes" anywhere in the game. Resolves once the reader's
+   eyes have been closed for 1.2 s (camera) - or after a click (no camera).
+   Uses the same MediaPipe face tracker as the sky.
+   ===================================================================== */
+setup.closeEyes = function (area) {
+  return new Promise(function (resolve) {
+    var wrap = document.createElement("div");
+    wrap.className = "ritual on-light";
+    wrap.innerHTML =
+      '<div class="ritual-card" hidden><p>This moment uses your camera to notice when your eyes are closed.<br>Nothing is recorded, saved or sent anywhere.</p>' +
+      '<div class="ritual-buttons"><button type="button" class="use-cam">Use my camera</button><button type="button" class="no-cam">Continue without camera</button></div></div>' +
+      '<p class="ritual-hint" hidden></p>';
+    var video = document.createElement("video");
+    video.className = "cam-preview"; video.playsInline = true; video.muted = true; video.hidden = true;
+    area.appendChild(wrap); area.appendChild(video);
+    var card = wrap.querySelector(".ritual-card"), hint = wrap.querySelector(".ritual-hint");
+    var stream = null, running = false, finished = false;
+    function say(m) { hint.textContent = m; hint.hidden = !m; }
+    function stop() { running = false; if (stream) stream.getTracks().forEach(function (t) { t.stop(); }); video.hidden = true; }
+    function done() { if (finished) return; finished = true; stop(); say(""); resolve(); }
+    $(document).one(":passagestart", stop);
+
+    function noCam(reason) {
+      stop(); card.hidden = true;
+      say((reason ? reason + " " : "") + "Close your eyes for a moment… then click.");
+      setTimeout(function () {
+        document.addEventListener("click", function once(e) {
+          if (setup.paused || (e.target.closest && e.target.closest("#game-controls, #pause-overlay"))) return;
+          document.removeEventListener("click", once, true);
+          e.stopPropagation(); e.preventDefault(); done();
+        }, true);
+      }, 1200);
+    }
+    function cam() {
+      card.hidden = true; say("Waking…");
+      navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: 640, height: 480 } })
+        .then(function (s) { stream = s; video.srcObject = s; video.hidden = false;
+                             return video.play().then(function () { return setup.loadFaceLandmarker(); }); })
+        .then(function (lm) {
+          if (finished) return;
+          say("Keep them closed for a moment.");
+          running = true;
+          var since = 0, lastT = -1;
+          (function loop() {
+            if (!running) return;
+            if (setup.paused) { requestAnimationFrame(loop); return; }
+            var now = performance.now();
+            if (video.readyState >= 2 && now > lastT) {
+              lastT = now;
+              var b = (lm.detectForVideo(video, now).faceBlendshapes || [])[0];
+              if (b) {
+                var s = {}; b.categories.forEach(function (c) { s[c.categoryName] = c.score; });
+                if ((s.eyeBlinkLeft || 0) > 0.45 && (s.eyeBlinkRight || 0) > 0.45) {
+                  if (!since) since = now;
+                  if (now - since > 1200) { done(); return; }
+                } else since = 0;
+              }
+            }
+            requestAnimationFrame(loop);
+          })();
+        })
+        .catch(function (err) { console.warn("Camera / face tracking not available:", err); noCam("The camera couldn't be used — that's okay."); });
+    }
+    card.querySelector(".use-cam").addEventListener("click", function (e) { e.stopPropagation(); setup.cameraChoice = "yes"; cam(); });
+    card.querySelector(".no-cam").addEventListener("click", function (e) { e.stopPropagation(); setup.cameraChoice = "no"; noCam(""); });
+
+    var hasCam = navigator.mediaDevices && navigator.mediaDevices.getUserMedia;
+    if (!hasCam || setup.cameraChoice === "no") noCam("");
+    else if (setup.cameraChoice === "yes") cam();
+    else card.hidden = false;
+  });
+};
+
+/* =====================================================================
+   THE GODDESS
+   ===================================================================== */
+function runGoddess(scene) {
+  var area  = scene.closest(".passage");
+  var box   = document.querySelector(".dialogue");
+  var flood = document.querySelector(".flood");
+  var t = makeTalker(box, area);
+  var G = "Goddess", K = "Kiriya";
+
+  /* the beam grows from the sun (top-right) down to the land, behind her, then everything turns gold */
+  function beam() {
+    return new Promise(function (resolve) {
+      var wipe = function (el, dur) {
+        return gsap.fromTo(el, { opacity: 1, clipPath: "inset(0% 0% 100% 100%)" },
+                               { clipPath: "inset(0% 0% 0% 0%)", duration: dur, ease: "power2.inOut" });
+      };
+      gsap.timeline({ onComplete: resolve })
+        .to(box, { opacity: 0, duration: 0.5 })
+        .add(wipe(scene.querySelector(".beam1"), 1.1))
+        .add(wipe(scene.querySelector(".beam2"), 1.1), "-=0.6")
+        .add(wipe(scene.querySelector(".beam3"), 1.6), "-=0.4")
+        .to(flood, { opacity: 1, duration: 2.2, ease: "power1.in" }, "+=0.4")
+        .add(function () { box.querySelector(".text").textContent = ""; box.classList.remove("ready"); })
+        .to(box, { opacity: 1, duration: 0.6 });
+    });
+  }
+
+  async function play() {
+    await t.say(G, "Kiriya… come, my son.");
+    await t.say(G, "You have called out for me for many days. Today, you have met the Brothers and I. You have always been ours to look after.");
+    await t.type(G, "My child, the day has come. But your people have left. The land is flourishing, but you are what remains of my children. What is it you want?");
+    var choice = await t.choose([["Nothing", "nothing"], ["Actually…", "actually"]]);
+
+    if (choice === "actually") {
+      await t.say(K, "Mother, I feel as if there is much more to ask from you.");
+      await t.type(G, "Hm? Is it so? I see. You are clouded, and you do not know what to ask yet. I shall grant time to you. Come back when you deem fit.");
+      await t.choose([["Return to the sky", true]]);
+      State.variables.beaten = [];          /* start again with the Ram */
+      Engine.play("The Sky");
+      return;
+    }
+
+    await t.say(K, "Mother, I saw you all in my lowest. I have lived more than one will because of this. I need nothing more.");
+    await t.say(K, "All I wish is to serve you, my Goddess of the Land, just as you had.");
+    await t.say(G, "My son, you amuse me.");
+    await t.say(G, "Do as I say, and you may stay with me.");
+    await beam();
+    await t.type(G, "Close your eyes.");
+    await setup.closeEyes(area);
+    Engine.play("We Are the Goddess");
+  }
+
+  setup.gsapLoaded.then(function () {
+    gsap.timeline()
+      .fromTo(scene, { opacity: 0 }, { opacity: 1, duration: 1.2 })
+      .fromTo(box, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, "-=0.3")
+      .add(play);
+  });
+}
+
+/* The ending: comes in from gold, and after the last line fades to black, then home */
+$(document).on(":passagedisplay", function (ev) {
+  var finale = document.querySelector("#passages .scene.finale");
+  if (!finale) return;
+  setup.gsapLoaded.then(function () {
+    gsap.to(".flood", { opacity: 0, duration: 2.5, ease: "power1.out" });
+    finale.addEventListener("dialoguedone", function () {
+      var black = document.createElement("div");
+      black.className = "blackout";
+      finale.closest(".passage").appendChild(black);
+      gsap.timeline()
+        .to(black, { opacity: 1, duration: 2.5, delay: 2 })
+        .add(function () { Engine.play("Start"); }, "+=1.2");
+    });
+  });
+});</script><tw-passagedata pid="1" name="StoryInit" tags="" position="100,100" size="100,100">&lt;&lt;set $voiceover to false&gt;&gt;
 &lt;&lt;set $beaten to []&gt;&gt;
+&lt;&lt;set $skyAwake to false&gt;&gt;
 &lt;&lt;set $current to &quot;&quot;&gt;&gt;
 &lt;&lt;cacheaudio &quot;bgm&quot; &quot;audio/bgm.mp3&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="2" name="Start" tags="nobr" position="225,100" size="100,100">&lt;div id=&quot;landing&quot;&gt;
   &lt;img class=&quot;layer bg&quot; src=&quot;images/landing.jpg&quot; alt=&quot;She Wears Masks: a pale masked figure standing in a misty forest&quot;&gt;
@@ -1176,6 +1529,7 @@ function runRiddle(scene) {
   &lt;/a&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="3" name="Chapter 1" tags="nobr" position="350,100" size="100,100">&lt;&lt;audio &quot;bgm&quot; volume 0.35 loop play&gt;&gt;
 &lt;&lt;set $beaten to []&gt;&gt;
+&lt;&lt;set $skyAwake to false&gt;&gt;
 &lt;div class=&quot;scene&quot;&gt;
   &lt;img class=&quot;layer bg&quot; src=&quot;images/ch1-drought.jpg&quot; alt=&quot;Kiriya, wearing a yellow one-eyed mask, stands alone on dry, cracked land between bare trees&quot;&gt;
   &lt;img class=&quot;layer breathe&quot; src=&quot;images/ch1-kiriya-top.png&quot; alt=&quot;&quot;&gt;
@@ -1192,7 +1546,7 @@ function runRiddle(scene) {
 &lt;/div&gt;
 
 &lt;div class=&quot;script&quot;&gt;
-  &lt;p&gt;It has been three weeks since the land has run dry.&lt;/p&gt;
+  &lt;p&gt;It has been 3 weeks since the land has run dry.&lt;/p&gt;
   &lt;p&gt;I have three days of food. Hardly any water.&lt;/p&gt;
   &lt;p&gt;No crops.&lt;/p&gt;
   &lt;p&gt;My people have left this land.&lt;/p&gt;
@@ -1207,7 +1561,7 @@ function runRiddle(scene) {
   &lt;!-- the guardians and the eye are added here by the Story JavaScript --&gt;
 &lt;/div&gt;
 
-&lt;&lt;if $beaten.length is 0&gt;&gt;
+&lt;&lt;if not $skyAwake&gt;&gt;
 &lt;div class=&quot;dialogue&quot; role=&quot;button&quot; tabindex=&quot;0&quot; aria-label=&quot;Next line&quot;&gt;
   &lt;span class=&quot;speaker&quot;&gt;Kiriya&lt;/span&gt;
   &lt;p class=&quot;text&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
@@ -1217,6 +1571,7 @@ function runRiddle(scene) {
 &lt;div class=&quot;script&quot;&gt;
   &lt;p&gt;It has been 3 weeks since the land has run dry.&lt;/p&gt;
   &lt;p&gt;I have three days of food. Hardly any water.&lt;/p&gt;
+  &lt;p&gt;Let me clear my mind and pray. I shall close my eyes and think of the Servants.&lt;/p&gt;
 &lt;/div&gt;
 
 &lt;!-- The &quot;close your eyes&quot; moment (first visit only) --&gt;
@@ -1237,7 +1592,7 @@ function runRiddle(scene) {
   &lt;!-- the guardian&#39;s screen is built by the Story JavaScript --&gt;
 &lt;/div&gt;
 &lt;p class=&quot;guardian-hint&quot;&gt;(Riddle coming soon. Click to continue.)&lt;/p&gt;</tw-passagedata><tw-passagedata pid="6" name="The Ram" tags="nobr" position="725,100" size="100,100">&lt;div class=&quot;scene riddle-scene&quot; data-guardian=&quot;ram&quot;&gt;
-  &lt;!-- sky, the Ram and the drifting clouds are added by the Story JavaScript --&gt;
+  &lt;!-- the Ram&#39;s painting is added by the Story JavaScript --&gt;
 &lt;/div&gt;
 
 &lt;div class=&quot;dialogue&quot; role=&quot;button&quot; tabindex=&quot;0&quot; aria-label=&quot;Next line&quot;&gt;
@@ -1248,24 +1603,192 @@ function runRiddle(scene) {
 &lt;/div&gt;
 
 &lt;!--
-  RIDDLE SCRIPT - copy this whole passage for the other guardians.
-  data-key     = the guardian&#39;s key in the sky (ram, tiger, dolphin, eagle, bull, dog)
-  data-answers = accepted answers, separated by | (capitals and &quot;a&quot;/&quot;the&quot; don&#39;t matter)
-  data-yes / data-no on the intro = the two button labels.
-  Exactly one intro, one question, one right, and one wrong line per try.
+  RIDDLE
+  data-answers = accepted answers, separated by |  (capitals, &quot;a&quot;/&quot;the&quot; and symbols like &amp; don&#39;t matter)
+  data-no      = where &quot;No, Sire&quot; goes          data-fail = where 3 wrong answers go
+  data-yes / data-no on the intro = the two button labels
 --&gt;
-&lt;div class=&quot;riddle&quot; data-key=&quot;ram&quot; data-answers=&quot;parrot|parrots&quot;&gt;
+&lt;div class=&quot;riddle&quot; data-key=&quot;ram&quot; data-answers=&quot;parrot|parrots&quot; data-no=&quot;The Sky&quot; data-fail=&quot;Start&quot;&gt;
   &lt;p class=&quot;intro&quot; data-yes=&quot;As you say, Lord&quot; data-no=&quot;No, Sire&quot;&gt;Oh, Kiriya. Answer my question, and I will help you. Do not answer, and I will send you back to your fate.&lt;/p&gt;
-  &lt;p class=&quot;question&quot;&gt;No betel leaf, no lime paste, no color, yet the lips are red; no rain, no cost, yet the body is green.&lt;/p&gt;
-  &lt;p class=&quot;right&quot;&gt;My son, you are correct. I shall grow the jasmine flowers to adorn the Mother. Find my brothers, and they too shall bless the land with her Grace.&lt;/p&gt;
-  &lt;p class=&quot;wrong&quot;&gt;You are incorrect. I will give you two more tries.&lt;/p&gt;
-  &lt;p class=&quot;wrong&quot;&gt;You are incorrect. I will give you one more try.&lt;/p&gt;
+  &lt;p class=&quot;question&quot;&gt;No betel leaf, no lime paste, no color, yet the lips are red; no rain, no cost, yet the body is green. What is it?&lt;/p&gt;
+  &lt;p class=&quot;right&quot;&gt;My son, you are correct. I shall give you jewellery. The Mother will find you pleasing. Find my brothers, and they too shall bless the land with her Grace.&lt;/p&gt;
+  &lt;p class=&quot;wrong&quot;&gt;You are incorrect. I will give you two more tries. No betel leaf, no lime paste, no color, yet the lips are red; no rain, no cost, yet the body is green. What is it?&lt;/p&gt;
+  &lt;p class=&quot;wrong&quot;&gt;You are incorrect. I will give you one more try. No betel leaf, no lime paste, no color, yet the lips are red; no rain, no cost, yet the body is green. What is it?&lt;/p&gt;
   &lt;p class=&quot;wrong&quot;&gt;You are incorrect. Return to your fate, child. Your head is clouded. Be at Peace.&lt;/p&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="7" name="The Goddess" tags="" position="850,100" size="100,100">&lt;div class=&quot;placeholder&quot;&gt;
-&#39;&#39;The Goddess — coming soon&#39;&#39;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="7" name="The Tiger" tags="nobr" position="850,100" size="100,100">&lt;div class=&quot;scene riddle-scene&quot; data-guardian=&quot;tiger&quot;&gt;
+  &lt;!-- the Tiger&#39;s painting is added by the Story JavaScript --&gt;
+&lt;/div&gt;
 
-[[Go to the end|The End]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="8" name="The End" tags="" position="975,100" size="100,100">&lt;div class=&quot;placeholder&quot;&gt;
+&lt;div class=&quot;dialogue&quot; role=&quot;button&quot; tabindex=&quot;0&quot; aria-label=&quot;Next line&quot;&gt;
+  &lt;span class=&quot;speaker&quot;&gt;Tiger&lt;/span&gt;
+  &lt;p class=&quot;text&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+  &lt;span class=&quot;next&quot;&gt;▼&lt;/span&gt;
+  &lt;div class=&quot;riddle-controls&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!--
+  RIDDLE
+  data-answers = accepted answers, separated by |  (capitals, &quot;a&quot;/&quot;the&quot; and symbols like &amp; don&#39;t matter)
+  data-no      = where &quot;No, Sire&quot; goes          data-fail = where 3 wrong answers go
+  data-yes / data-no on the intro = the two button labels
+--&gt;
+&lt;div class=&quot;riddle&quot; data-key=&quot;tiger&quot; data-answers=&quot;needle|needle and thread|needle thread|thread and needle|thread needle&quot; data-no=&quot;The Sky&quot; data-fail=&quot;The Sky&quot;&gt;
+  &lt;p class=&quot;intro&quot; data-yes=&quot;As you say, Lord&quot; data-no=&quot;No, Sire&quot;&gt;My Kiriya, answer my question, and I will help you. Do not answer, and I will send you back to your fate.&lt;/p&gt;
+  &lt;p class=&quot;question&quot;&gt;A tail-like rein for a tiny coin-sized horse. What is it?&lt;/p&gt;
+  &lt;p class=&quot;right&quot;&gt;My son, you are correct. I shall give cotton and sheep to the land to weave clothes for you. The Mother will be pleased. Find my brothers, and they too shall bless the land with her Grace.&lt;/p&gt;
+  &lt;p class=&quot;wrong&quot;&gt;You are incorrect. I will give you two more tries. A tail-like rein for a tiny coin-sized horse. What is it?&lt;/p&gt;
+  &lt;p class=&quot;wrong&quot;&gt;You are incorrect. I will give you one more try. A tail-like rein for a tiny coin-sized horse. What is it?&lt;/p&gt;
+  &lt;p class=&quot;wrong&quot;&gt;You are incorrect. Return to your fate, child. Your head is clouded. Be at Peace.&lt;/p&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="8" name="The Dolphin" tags="nobr" position="975,100" size="100,100">&lt;div class=&quot;scene riddle-scene&quot; data-guardian=&quot;dolphin&quot;&gt;
+  &lt;!-- the Dolphin&#39;s painting is added by the Story JavaScript --&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;dialogue&quot; role=&quot;button&quot; tabindex=&quot;0&quot; aria-label=&quot;Next line&quot;&gt;
+  &lt;span class=&quot;speaker&quot;&gt;Dolphin&lt;/span&gt;
+  &lt;p class=&quot;text&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+  &lt;span class=&quot;next&quot;&gt;▼&lt;/span&gt;
+  &lt;div class=&quot;riddle-controls&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!--
+  RIDDLE
+  data-answers = accepted answers, separated by |  (capitals, &quot;a&quot;/&quot;the&quot; and symbols like &amp; don&#39;t matter)
+  data-no      = where &quot;No, Sire&quot; goes          data-fail = where 3 wrong answers go
+  data-yes / data-no on the intro = the two button labels
+--&gt;
+&lt;div class=&quot;riddle&quot; data-key=&quot;dolphin&quot; data-answers=&quot;comb|hairbrush|hair brush|brush|brush for hair&quot; data-no=&quot;The Sky&quot; data-fail=&quot;The Sky&quot;&gt;
+  &lt;p class=&quot;intro&quot; data-yes=&quot;As you say, Lord&quot; data-no=&quot;No, Sire&quot;&gt;Our son, Kiriya. Answer my question, and I will help you. Do not answer, and I will send you back to your fate.&lt;/p&gt;
+  &lt;p class=&quot;question&quot;&gt;I have many teeth, but I do not bite; even when held in your hand, I strike no one. I travel across your head every single day, and neatly arrange your scattered mess. What am I?&lt;/p&gt;
+  &lt;p class=&quot;right&quot;&gt;My son, you are correct. I shall birth the water again. The Goddess will enjoy taking baths once again. Find my brothers, and they too shall bless the land with her Grace.&lt;/p&gt;
+  &lt;p class=&quot;wrong&quot;&gt;You are incorrect. I will give you two more tries. I have many teeth, but I do not bite; even when held in your hand, I strike no one. I travel across your head every single day, and neatly arrange your scattered mess. What am I?&lt;/p&gt;
+  &lt;p class=&quot;wrong&quot;&gt;You are incorrect. I will give you one more try. I have many teeth, but I do not bite; even when held in your hand, I strike no one. I travel across your head every single day, and neatly arrange your scattered mess. What am I?&lt;/p&gt;
+  &lt;p class=&quot;wrong&quot;&gt;You are incorrect. Return to your fate, child. Your head is clouded. Be at Peace.&lt;/p&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="9" name="The Eagle" tags="nobr" position="1100,100" size="100,100">&lt;div class=&quot;scene riddle-scene&quot; data-guardian=&quot;eagle&quot;&gt;
+  &lt;!-- the Eagle&#39;s painting is added by the Story JavaScript --&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;dialogue&quot; role=&quot;button&quot; tabindex=&quot;0&quot; aria-label=&quot;Next line&quot;&gt;
+  &lt;span class=&quot;speaker&quot;&gt;Eagle&lt;/span&gt;
+  &lt;p class=&quot;text&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+  &lt;span class=&quot;next&quot;&gt;▼&lt;/span&gt;
+  &lt;div class=&quot;riddle-controls&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!--
+  RIDDLE
+  data-answers = accepted answers, separated by |  (capitals, &quot;a&quot;/&quot;the&quot; and symbols like &amp; don&#39;t matter)
+  data-no      = where &quot;No, Sire&quot; goes          data-fail = where 3 wrong answers go
+  data-yes / data-no on the intro = the two button labels
+--&gt;
+&lt;div class=&quot;riddle&quot; data-key=&quot;eagle&quot; data-answers=&quot;coconut|coco nut&quot; data-no=&quot;The Sky&quot; data-fail=&quot;The Sky&quot;&gt;
+  &lt;p class=&quot;intro&quot; data-yes=&quot;As you say, Lord&quot; data-no=&quot;No, Sire&quot;&gt;Kiriya, answer my question, and I will help you. Do not answer, and I will send you back to your fate.&lt;/p&gt;
+  &lt;p class=&quot;question&quot;&gt;It has a tuft of hair, yet it is not a sage. Though it has three eyes, it is not the Goddess. Though it has milk, it is not a cow. If broken, it gives sweet meat. What is it?&lt;/p&gt;
+  &lt;p class=&quot;right&quot;&gt;My son, you are correct. I will shepherd animals to our land again. The Mother finds the monkeys to be especially lively. Find my brothers, and they too shall bless the land with her Grace.&lt;/p&gt;
+  &lt;p class=&quot;wrong&quot;&gt;You are incorrect. I will give you two more tries. It has a tuft of hair, yet it is not a sage. Though it has three eyes, it is not the Goddess. Though it has milk, it is not a cow. If broken, it gives sweet meat. What is it?&lt;/p&gt;
+  &lt;p class=&quot;wrong&quot;&gt;You are incorrect. I will give you one more try. It has a tuft of hair, yet it is not a sage. Though it has three eyes, it is not the Goddess. Though it has milk, it is not a cow. If broken, it gives sweet meat. What is it?&lt;/p&gt;
+  &lt;p class=&quot;wrong&quot;&gt;You are incorrect. Return to your fate, child. Your head is clouded. Be at Peace.&lt;/p&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="10" name="The Bull" tags="nobr" position="1225,100" size="100,100">&lt;div class=&quot;scene riddle-scene&quot; data-guardian=&quot;bull&quot;&gt;
+  &lt;!-- the Bull&#39;s painting is added by the Story JavaScript --&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;dialogue&quot; role=&quot;button&quot; tabindex=&quot;0&quot; aria-label=&quot;Next line&quot;&gt;
+  &lt;span class=&quot;speaker&quot;&gt;Bull&lt;/span&gt;
+  &lt;p class=&quot;text&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+  &lt;span class=&quot;next&quot;&gt;▼&lt;/span&gt;
+  &lt;div class=&quot;riddle-controls&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!--
+  RIDDLE
+  data-answers = accepted answers, separated by |  (capitals, &quot;a&quot;/&quot;the&quot; and symbols like &amp; don&#39;t matter)
+  data-no      = where &quot;No, Sire&quot; goes          data-fail = where 3 wrong answers go
+  data-yes / data-no on the intro = the two button labels
+--&gt;
+&lt;div class=&quot;riddle&quot; data-key=&quot;bull&quot; data-answers=&quot;time&quot; data-no=&quot;The Sky&quot; data-fail=&quot;The Sky&quot;&gt;
+  &lt;p class=&quot;intro&quot; data-yes=&quot;As you say, Lord&quot; data-no=&quot;No, Sire&quot;&gt;Kiriya, answer my question, and I will help you. Do not answer, and I will send you back to your fate.&lt;/p&gt;
+  &lt;p class=&quot;question&quot;&gt;She has no legs, yet walks forever and does not stop for anyone, not even for a second. Once gone, she never comes back again. Yet, she moves everyone&#39;s life forward. Who is she?&lt;/p&gt;
+  &lt;p class=&quot;right&quot;&gt;My son, you are correct. The grass will be mine, along with the soil. The Goddess has always loved the harvest season. Find my brothers, and they too shall bless the land with her Grace.&lt;/p&gt;
+  &lt;p class=&quot;wrong&quot;&gt;You are incorrect. I will give you two more tries. She has no legs, yet walks forever and does not stop for anyone, not even for a second. Once gone, she never comes back again. Yet, she moves everyone&#39;s life forward. Who is she?&lt;/p&gt;
+  &lt;p class=&quot;wrong&quot;&gt;You are incorrect. I will give you one more try. She has no legs, yet walks forever and does not stop for anyone, not even for a second. Once gone, she never comes back again. Yet, she moves everyone&#39;s life forward. Who is she?&lt;/p&gt;
+  &lt;p class=&quot;wrong&quot;&gt;You are incorrect. Return to your fate, child. Your head is clouded. Be at Peace.&lt;/p&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="11" name="The Dog" tags="nobr" position="100,225" size="100,100">&lt;div class=&quot;scene riddle-scene&quot; data-guardian=&quot;dog&quot;&gt;
+  &lt;!-- the Dog&#39;s painting is added by the Story JavaScript --&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;dialogue&quot; role=&quot;button&quot; tabindex=&quot;0&quot; aria-label=&quot;Next line&quot;&gt;
+  &lt;span class=&quot;speaker&quot;&gt;Dog&lt;/span&gt;
+  &lt;p class=&quot;text&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+  &lt;span class=&quot;next&quot;&gt;▼&lt;/span&gt;
+  &lt;div class=&quot;riddle-controls&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!--
+  RIDDLE
+  data-answers = accepted answers, separated by |  (capitals, &quot;a&quot;/&quot;the&quot; and symbols like &amp; don&#39;t matter)
+  data-no      = where &quot;No, Sire&quot; goes          data-fail = where 3 wrong answers go
+  data-yes / data-no on the intro = the two button labels
+--&gt;
+&lt;div class=&quot;riddle&quot; data-key=&quot;dog&quot; data-answers=&quot;salt&quot; data-no=&quot;The Sky&quot; data-fail=&quot;The Sky&quot;&gt;
+  &lt;p class=&quot;intro&quot; data-yes=&quot;As you say, Lord&quot; data-no=&quot;No, Sire&quot;&gt;Kiriya, answer my question, and I will help you. Do not answer, and I will send you back to your fate.&lt;/p&gt;
+  &lt;p class=&quot;question&quot;&gt;Born from water and raised within water, yet the moment it meets water again, it fades away and dies.&lt;/p&gt;
+  &lt;p class=&quot;right&quot;&gt;My son, you are correct. I shall give you a spear. Perhaps you will find it useful for ploughing or shielding yourself. The only Son for the Mother needs his defense. Find my brothers, and they too shall bless the land with her Grace.&lt;/p&gt;
+  &lt;p class=&quot;wrong&quot;&gt;You are incorrect. I will give you two more tries. Born from water and raised within water, yet the moment it meets water again, it fades away and dies. What is it?&lt;/p&gt;
+  &lt;p class=&quot;wrong&quot;&gt;You are incorrect. I will give you one more try. Born from water and raised within water, yet the moment it meets water again, it fades away and dies. What is it?&lt;/p&gt;
+  &lt;p class=&quot;wrong&quot;&gt;You are incorrect. Return to your fate, child. Your head is clouded. Be at Peace.&lt;/p&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="12" name="The Goddess" tags="nobr" position="225,225" size="100,100">&lt;div class=&quot;scene goddess-scene&quot;&gt;
+  &lt;img class=&quot;layer bg&quot; src=&quot;images/goddess.jpg&quot; alt=&quot;The Goddess: dark-skinned and four-armed, adorned in gold, wearing the six guardian masks, seated before the sun&quot;&gt;
+  &lt;img class=&quot;layer beam beam1&quot; src=&quot;images/goddess-beam1.png&quot; alt=&quot;&quot;&gt;
+  &lt;img class=&quot;layer beam beam2&quot; src=&quot;images/goddess-beam2.png&quot; alt=&quot;&quot;&gt;
+  &lt;img class=&quot;layer beam beam3&quot; src=&quot;images/goddess-beam3.png&quot; alt=&quot;A beam of light pours down from the sun&quot;&gt;
+  &lt;img class=&quot;layer&quot; src=&quot;images/goddess-front.png&quot; alt=&quot;&quot;&gt;
+&lt;/div&gt;
+&lt;div class=&quot;flood&quot;&gt;&lt;/div&gt;
+
+&lt;div class=&quot;dialogue&quot; role=&quot;button&quot; tabindex=&quot;0&quot; aria-label=&quot;Next line&quot;&gt;
+  &lt;span class=&quot;speaker&quot;&gt;Goddess&lt;/span&gt;
+  &lt;p class=&quot;text&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+  &lt;span class=&quot;next&quot;&gt;▼&lt;/span&gt;
+  &lt;div class=&quot;riddle-controls&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;!-- The Goddess&#39;s lines and choices are in the Story JavaScript (function runGoddess) --&gt;</tw-passagedata><tw-passagedata pid="13" name="The Land Returns" tags="nobr" position="350,225" size="100,100">&lt;div class=&quot;scene&quot;&gt;
+  &lt;img class=&quot;layer bg&quot; src=&quot;images/land.jpg&quot; alt=&quot;Kiriya stands with a golden spear in a lush green forest full of jasmine flowers, with monkeys in the trees and a waterfall behind&quot;&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;dialogue&quot; role=&quot;button&quot; tabindex=&quot;0&quot; aria-label=&quot;Next line&quot;&gt;
+  &lt;span class=&quot;speaker&quot;&gt;Kiriya&lt;/span&gt;
+  &lt;p class=&quot;text&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+  &lt;span class=&quot;next&quot;&gt;▼&lt;/span&gt;
+  &lt;div class=&quot;choices&quot;&gt;
+    [[Look at the sky|The Sky]]
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;script&quot;&gt;
+  &lt;p&gt;My… my land!&lt;/p&gt;
+  &lt;p&gt;It has returned!&lt;/p&gt;
+  &lt;p&gt;…I can eat, I can drink water.&lt;/p&gt;
+  &lt;p&gt;…but besides the animals, I am alone.&lt;/p&gt;
+  &lt;p&gt;…Besides, I feel empty. I saw the Servants, and they have graced the land for the Goddess. I did not see her.&lt;/p&gt;
+  &lt;p&gt;When I had nothing, I only wanted Her. Everything has been given back. She is trying to coax me away. No… I do not want all this. This is an illusion. She is all there is left.&lt;/p&gt;
+  &lt;p&gt;…No, I do not want this. I want to see her.&lt;/p&gt;
+  &lt;p data-speaker=&quot;?&quot;&gt;Kiriya… come, see me.&lt;/p&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="14" name="We Are the Goddess" tags="nobr" position="475,225" size="100,100">&lt;div class=&quot;scene finale&quot;&gt;
+  &lt;img class=&quot;layer bg&quot; src=&quot;images/island.jpg&quot; alt=&quot;Looking down from the sky at a small green island in a sea of clouds; the guardians look up at us&quot;&gt;
+&lt;/div&gt;
+&lt;div class=&quot;flood start&quot;&gt;&lt;/div&gt;
+
+&lt;div class=&quot;dialogue&quot; role=&quot;button&quot; tabindex=&quot;0&quot; aria-label=&quot;Next line&quot;&gt;
+  &lt;span class=&quot;speaker&quot;&gt;&lt;/span&gt;
+  &lt;p class=&quot;text&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+  &lt;span class=&quot;next&quot;&gt;▼&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;script&quot;&gt;
+  &lt;p data-speaker=&quot;&quot;&gt;The land, She and I are one…&lt;/p&gt;
+  &lt;p data-speaker=&quot;The Guardians&quot;&gt;Mother!&lt;/p&gt;
+  &lt;p data-speaker=&quot;The Guardians&quot;&gt;Oh, Goddess of all!!&lt;/p&gt;
+  &lt;p data-speaker=&quot;&quot;&gt;We are one.&lt;/p&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="15" name="The End" tags="" position="600,225" size="100,100">&lt;div class=&quot;placeholder&quot;&gt;
 &#39;&#39;The End&#39;&#39;
 
 [[Back to the beginning|Start]]
