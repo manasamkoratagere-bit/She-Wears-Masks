@@ -888,7 +888,7 @@ function runSky(scene) {
               if (next.cry) kiriyaSays([next.cry], true);    /* e.g. "The Ram Lord!" */
             } });
       } else {
-        kiriyaSays(["Kiriya… come, see me."], false, "Goddess", function () { setTimeout(showEye, 400); });
+        kiriyaSays(["Kiriya… come, see me."], false, "?", function () { setTimeout(showEye, 400); });
       }
     });
   }
@@ -1216,7 +1216,7 @@ function runRiddle(scene) {
   var key   = data.dataset.key;
   var answers = data.dataset.answers.split("|").map(clean);
   var get = function (cls) { return Array.from(data.querySelectorAll("p." + cls)); };
-  var intro = get("intro")[0], question = get("question")[0], right = get("right")[0], wrongs = get("wrong");
+  var intro = get("intro")[0], question = get("question")[0], rights = get("right"), wrongs = get("wrong");
   var typing = null, finishNow = null;
 
   /* "a Parrot!" -> "parrot" */
@@ -1308,7 +1308,10 @@ function runRiddle(scene) {
     for (var i = 0; i < wrongs.length; i++) {
       var said = clean(await ask());
       if (answers.indexOf(said) > -1) {
-        await type(right);
+        for (var r = 0; r < rights.length; r++) {        /* more than one <p class="right"> = click between them */
+          await type(rights[r]);
+          if (r < rights.length - 1) await waitClick();
+        }
         await choose([["Continue", true]]);
         var b = State.variables.beaten;
         if (b.indexOf(key) === -1) b.push(key);
@@ -1510,7 +1513,8 @@ function runGoddess(scene) {
     await beam();
     await t.type(G, "Close your eyes.");
     await setup.closeEyes(area);
-    Engine.play("We Are the Goddess");
+    setup.playChime();
+    setTimeout(function () { Engine.play("We Are the Goddess"); }, 1800);   /* let the chime ring first */
   }
 
   setup.gsapLoaded.then(function () {
@@ -1575,7 +1579,7 @@ $(document).on(":passagedisplay", function (ev) {
 &lt;/div&gt;
 
 &lt;div class=&quot;script&quot;&gt;
-  &lt;p&gt;It has been 3 weeks since the land has run dry.&lt;/p&gt;
+  &lt;p&gt;It has been three weeks since the land has run dry.&lt;/p&gt;
   &lt;p&gt;I have three days of food. Hardly any water.&lt;/p&gt;
   &lt;p&gt;No crops.&lt;/p&gt;
   &lt;p&gt;My people have left this land.&lt;/p&gt;
@@ -1598,7 +1602,7 @@ $(document).on(":passagedisplay", function (ev) {
 &lt;/div&gt;
 
 &lt;div class=&quot;script&quot;&gt;
-  &lt;p&gt;It has been 3 weeks since the land has run dry.&lt;/p&gt;
+  &lt;p&gt;It has been three weeks since the land has run dry.&lt;/p&gt;
   &lt;p&gt;I have three days of food. Hardly any water.&lt;/p&gt;
   &lt;p&gt;Let me clear my mind and pray. I shall close my eyes and think of the Servants.&lt;/p&gt;
 &lt;/div&gt;
@@ -1736,7 +1740,7 @@ $(document).on(":passagedisplay", function (ev) {
 &lt;div class=&quot;riddle&quot; data-key=&quot;bull&quot; data-answers=&quot;time&quot; data-no=&quot;The Sky&quot; data-fail=&quot;The Sky&quot;&gt;
   &lt;p class=&quot;intro&quot; data-yes=&quot;As you say, Lord&quot; data-no=&quot;No, Sire&quot;&gt;Kiriya, answer my question, and I will help you. Do not answer, and I will send you back to your fate.&lt;/p&gt;
   &lt;p class=&quot;question&quot;&gt;She has no legs, yet walks forever and does not stop for anyone, not even for a second. Once gone, she never comes back again. Yet, she moves everyone&#39;s life forward. Who is she?&lt;/p&gt;
-  &lt;p class=&quot;right&quot;&gt;My son, you are correct. The grass will be mine, along with the soil. The Goddess has always loved the harvest season. Find my brothers, and they too shall bless the land with her Grace.&lt;/p&gt;
+  &lt;p class=&quot;right&quot;&gt;My son, you are correct. The grass will be mine, along with the soil. The Goddess has always loved the jasmine flowers and vegetable harvest. I have one brother left. He too shall bless the land with her Grace. Find him.&lt;/p&gt;
   &lt;p class=&quot;wrong&quot;&gt;You are incorrect. I will give you two more tries. She has no legs, yet walks forever and does not stop for anyone, not even for a second. Once gone, she never comes back again. Yet, she moves everyone&#39;s life forward. Who is she?&lt;/p&gt;
   &lt;p class=&quot;wrong&quot;&gt;You are incorrect. I will give you one more try. She has no legs, yet walks forever and does not stop for anyone, not even for a second. Once gone, she never comes back again. Yet, she moves everyone&#39;s life forward. Who is she?&lt;/p&gt;
   &lt;p class=&quot;wrong&quot;&gt;You are incorrect. Return to your fate, child. Your head is clouded. Be at Peace.&lt;/p&gt;
@@ -1760,7 +1764,8 @@ $(document).on(":passagedisplay", function (ev) {
 &lt;div class=&quot;riddle&quot; data-key=&quot;dog&quot; data-answers=&quot;salt&quot; data-no=&quot;The Sky&quot; data-fail=&quot;The Sky&quot;&gt;
   &lt;p class=&quot;intro&quot; data-yes=&quot;As you say, Lord&quot; data-no=&quot;No, Sire&quot;&gt;Kiriya, answer my question, and I will help you. Do not answer, and I will send you back to your fate.&lt;/p&gt;
   &lt;p class=&quot;question&quot;&gt;Born from water and raised within water, yet the moment it meets water again, it fades away and dies.&lt;/p&gt;
-  &lt;p class=&quot;right&quot;&gt;My son, you are correct. I shall give you a spear. Perhaps you will find it useful for ploughing or shielding yourself. The only Son for the Mother needs his defense. Find my brothers, and they too shall bless the land with her Grace.&lt;/p&gt;
+  &lt;p class=&quot;right&quot;&gt;My son, you are correct. I shall give you a spear. Perhaps you will find it useful for ploughing or shielding yourself. The only Son for the Mother needs his defense. You have met all my brothers, yes?&lt;/p&gt;
+  &lt;p class=&quot;right&quot;&gt;My, my, you have collected many things from us. The land looks ripe. Won&#39;t you look?&lt;/p&gt;
   &lt;p class=&quot;wrong&quot;&gt;You are incorrect. I will give you two more tries. Born from water and raised within water, yet the moment it meets water again, it fades away and dies. What is it?&lt;/p&gt;
   &lt;p class=&quot;wrong&quot;&gt;You are incorrect. I will give you one more try. Born from water and raised within water, yet the moment it meets water again, it fades away and dies. What is it?&lt;/p&gt;
   &lt;p class=&quot;wrong&quot;&gt;You are incorrect. Return to your fate, child. Your head is clouded. Be at Peace.&lt;/p&gt;
@@ -1815,7 +1820,7 @@ $(document).on(":passagedisplay", function (ev) {
 &lt;div class=&quot;script&quot;&gt;
   &lt;p data-speaker=&quot;&quot;&gt;The land, She and I are one…&lt;/p&gt;
   &lt;p data-speaker=&quot;The Guardians&quot;&gt;Mother!&lt;/p&gt;
-  &lt;p data-speaker=&quot;The Guardians&quot;&gt;Oh, Goddess of all!!&lt;/p&gt;
+  &lt;p data-speaker=&quot;The Guardians&quot;&gt;Oh, Goddess of all!&lt;/p&gt;
   &lt;p data-speaker=&quot;&quot;&gt;We are one.&lt;/p&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="15" name="The End" tags="" position="600,225" size="100,100">&lt;div class=&quot;placeholder&quot;&gt;
 &#39;&#39;The End&#39;&#39;
