@@ -666,18 +666,23 @@ body.reduce-motion .dialogue.ready .next { opacity: 1; }
 #reading-panel fieldset.scenes legend { float: left; width: 100%; }
 #reading-panel fieldset.scenes .note { clear: both; }
 #reading-panel fieldset.scenes .note { margin-left: 0; }
-#reading-panel .scene-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(11em, 1fr)); gap: 0.4em; }
+#reading-panel .scene-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5em, 1fr)); gap: 0.6em; }
 #reading-panel .scene-list button {
-  width: 100%; display: flex; align-items: center; gap: 0.55em; text-align: left;
-  font: inherit; font-size: 0.85em; color: #3d1c3a; cursor: pointer;
-  padding: 0.35em 0.7em; border-radius: 10px; border: 2px solid #3d1c3a; background: transparent;
+  width: 100%; display: flex; flex-direction: column; align-items: stretch; text-align: left;
+  font: inherit; font-size: 0.85em; color: #3d1c3a; cursor: pointer; overflow: hidden;
+  padding: 0; border-radius: 10px; border: 2px solid #3d1c3a; background: transparent;
 }
+#reading-panel .scene-list .thumb { position: relative; display: block; aspect-ratio: 16 / 9; background: #3d1c3a; }
+#reading-panel .scene-list .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s; }
+#reading-panel .scene-list button:hover .thumb img { transform: scale(1.05); }
+#reading-panel .scene-list .label { display: block; padding: 0.4em 0.6em; }
 #reading-panel .scene-list button:hover { background: rgba(61, 28, 58, 0.1); }
 #reading-panel .scene-list button:focus-visible { outline: 3px solid #b05a9a; outline-offset: 2px; }
 #reading-panel .scene-list .num {
-  flex: none; width: 1.6em; height: 1.6em; display: grid; place-items: center; border-radius: 50%;
-  background: #3d1c3a; color: #efe5ca; font-size: 0.8em; font-family: system-ui, sans-serif;
+  position: absolute; left: 0.4em; top: 0.4em; width: 1.7em; height: 1.7em; display: grid; place-items: center; border-radius: 50%;
+  background: #3d1c3a; color: #efe5ca; font-size: 0.8em; font-family: system-ui, sans-serif; box-shadow: 0 0 0 2px #efe5ca;
 }
+body.reduce-motion #reading-panel .scene-list .thumb img { transition: none; }
 body.hc #reading-panel .scene-list button { border-width: 3px; }
 
 /* language buttons on the landing page */
@@ -791,11 +796,19 @@ setup.speak = function (text) {
   if (setup.VO[lang] && setup.VO[lang][h]) {               /* the game's own voice for this line */
     var a = new Audio("audio/voice-" + lang + "/" + h + ".mp3");
     setup.voAudio = a; duckMusic(true);
+    var lost = function () {                               /* file missing or broken: use the device's voice instead */
+      if (setup.voAudio !== a) return;
+      setup.voAudio = null; duckMusic(false); deviceSpeak(text, lang);
+    };
     a.addEventListener("ended", function () { if (setup.voAudio === a) { setup.voAudio = null; duckMusic(false); } });
-    if (!setup.paused) a.play().catch(function () { if (setup.voAudio === a) { setup.voAudio = null; duckMusic(false); } });
+    a.addEventListener("error", lost);
+    if (!setup.paused) a.play().catch(function (err) { if (err && err.name !== "NotAllowedError") lost(); });
     return;
   }
-  if (!("speechSynthesis" in window)) return;               /* otherwise, the device's own voice */
+  deviceSpeak(text, lang);
+};
+function deviceSpeak(text, lang) {
+  if (!("speechSynthesis" in window)) return;               /* the device's own voice */
   var code = { en: "en", es: "es", hi: "hi", zh: "zh", kn: "kn" }[lang];
   var voice = speechSynthesis.getVoices().filter(function (v) { return v.lang.toLowerCase().indexOf(code) === 0; })[0];
   if (!voice && code !== "en") return;
@@ -803,7 +816,7 @@ setup.speak = function (text) {
   u.lang = voice ? voice.lang : "en-US"; if (voice) u.voice = voice;
   u.rate = 0.95;
   speechSynthesis.speak(u);
-};
+}
 $(document).on(":passagestart", function () { setup.stopVoice(); });
 
 
@@ -891,17 +904,19 @@ function speedRow() {
     '<span aria-hidden="true" data-ui data-en="Faster">Faster</span></div>' +
     '<p class="speed-value" aria-hidden="true"></p></fieldset>';
 }
-/* scene select: [passage, label] */
-setup.SCENES = [["Start", "Title screen"], ["Chapter 1", "Chapter 1"], ["The Sky", "The Sky"],
-  ["The Ram", "The Ram"], ["The Tiger", "The Tiger"], ["The Dolphin", "The Dolphin"],
-  ["The Eagle", "The Eagle"], ["The Bull", "The Bull"], ["The Dog", "The Dog"],
-  ["The Land Returns", "The Land Returns"], ["The Goddess", "The Goddess"],
-  ["We Are the Goddess", "We Are the Goddess"], ["The End", "The End (out of tries)"]];
+/* scene select: [passage, label, picture] */
+setup.SCENES = [["Start", "Title screen", "landing"], ["Chapter 1", "Chapter 1", "ch1-drought"], ["The Sky", "The Sky", "sky"],
+  ["The Ram", "The Ram", "screen-ram"], ["The Tiger", "The Tiger", "screen-tiger"], ["The Dolphin", "The Dolphin", "screen-dolphin"],
+  ["The Eagle", "The Eagle", "screen-eagle"], ["The Bull", "The Bull", "screen-bull"], ["The Dog", "The Dog", "screen-dog"],
+  ["The Land Returns", "The Land Returns", "land"], ["The Goddess", "The Goddess", "goddess"],
+  ["We Are the Goddess", "We Are the Goddess", "island"], ["The End", "The End (out of tries)", "sky"]];
 function scenesRow() {
   return '<fieldset class="scenes"><legend data-ui data-en="Scenes">Scenes</legend>' +
     '<p class="note" data-ui data-en="Jump to any scene. The story is set up as if you had played up to it.">Jump to any scene.</p>' +
     '<ol class="scene-list">' + setup.SCENES.map(function (s, i) {
-      return '<li><button type="button" data-scene="' + s[0] + '"><span class="num" aria-hidden="true">' + (i + 1) + '</span><span data-ui data-en="' + s[1] + '">' + s[1] + "</span></button></li>";
+      return '<li><button type="button" data-scene="' + s[0] + '">' +
+        '<span class="thumb"><img src="images/' + s[2] + '.jpg" alt="" loading="lazy" decoding="async"><span class="num" aria-hidden="true">' + (i + 1) + "</span></span>" +
+        '<span class="label" data-ui data-en="' + s[1] + '">' + s[1] + "</span></button></li>";
     }).join("") + "</ol></fieldset>";
 }
 /* go straight to a scene, with the story set as if you had played up to it */
