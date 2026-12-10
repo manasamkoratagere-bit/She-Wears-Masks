@@ -211,13 +211,14 @@ html, body {
   padding: 0.25em 0.7em 0.3em;
   border-radius: 999px;
   box-shadow: 0 2px 6px rgba(61, 28, 58, 0.25);
-  opacity: 0;
+  /* hidden by clipping (not see-through), so contrast checkers read the real colours */
+  clip-path: inset(50% 50% 50% 50% round 999px);
   pointer-events: none;
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  transition: clip-path 0.25s ease, transform 0.25s ease;
 }
 #landing .btn:hover .label,
 #landing .btn:focus-visible .label {
-  opacity: 1;
+  clip-path: inset(-20% -20% -20% -20% round 999px);
   transform: translate(-50%, 0);
 }
 
@@ -606,6 +607,7 @@ body.reduce-motion .layer.guardian.glow, body.reduce-motion .dialogue.ready .nex
 body.reduce-motion .dialogue.ready .next { opacity: 1; }
 
 .sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sr-only { color: #2E1530; background: #F4EBD6; }   /* readable colours even though hidden */
 
 #game-controls .reading span { font-family: Georgia, serif; font-weight: 700; font-size: 17px; }
 
@@ -1075,6 +1077,9 @@ setup.showTab = function (name, focus) {
 $(document).one(":passagedisplay", function () {
   $("body").append('<div id="sr-live" class="sr-only" aria-live="polite"></div>');
   $("#story").prepend('<h1 class="sr-only">She Wears Masks</h1>');   /* one page title for screen readers, inside the main area */
+  /* SugarCube's built-in popup has an empty title, and its start-up "Loading…" text stays in the page: tidy both */
+  if (!$("#ui-dialog-title").text().trim()) $("#ui-dialog-title").text("Message");
+  $("#init-screen").remove();
   var html =
     '<div id="reading-panel" role="dialog" aria-modal="true" aria-labelledby="rp-title" hidden><div class="rp-box">' +
     '<header class="rp-head"><h2 id="rp-title" data-ui data-en="Settings">Settings</h2>' +
