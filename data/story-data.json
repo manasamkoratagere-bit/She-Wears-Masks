@@ -1,0 +1,1505 @@
+{
+ "about": "She Wears Masks story data: translations of every line, riddle answers per language, and which lines have voice-over files.",
+ "languages": [
+  "en",
+  "es",
+  "hi",
+  "zh",
+  "kn"
+ ],
+ "translations": {
+  "Kiriya": {
+   "es": "Kiriya",
+   "zh": "基里亚",
+   "kn": "ಕಿರಿಯಾ",
+   "hi": "किरिया"
+  },
+  "Goddess": {
+   "es": "Diosa",
+   "zh": "女神",
+   "kn": "ದೇವಿ",
+   "hi": "देवी"
+  },
+  "Ram": {
+   "es": "Carnero",
+   "zh": "公羊",
+   "kn": "ಟಗರು",
+   "hi": "मेढ़ा"
+  },
+  "Tiger": {
+   "es": "Tigre",
+   "zh": "老虎",
+   "kn": "ಹುಲಿ",
+   "hi": "बाघ"
+  },
+  "Dolphin": {
+   "es": "Delfín",
+   "zh": "海豚",
+   "kn": "ಮೀನು",
+   "hi": "डॉल्फ़िन"
+  },
+  "Eagle": {
+   "es": "Águila",
+   "zh": "雄鹰",
+   "kn": "ಹದ್ದು",
+   "hi": "बाज़"
+  },
+  "Bull": {
+   "es": "Toro",
+   "zh": "公牛",
+   "kn": "ಗೂಳಿ",
+   "hi": "बैल"
+  },
+  "Dog": {
+   "es": "Perro",
+   "zh": "神犬",
+   "kn": "ನಾಯಿ",
+   "hi": "श्वान"
+  },
+  "The Guardians": {
+   "es": "Los Guardianes",
+   "zh": "守护者们",
+   "kn": "ರಕ್ಷಕರು",
+   "hi": "रक्षक"
+  },
+  "The Ram": {
+   "es": "El Carnero",
+   "zh": "公羊",
+   "kn": "ಟಗರು",
+   "hi": "मेढ़ा"
+  },
+  "The Tiger": {
+   "es": "El Tigre",
+   "zh": "老虎",
+   "kn": "ಹುಲಿ",
+   "hi": "बाघ"
+  },
+  "The Dolphin": {
+   "es": "El Delfín",
+   "zh": "海豚",
+   "kn": "ಮೀನು",
+   "hi": "डॉल्फ़िन"
+  },
+  "The Eagle": {
+   "es": "El Águila",
+   "zh": "雄鹰",
+   "kn": "ಹದ್ದು",
+   "hi": "बाज़"
+  },
+  "The Bull": {
+   "es": "El Toro",
+   "zh": "公牛",
+   "kn": "ಗೂಳಿ",
+   "hi": "बैल"
+  },
+  "The Dog": {
+   "es": "El Perro",
+   "zh": "神犬",
+   "kn": "ನಾಯಿ",
+   "hi": "श्वान"
+  },
+  "Play": {
+   "es": "Jugar",
+   "zh": "开始",
+   "kn": "ಆಡಿ",
+   "hi": "खेलें"
+  },
+  "Play with voice-over": {
+   "es": "Jugar con narración",
+   "zh": "带配音开始",
+   "kn": "ಧ್ವನಿಯೊಂದಿಗೆ ಆಡಿ",
+   "hi": "आवाज़ के साथ खेलें"
+  },
+  "Next line": {
+   "es": "Siguiente línea",
+   "zh": "下一句",
+   "kn": "ಮುಂದಿನ ಸಾಲು",
+   "hi": "अगली पंक्ति"
+  },
+  "Continue": {
+   "es": "Continuar",
+   "zh": "继续",
+   "kn": "ಮುಂದುವರಿಸಿ",
+   "hi": "आगे बढ़ें"
+  },
+  "Return to the sky": {
+   "es": "Volver al cielo",
+   "zh": "回到天空",
+   "kn": "ಆಕಾಶಕ್ಕೆ ಹಿಂತಿರುಗಿ",
+   "hi": "आकाश में लौटें"
+  },
+  "Return home": {
+   "es": "Volver al inicio",
+   "zh": "回到首页",
+   "kn": "ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ",
+   "hi": "मुखपृष्ठ पर लौटें"
+  },
+  "Answer": {
+   "es": "Responder",
+   "zh": "回答",
+   "kn": "ಉತ್ತರಿಸಿ",
+   "hi": "उत्तर दें"
+  },
+  "Type your answer…": {
+   "es": "Escribe tu respuesta…",
+   "zh": "输入你的答案……",
+   "kn": "ನಿಮ್ಮ ಉತ್ತರ ಬರೆಯಿರಿ…",
+   "hi": "अपना उत्तर लिखें…"
+  },
+  "Your answer": {
+   "es": "Tu respuesta",
+   "zh": "你的答案",
+   "kn": "ನಿಮ್ಮ ಉತ್ತರ",
+   "hi": "आपका उत्तर"
+  },
+  "Back to the beginning": {
+   "es": "Volver al principio",
+   "zh": "回到开头",
+   "kn": "ಮೊದಲಿಗೆ ಹಿಂತಿರುಗಿ",
+   "hi": "शुरुआत पर लौटें"
+  },
+  "The End": {
+   "es": "Fin",
+   "zh": "完",
+   "kn": "ಮುಕ್ತಾಯ",
+   "hi": "समाप्त"
+  },
+  "Look at the sky": {
+   "es": "Mirar al cielo",
+   "zh": "仰望天空",
+   "kn": "ಆಕಾಶವನ್ನು ನೋಡು",
+   "hi": "आकाश की ओर देखो"
+  },
+  "(Riddle coming soon. Click to continue.)": {
+   "es": "(Acertijo próximamente. Haz clic para continuar.)",
+   "zh": "（谜语即将推出。点击继续。）",
+   "kn": "(ಒಗಟು ಶೀಘ್ರದಲ್ಲಿ. ಮುಂದುವರಿಸಲು ಕ್ಲಿಕ್ ಮಾಡಿ.)",
+   "hi": "(पहेली जल्द आ रही है। आगे बढ़ने के लिए क्लिक करें।)"
+  },
+  "Home": {
+   "es": "Inicio",
+   "zh": "首页",
+   "kn": "ಮುಖಪುಟ",
+   "hi": "मुखपृष्ठ"
+  },
+  "Pause": {
+   "es": "Pausa",
+   "zh": "暂停",
+   "kn": "ವಿರಾಮ",
+   "hi": "रोकें"
+  },
+  "Paused": {
+   "es": "En pausa",
+   "zh": "已暂停",
+   "kn": "ವಿರಾಮ",
+   "hi": "रुका हुआ"
+  },
+  "Resume": {
+   "es": "Continuar",
+   "zh": "继续",
+   "kn": "ಮುಂದುವರಿಸಿ",
+   "hi": "जारी रखें"
+  },
+  "Music": {
+   "es": "Música",
+   "zh": "音乐",
+   "kn": "ಸಂಗೀತ",
+   "hi": "संगीत"
+  },
+  "Turn music off": {
+   "es": "Apagar la música",
+   "zh": "关闭音乐",
+   "kn": "ಸಂಗೀತ ಆಫ್ ಮಾಡಿ",
+   "hi": "संगीत बंद करें"
+  },
+  "Turn music on": {
+   "es": "Encender la música",
+   "zh": "打开音乐",
+   "kn": "ಸಂಗೀತ ಆನ್ ಮಾಡಿ",
+   "hi": "संगीत चालू करें"
+  },
+  "Reading & language": {
+   "es": "Lectura e idioma",
+   "zh": "阅读与语言",
+   "kn": "ಓದು ಮತ್ತು ಭಾಷೆ",
+   "hi": "पढ़ना और भाषा"
+  },
+  "Language": {
+   "es": "Idioma",
+   "zh": "语言",
+   "kn": "ಭಾಷೆ",
+   "hi": "भाषा"
+  },
+  "Bold word starts": {
+   "es": "Inicio de palabras en negrita",
+   "zh": "词首加粗",
+   "kn": "ಪದಗಳ ಆರಂಭ ದಪ್ಪಕ್ಷರದಲ್ಲಿ",
+   "hi": "शब्दों की शुरुआत बोल्ड"
+  },
+  "Bolds the first part of each word to guide your eyes (English and Spanish).": {
+   "es": "Pone en negrita la primera parte de cada palabra para guiar la vista (inglés y español).",
+   "zh": "将每个词的开头加粗，引导视线（仅限英语和西班牙语）。",
+   "kn": "ಕಣ್ಣಿಗೆ ದಾರಿ ತೋರಲು ಪ್ರತಿ ಪದದ ಮೊದಲ ಭಾಗವನ್ನು ದಪ್ಪವಾಗಿಸುತ್ತದೆ (ಇಂಗ್ಲಿಷ್ ಮತ್ತು ಸ್ಪ್ಯಾನಿಷ್ ಮಾತ್ರ).",
+   "hi": "आँखों को राह दिखाने के लिए हर शब्द का पहला हिस्सा बोल्ड करता है (केवल अंग्रेज़ी और स्पेनिश)।"
+  },
+  "Text size": {
+   "es": "Tamaño del texto",
+   "zh": "文字大小",
+   "kn": "ಅಕ್ಷರದ ಗಾತ್ರ",
+   "hi": "अक्षरों का आकार"
+  },
+  "Small": {
+   "es": "Pequeño",
+   "zh": "小",
+   "kn": "ಸಣ್ಣ",
+   "hi": "छोटा"
+  },
+  "Medium": {
+   "es": "Mediano",
+   "zh": "中",
+   "kn": "ಮಧ್ಯಮ",
+   "hi": "मध्यम"
+  },
+  "Large": {
+   "es": "Grande",
+   "zh": "大",
+   "kn": "ದೊಡ್ಡ",
+   "hi": "बड़ा"
+  },
+  "Extra large": {
+   "es": "Muy grande",
+   "zh": "特大",
+   "kn": "ತುಂಬಾ ದೊಡ್ಡ",
+   "hi": "बहुत बड़ा"
+  },
+  "Font": {
+   "es": "Tipo de letra",
+   "zh": "字体",
+   "kn": "ಅಕ್ಷರ ಶೈಲಿ",
+   "hi": "फ़ॉन्ट"
+  },
+  "Storybook": {
+   "es": "Cuento",
+   "zh": "故事书",
+   "kn": "ಕಥಾಪುಸ್ತಕ",
+   "hi": "कहानी-पुस्तक"
+  },
+  "Easy to read": {
+   "es": "Fácil de leer",
+   "zh": "易读",
+   "kn": "ಸುಲಭ ಓದು",
+   "hi": "पढ़ने में आसान"
+  },
+  "Line spacing": {
+   "es": "Interlineado",
+   "zh": "行距",
+   "kn": "ಸಾಲುಗಳ ನಡುವಿನ ಅಂತರ",
+   "hi": "पंक्तियों के बीच दूरी"
+  },
+  "Normal": {
+   "es": "Normal",
+   "zh": "正常",
+   "kn": "ಸಾಮಾನ್ಯ",
+   "hi": "सामान्य"
+  },
+  "Wide": {
+   "es": "Amplio",
+   "zh": "宽松",
+   "kn": "ಅಗಲ",
+   "hi": "चौड़ा"
+  },
+  "Text appears": {
+   "es": "Cómo aparece el texto",
+   "zh": "文字显示方式",
+   "kn": "ಪಠ್ಯ ಕಾಣಿಸುವ ರೀತಿ",
+   "hi": "पाठ कैसे दिखे"
+  },
+  "Letter by letter": {
+   "es": "Letra a letra",
+   "zh": "逐字出现",
+   "kn": "ಅಕ್ಷರ ಅಕ್ಷರವಾಗಿ",
+   "hi": "अक्षर-दर-अक्षर"
+  },
+  "All at once": {
+   "es": "Todo de una vez",
+   "zh": "一次显示",
+   "kn": "ಒಮ್ಮೆಗೇ",
+   "hi": "एक साथ"
+  },
+  "Read text aloud": {
+   "es": "Leer el texto en voz alta",
+   "zh": "朗读文字",
+   "kn": "ಪಠ್ಯವನ್ನು ಗಟ್ಟಿಯಾಗಿ ಓದಿ",
+   "hi": "पाठ ज़ोर से पढ़ें"
+  },
+  "Uses your device's voice. Some devices have no voice for this language.": {
+   "es": "Usa la voz de tu dispositivo. Algunos dispositivos no tienen voz para este idioma.",
+   "zh": "使用设备自带的语音。部分设备没有该语言的语音。",
+   "kn": "ನಿಮ್ಮ ಸಾಧನದ ಧ್ವನಿಯನ್ನು ಬಳಸುತ್ತದೆ. ಕೆಲವು ಸಾಧನಗಳಲ್ಲಿ ಈ ಭಾಷೆಗೆ ಧ್ವನಿ ಇರುವುದಿಲ್ಲ.",
+   "hi": "आपके डिवाइस की आवाज़ का उपयोग करता है। कुछ डिवाइस में इस भाषा की आवाज़ नहीं होती।"
+  },
+  "High-contrast text box": {
+   "es": "Cuadro de texto de alto contraste",
+   "zh": "高对比度文本框",
+   "kn": "ಹೆಚ್ಚು ಸ್ಪಷ್ಟ ಪಠ್ಯ ಪೆಟ್ಟಿಗೆ",
+   "hi": "उच्च कंट्रास्ट टेक्स्ट बॉक्स"
+  },
+  "Reduce motion": {
+   "es": "Reducir el movimiento",
+   "zh": "减少动态效果",
+   "kn": "ಚಲನೆಯನ್ನು ಕಡಿಮೆ ಮಾಡಿ",
+   "hi": "हलचल कम करें"
+  },
+  "Done": {
+   "es": "Listo",
+   "zh": "完成",
+   "kn": "ಮುಗಿಯಿತು",
+   "hi": "हो गया"
+  },
+  "This moment uses your camera to notice when your eyes are closed. Nothing is recorded, saved or sent anywhere.": {
+   "es": "Este momento usa tu cámara para notar cuándo tienes los ojos cerrados. No se graba, guarda ni envía nada.",
+   "zh": "这一刻会使用你的摄像头来察觉你是否闭上了眼睛。不会录制、保存或发送任何内容。",
+   "kn": "ನಿಮ್ಮ ಕಣ್ಣುಗಳು ಮುಚ್ಚಿವೆಯೇ ಎಂದು ತಿಳಿಯಲು ಈ ಕ್ಷಣ ನಿಮ್ಮ ಕ್ಯಾಮೆರಾವನ್ನು ಬಳಸುತ್ತದೆ. ಏನನ್ನೂ ರೆಕಾರ್ಡ್ ಮಾಡುವುದಿಲ್ಲ, ಉಳಿಸುವುದಿಲ್ಲ ಅಥವಾ ಕಳುಹಿಸುವುದಿಲ್ಲ.",
+   "hi": "यह पल आपकी आँखें बंद होने का पता लगाने के लिए आपके कैमरे का उपयोग करता है। कुछ भी रिकॉर्ड, सेव या कहीं भेजा नहीं जाता।"
+  },
+  "Use my camera": {
+   "es": "Usar mi cámara",
+   "zh": "使用我的摄像头",
+   "kn": "ನನ್ನ ಕ್ಯಾಮೆರಾ ಬಳಸಿ",
+   "hi": "मेरा कैमरा इस्तेमाल करें"
+  },
+  "Continue without camera": {
+   "es": "Continuar sin cámara",
+   "zh": "不使用摄像头继续",
+   "kn": "ಕ್ಯಾಮೆರಾ ಇಲ್ಲದೆ ಮುಂದುವರಿಸಿ",
+   "hi": "कैमरे के बिना आगे बढ़ें"
+  },
+  "Close your eyes.": {
+   "es": "Cierra los ojos.",
+   "zh": "闭上眼睛。",
+   "kn": "ಕಣ್ಣು ಮುಚ್ಚು.",
+   "hi": "आँखें बंद करो।"
+  },
+  "Open your eyes, then click.": {
+   "es": "Abre los ojos y luego haz clic.",
+   "zh": "睁开眼睛，然后点击。",
+   "kn": "ಕಣ್ಣು ತೆರೆಯಿರಿ, ನಂತರ ಕ್ಲಿಕ್ ಮಾಡಿ.",
+   "hi": "आँखें खोलें, फिर क्लिक करें।"
+  },
+  "Waking the sky…": {
+   "es": "Despertando el cielo…",
+   "zh": "正在唤醒天空……",
+   "kn": "ಆಕಾಶ ಎಚ್ಚರಗೊಳ್ಳುತ್ತಿದೆ…",
+   "hi": "आकाश जाग रहा है…"
+  },
+  "Waking…": {
+   "es": "Despertando…",
+   "zh": "正在唤醒……",
+   "kn": "ಎಚ್ಚರಗೊಳ್ಳುತ್ತಿದೆ…",
+   "hi": "जाग रहा है…"
+  },
+  "Keep them closed for a moment.": {
+   "es": "Mantenlos cerrados un momento.",
+   "zh": "请保持闭眼片刻。",
+   "kn": "ಸ್ವಲ್ಪ ಹೊತ್ತು ಕಣ್ಣು ಮುಚ್ಚಿಯೇ ಇರಿ.",
+   "hi": "उन्हें कुछ पल बंद रखें।"
+  },
+  "I can't see your face — move into the camera's view.": {
+   "es": "No puedo ver tu cara: colócate frente a la cámara.",
+   "zh": "我看不到你的脸——请移到摄像头前。",
+   "kn": "ನಿಮ್ಮ ಮುಖ ಕಾಣುತ್ತಿಲ್ಲ — ಕ್ಯಾಮೆರಾದ ಮುಂದೆ ಬನ್ನಿ.",
+   "hi": "मुझे आपका चेहरा नहीं दिख रहा — कैमरे के सामने आएँ।"
+  },
+  "Close your eyes… and wait for the chime.": {
+   "es": "Cierra los ojos… y espera la campanilla.",
+   "zh": "闭上眼睛……等待铃声。",
+   "kn": "ಕಣ್ಣು ಮುಚ್ಚಿ… ಗಂಟೆಯ ನಾದಕ್ಕಾಗಿ ಕಾಯಿರಿ.",
+   "hi": "आँखें बंद करें… और घंटी की आवाज़ का इंतज़ार करें।"
+  },
+  "Close your eyes for a moment… then click.": {
+   "es": "Cierra los ojos un momento… y luego haz clic.",
+   "zh": "闭上眼睛片刻……然后点击。",
+   "kn": "ಸ್ವಲ್ಪ ಹೊತ್ತು ಕಣ್ಣು ಮುಚ್ಚಿ… ನಂತರ ಕ್ಲಿಕ್ ಮಾಡಿ.",
+   "hi": "कुछ पल आँखें बंद करें… फिर क्लिक करें।"
+  },
+  "The camera couldn't be used — that's okay.": {
+   "es": "No se pudo usar la cámara; no pasa nada.",
+   "zh": "无法使用摄像头——没关系。",
+   "kn": "ಕ್ಯಾಮೆರಾ ಬಳಸಲಾಗಲಿಲ್ಲ — ಪರವಾಗಿಲ್ಲ.",
+   "hi": "कैमरा इस्तेमाल नहीं हो सका — कोई बात नहीं।"
+  },
+  "It has been three weeks since the land has run dry.": {
+   "es": "Han pasado tres semanas desde que la tierra se secó.",
+   "zh": "土地干涸已经三个星期了。",
+   "kn": "ನೆಲ ಬತ್ತಿ ಹೋಗಿ ಮೂರು ವಾರಗಳಾಯಿತು.",
+   "hi": "धरती को सूखे तीन हफ़्ते हो गए हैं।"
+  },
+  "I have three days of food. Hardly any water.": {
+   "es": "Tengo comida para tres días. Casi nada de agua.",
+   "zh": "我的食物只够三天。水也几乎没有了。",
+   "kn": "ನನ್ನ ಬಳಿ ಮೂರು ದಿನಗಳಿಗಾಗುವಷ್ಟು ಆಹಾರವಿದೆ. ನೀರು ಬಹುತೇಕ ಇಲ್ಲ.",
+   "hi": "मेरे पास तीन दिन का खाना है। पानी लगभग नहीं है।"
+  },
+  "No crops.": {
+   "es": "No hay cosechas.",
+   "zh": "没有庄稼。",
+   "kn": "ಬೆಳೆ ಇಲ್ಲ.",
+   "hi": "कोई फ़सल नहीं।"
+  },
+  "My people have left this land.": {
+   "es": "Mi gente ha abandonado esta tierra.",
+   "zh": "我的族人都已离开这片土地。",
+   "kn": "ನನ್ನ ಜನರು ಈ ನೆಲವನ್ನು ತೊರೆದಿದ್ದಾರೆ.",
+   "hi": "मेरे लोग इस धरती को छोड़कर जा चुके हैं।"
+  },
+  "Yet, I remain the fool I am.": {
+   "es": "Y aun así, sigo siendo el tonto que soy.",
+   "zh": "可我，依然是那个傻瓜。",
+   "kn": "ಆದರೂ, ನಾನು ಇನ್ನೂ ಅದೇ ಮೂರ್ಖನಾಗಿ ಉಳಿದಿದ್ದೇನೆ.",
+   "hi": "फिर भी, मैं वही मूर्ख बना हुआ हूँ।"
+  },
+  "But this fool would like to pass with the land that loved him.": {
+   "es": "Pero este tonto quisiera morir junto a la tierra que lo amó.",
+   "zh": "但这个傻瓜，愿与爱过他的土地一同逝去。",
+   "kn": "ಆದರೆ ಈ ಮೂರ್ಖ ತನ್ನನ್ನು ಪ್ರೀತಿಸಿದ ನೆಲದೊಂದಿಗೇ ಅಳಿಯಲು ಬಯಸುತ್ತಾನೆ.",
+   "hi": "पर यह मूर्ख उसी धरती के साथ मिट जाना चाहता है जिसने उसे प्यार किया।"
+  },
+  "…I'm scared to leave my land. I don't want to leave my Mother.": {
+   "es": "…Tengo miedo de dejar mi tierra. No quiero dejar a mi Madre.",
+   "zh": "……我害怕离开我的土地。我不想离开我的母亲。",
+   "kn": "…ನನ್ನ ನೆಲವನ್ನು ಬಿಟ್ಟು ಹೋಗಲು ನನಗೆ ಭಯ. ನನ್ನ ತಾಯಿಯನ್ನು ಬಿಟ್ಟು ಹೋಗಲು ನನಗೆ ಮನಸ್ಸಿಲ್ಲ.",
+   "hi": "…मुझे अपनी धरती छोड़ने से डर लगता है। मैं अपनी माँ को छोड़ना नहीं चाहता।"
+  },
+  "…I'm so scared.": {
+   "es": "…Tengo tanto miedo.",
+   "zh": "……我好害怕。",
+   "kn": "…ನನಗೆ ತುಂಬಾ ಭಯವಾಗುತ್ತಿದೆ.",
+   "hi": "…मुझे बहुत डर लग रहा है।"
+  },
+  "All I do is pray. Neither her Servants nor She answers. Maybe I shall pass before the land. Will She punish me in death for being a fool? I do not know. I am scared…very scared.": {
+   "es": "Lo único que hago es rezar. Ni sus Servidores ni Ella responden. Quizás muera antes que la tierra. ¿Me castigará Ella en la muerte por ser un tonto? No lo sé. Tengo miedo… mucho miedo.",
+   "zh": "我能做的只有祈祷。她的侍者不回应，她也不回应。也许我会比这片土地先死去。她会因为我是个傻瓜，在我死后惩罚我吗？我不知道。我好怕……好怕。",
+   "kn": "ನಾನು ಮಾಡುವುದೆಲ್ಲಾ ಪ್ರಾರ್ಥನೆಯೊಂದೇ. ಅವಳ ಸೇವಕರಾಗಲಿ ಅವಳಾಗಲಿ ಉತ್ತರಿಸುತ್ತಿಲ್ಲ. ಬಹುಶಃ ನೆಲಕ್ಕಿಂತ ಮೊದಲೇ ನಾನು ಅಳಿದು ಹೋಗುವೆನೋ. ಮೂರ್ಖನಾಗಿದ್ದಕ್ಕಾಗಿ ಸಾವಿನಲ್ಲಿ ಅವಳು ನನ್ನನ್ನು ಶಿಕ್ಷಿಸುವಳೇ? ನನಗೆ ಗೊತ್ತಿಲ್ಲ. ನನಗೆ ಭಯವಾಗುತ್ತಿದೆ… ತುಂಬಾ ಭಯ.",
+   "hi": "मैं बस प्रार्थना करता हूँ। न उसके सेवक जवाब देते हैं, न वह। शायद मैं धरती से पहले ही मिट जाऊँ। क्या मूर्ख होने के लिए वह मृत्यु में मुझे दंड देगी? मैं नहीं जानता। मुझे डर लग रहा है… बहुत डर।"
+  },
+  "Oh, Servants, show yourself! Please! Mother of All! Grant me guidance? Must I die? Must I live? Why? Your son is scared, lost and cannot live or die.": {
+   "es": "¡Oh, Servidores, muéstrense! ¡Por favor! ¡Madre de Todo! ¿Me concederás tu guía? ¿Debo morir? ¿Debo vivir? ¿Por qué? Tu hijo está asustado, perdido, y no puede vivir ni morir.",
+   "zh": "哦，侍者们，请现身吧！求求你们！万物之母！请为我指引方向好吗？我该死去吗？我该活下去吗？为什么？你的儿子害怕、迷茫，既不能活，也不能死。",
+   "kn": "ಓ ಸೇವಕರೇ, ದರ್ಶನ ಕೊಡಿ! ದಯವಿಟ್ಟು! ಸರ್ವರ ತಾಯಿಯೇ! ನನಗೆ ದಾರಿ ತೋರುವೆಯಾ? ನಾನು ಸಾಯಬೇಕೇ? ಬದುಕಬೇಕೇ? ಏಕೆ? ನಿನ್ನ ಮಗ ಭಯಗೊಂಡಿದ್ದಾನೆ, ದಾರಿ ತಪ್ಪಿದ್ದಾನೆ, ಬದುಕಲೂ ಆಗದೆ ಸಾಯಲೂ ಆಗದೆ ಇದ್ದಾನೆ.",
+   "hi": "हे सेवको, दर्शन दो! कृपया! सबकी माँ! क्या मुझे राह दिखाओगी? क्या मुझे मरना है? क्या मुझे जीना है? क्यों? तुम्हारा बेटा डरा हुआ है, भटका हुआ है, न जी सकता है, न मर सकता है।"
+  },
+  "Let me clear my mind and pray. I shall close my eyes and think of the Servants.": {
+   "es": "Despejaré mi mente y rezaré. Cerraré los ojos y pensaré en los Servidores.",
+   "zh": "让我静下心来祈祷。我要闭上眼睛，想着侍者们。",
+   "kn": "ಮನಸ್ಸನ್ನು ತಿಳಿಗೊಳಿಸಿ ಪ್ರಾರ್ಥಿಸುತ್ತೇನೆ. ಕಣ್ಣು ಮುಚ್ಚಿ ಸೇವಕರನ್ನು ಧ್ಯಾನಿಸುತ್ತೇನೆ.",
+   "hi": "मन को शांत करके प्रार्थना करता हूँ। आँखें बंद करके सेवकों का ध्यान करता हूँ।"
+  },
+  "The Ram Lord!": {
+   "es": "¡El Señor Carnero!",
+   "zh": "公羊大人！",
+   "kn": "ಟಗರು ಪ್ರಭು!",
+   "hi": "मेढ़ा प्रभु!"
+  },
+  "The Tiger Lord!": {
+   "es": "¡El Señor Tigre!",
+   "zh": "老虎大人！",
+   "kn": "ಹುಲಿ ಪ್ರಭು!",
+   "hi": "बाघ प्रभु!"
+  },
+  "The Dolphin Lord!": {
+   "es": "¡El Señor Delfín!",
+   "zh": "海豚大人！",
+   "kn": "ಮೀನು ಪ್ರಭು!",
+   "hi": "डॉल्फ़िन प्रभु!"
+  },
+  "The Eagle Lord!": {
+   "es": "¡El Señor Águila!",
+   "zh": "雄鹰大人！",
+   "kn": "ಹದ್ದು ಪ್ರಭು!",
+   "hi": "बाज़ प्रभु!"
+  },
+  "The Bull Lord!": {
+   "es": "¡El Señor Toro!",
+   "zh": "公牛大人！",
+   "kn": "ಗೂಳಿ ಪ್ರಭು!",
+   "hi": "बैल प्रभु!"
+  },
+  "The Dog Lord!": {
+   "es": "¡El Señor Perro!",
+   "zh": "神犬大人！",
+   "kn": "ನಾಯಿ ಪ್ರಭು!",
+   "hi": "श्वान प्रभु!"
+  },
+  "Kiriya… come, see me.": {
+   "es": "Kiriya… ven, mírame.",
+   "zh": "基里亚……来，来见我。",
+   "kn": "ಕಿರಿಯಾ… ಬಾ, ನನ್ನನ್ನು ನೋಡು.",
+   "hi": "किरिया… आओ, मुझे देखो।"
+  },
+  "Is that… no, is that her?": {
+   "es": "¿Es eso… no, es ella?",
+   "zh": "那是……不，那是她吗？",
+   "kn": "ಅದು… ಇಲ್ಲ, ಅದು ಅವಳೇ?",
+   "hi": "क्या वह… नहीं, क्या वह वही है?"
+  },
+  "The Goddess!": {
+   "es": "¡La Diosa!",
+   "zh": "女神！",
+   "kn": "ದೇವಿ!",
+   "hi": "देवी!"
+  },
+  "As you say, Lord": {
+   "es": "Como ordene, mi Señor",
+   "zh": "遵命，大人",
+   "kn": "ನೀವು ಹೇಳಿದಂತೆ, ಪ್ರಭು",
+   "hi": "जैसी आपकी आज्ञा, प्रभु"
+  },
+  "No, Sire": {
+   "es": "No, mi Señor",
+   "zh": "不，大人",
+   "kn": "ಇಲ್ಲ, ಸ್ವಾಮಿ",
+   "hi": "नहीं, स्वामी"
+  },
+  "Oh, Kiriya. Answer my question, and I will help you. Do not answer, and I will send you back to your fate.": {
+   "es": "Oh, Kiriya. Responde a mi pregunta y te ayudaré. Si no respondes, te devolveré a tu destino.",
+   "zh": "哦，基里亚。回答我的问题，我就会帮你。若不回答，我便把你送回你的命运。",
+   "kn": "ಓ, ಕಿರಿಯಾ. ನನ್ನ ಪ್ರಶ್ನೆಗೆ ಉತ್ತರಿಸು, ನಾನು ನಿನಗೆ ಸಹಾಯ ಮಾಡುವೆನು. ಉತ್ತರಿಸದಿದ್ದರೆ, ನಿನ್ನನ್ನು ನಿನ್ನ ವಿಧಿಗೆ ಹಿಂದಿರುಗಿಸುವೆನು.",
+   "hi": "ओ, किरिया। मेरे प्रश्न का उत्तर दो, मैं तुम्हारी सहायता करूँगा। उत्तर नहीं दोगे, तो मैं तुम्हें तुम्हारी नियति के पास लौटा दूँगा।"
+  },
+  "My Kiriya, answer my question, and I will help you. Do not answer, and I will send you back to your fate.": {
+   "es": "Mi Kiriya, responde a mi pregunta y te ayudaré. Si no respondes, te devolveré a tu destino.",
+   "zh": "我的基里亚，回答我的问题，我就会帮你。若不回答，我便把你送回你的命运。",
+   "kn": "ನನ್ನ ಕಿರಿಯಾ, ನನ್ನ ಪ್ರಶ್ನೆಗೆ ಉತ್ತರಿಸು, ನಾನು ನಿನಗೆ ಸಹಾಯ ಮಾಡುವೆನು. ಉತ್ತರಿಸದಿದ್ದರೆ, ನಿನ್ನನ್ನು ನಿನ್ನ ವಿಧಿಗೆ ಹಿಂದಿರುಗಿಸುವೆನು.",
+   "hi": "मेरे किरिया, मेरे प्रश्न का उत्तर दो, मैं तुम्हारी सहायता करूँगा। उत्तर नहीं दोगे, तो मैं तुम्हें तुम्हारी नियति के पास लौटा दूँगा।"
+  },
+  "Our son, Kiriya. Answer my question, and I will help you. Do not answer, and I will send you back to your fate.": {
+   "es": "Nuestro hijo, Kiriya. Responde a mi pregunta y te ayudaré. Si no respondes, te devolveré a tu destino.",
+   "zh": "我们的孩子，基里亚。回答我的问题，我就会帮你。若不回答，我便把你送回你的命运。",
+   "kn": "ನಮ್ಮ ಮಗನೇ, ಕಿರಿಯಾ. ನನ್ನ ಪ್ರಶ್ನೆಗೆ ಉತ್ತರಿಸು, ನಾನು ನಿನಗೆ ಸಹಾಯ ಮಾಡುವೆನು. ಉತ್ತರಿಸದಿದ್ದರೆ, ನಿನ್ನನ್ನು ನಿನ್ನ ವಿಧಿಗೆ ಹಿಂದಿರುಗಿಸುವೆನು.",
+   "hi": "हमारे बेटे, किरिया। मेरे प्रश्न का उत्तर दो, मैं तुम्हारी सहायता करूँगा। उत्तर नहीं दोगे, तो मैं तुम्हें तुम्हारी नियति के पास लौटा दूँगा।"
+  },
+  "Kiriya, answer my question, and I will help you. Do not answer, and I will send you back to your fate.": {
+   "es": "Kiriya, responde a mi pregunta y te ayudaré. Si no respondes, te devolveré a tu destino.",
+   "zh": "基里亚，回答我的问题，我就会帮你。若不回答，我便把你送回你的命运。",
+   "kn": "ಕಿರಿಯಾ, ನನ್ನ ಪ್ರಶ್ನೆಗೆ ಉತ್ತರಿಸು, ನಾನು ನಿನಗೆ ಸಹಾಯ ಮಾಡುವೆನು. ಉತ್ತರಿಸದಿದ್ದರೆ, ನಿನ್ನನ್ನು ನಿನ್ನ ವಿಧಿಗೆ ಹಿಂದಿರುಗಿಸುವೆನು.",
+   "hi": "किरिया, मेरे प्रश्न का उत्तर दो, मैं तुम्हारी सहायता करूँगा। उत्तर नहीं दोगे, तो मैं तुम्हें तुम्हारी नियति के पास लौटा दूँगा।"
+  },
+  "No betel leaf, no lime paste, no color, yet the lips are red; no rain, no cost, yet the body is green. What is it?": {
+   "es": "Sin hoja de betel, sin pasta de cal, sin color, y aun así sus labios son rojos; sin lluvia, sin costo, y aun así su cuerpo es verde. ¿Qué es?",
+   "zh": "没有槟榔叶，没有石灰膏，也没有颜料，嘴唇却是红的；没有雨水，不花分文，身子却是绿的。这是什么？",
+   "kn": "ವೀಳ್ಯದೆಲೆ ಇಲ್ಲ, ಸುಣ್ಣ ಇಲ್ಲ, ಬಣ್ಣ ಇಲ್ಲ, ಆದರೂ ತುಟಿ ಕೆಂಪು; ಮಳೆ ಇಲ್ಲ, ಖರ್ಚಿಲ್ಲ, ಆದರೂ ಮೈ ಹಸಿರು. ಅದು ಏನು?",
+   "hi": "न पान का पत्ता, न चूना, न रंग, फिर भी होंठ लाल; न बारिश, न कोई ख़र्च, फिर भी तन हरा। यह क्या है?"
+  },
+  "You are incorrect. I will give you two more tries. No betel leaf, no lime paste, no color, yet the lips are red; no rain, no cost, yet the body is green. What is it?": {
+   "es": "Te equivocas. Te daré dos intentos más. Sin hoja de betel, sin pasta de cal, sin color, y aun así sus labios son rojos; sin lluvia, sin costo, y aun así su cuerpo es verde. ¿Qué es?",
+   "zh": "你答错了。我再给你两次机会。没有槟榔叶，没有石灰膏，也没有颜料，嘴唇却是红的；没有雨水，不花分文，身子却是绿的。这是什么？",
+   "kn": "ನಿನ್ನ ಉತ್ತರ ತಪ್ಪು. ನಿನಗೆ ಇನ್ನೂ ಎರಡು ಅವಕಾಶಗಳನ್ನು ಕೊಡುವೆನು. ವೀಳ್ಯದೆಲೆ ಇಲ್ಲ, ಸುಣ್ಣ ಇಲ್ಲ, ಬಣ್ಣ ಇಲ್ಲ, ಆದರೂ ತುಟಿ ಕೆಂಪು; ಮಳೆ ಇಲ್ಲ, ಖರ್ಚಿಲ್ಲ, ಆದರೂ ಮೈ ಹಸಿರು. ಅದು ಏನು?",
+   "hi": "तुम्हारा उत्तर ग़लत है। मैं तुम्हें दो और मौक़े दूँगा। न पान का पत्ता, न चूना, न रंग, फिर भी होंठ लाल; न बारिश, न कोई ख़र्च, फिर भी तन हरा। यह क्या है?"
+  },
+  "You are incorrect. I will give you one more try. No betel leaf, no lime paste, no color, yet the lips are red; no rain, no cost, yet the body is green. What is it?": {
+   "es": "Te equivocas. Te daré un intento más. Sin hoja de betel, sin pasta de cal, sin color, y aun así sus labios son rojos; sin lluvia, sin costo, y aun así su cuerpo es verde. ¿Qué es?",
+   "zh": "你答错了。我再给你一次机会。没有槟榔叶，没有石灰膏，也没有颜料，嘴唇却是红的；没有雨水，不花分文，身子却是绿的。这是什么？",
+   "kn": "ನಿನ್ನ ಉತ್ತರ ತಪ್ಪು. ನಿನಗೆ ಇನ್ನೊಂದು ಅವಕಾಶ ಕೊಡುವೆನು. ವೀಳ್ಯದೆಲೆ ಇಲ್ಲ, ಸುಣ್ಣ ಇಲ್ಲ, ಬಣ್ಣ ಇಲ್ಲ, ಆದರೂ ತುಟಿ ಕೆಂಪು; ಮಳೆ ಇಲ್ಲ, ಖರ್ಚಿಲ್ಲ, ಆದರೂ ಮೈ ಹಸಿರು. ಅದು ಏನು?",
+   "hi": "तुम्हारा उत्तर ग़लत है। मैं तुम्हें एक और मौक़ा दूँगा। न पान का पत्ता, न चूना, न रंग, फिर भी होंठ लाल; न बारिश, न कोई ख़र्च, फिर भी तन हरा। यह क्या है?"
+  },
+  "A tail-like rein for a tiny coin-sized horse. What is it?": {
+   "es": "Una rienda como una cola para un caballito del tamaño de una moneda. ¿Qué es?",
+   "zh": "一匹硬币大小的小马，拖着一条像尾巴的缰绳。这是什么？",
+   "kn": "ನಾಣ್ಯದಷ್ಟು ಪುಟ್ಟ ಕುದುರೆಗೆ ಬಾಲದಂತಹ ಲಗಾಮು. ಅದು ಏನು?",
+   "hi": "सिक्के जितने नन्हे घोड़े की, पूँछ जैसी लगाम। यह क्या है?"
+  },
+  "You are incorrect. I will give you two more tries. A tail-like rein for a tiny coin-sized horse. What is it?": {
+   "es": "Te equivocas. Te daré dos intentos más. Una rienda como una cola para un caballito del tamaño de una moneda. ¿Qué es?",
+   "zh": "你答错了。我再给你两次机会。一匹硬币大小的小马，拖着一条像尾巴的缰绳。这是什么？",
+   "kn": "ನಿನ್ನ ಉತ್ತರ ತಪ್ಪು. ನಿನಗೆ ಇನ್ನೂ ಎರಡು ಅವಕಾಶಗಳನ್ನು ಕೊಡುವೆನು. ನಾಣ್ಯದಷ್ಟು ಪುಟ್ಟ ಕುದುರೆಗೆ ಬಾಲದಂತಹ ಲಗಾಮು. ಅದು ಏನು?",
+   "hi": "तुम्हारा उत्तर ग़लत है। मैं तुम्हें दो और मौक़े दूँगा। सिक्के जितने नन्हे घोड़े की, पूँछ जैसी लगाम। यह क्या है?"
+  },
+  "You are incorrect. I will give you one more try. A tail-like rein for a tiny coin-sized horse. What is it?": {
+   "es": "Te equivocas. Te daré un intento más. Una rienda como una cola para un caballito del tamaño de una moneda. ¿Qué es?",
+   "zh": "你答错了。我再给你一次机会。一匹硬币大小的小马，拖着一条像尾巴的缰绳。这是什么？",
+   "kn": "ನಿನ್ನ ಉತ್ತರ ತಪ್ಪು. ನಿನಗೆ ಇನ್ನೊಂದು ಅವಕಾಶ ಕೊಡುವೆನು. ನಾಣ್ಯದಷ್ಟು ಪುಟ್ಟ ಕುದುರೆಗೆ ಬಾಲದಂತಹ ಲಗಾಮು. ಅದು ಏನು?",
+   "hi": "तुम्हारा उत्तर ग़लत है। मैं तुम्हें एक और मौक़ा दूँगा। सिक्के जितने नन्हे घोड़े की, पूँछ जैसी लगाम। यह क्या है?"
+  },
+  "I have many teeth, but I do not bite; even when held in your hand, I strike no one. I travel across your head every single day, and neatly arrange your scattered mess. What am I?": {
+   "es": "Tengo muchos dientes, pero no muerdo; aunque me sostengas en la mano, no golpeo a nadie. Recorro tu cabeza todos los días y ordeno con cuidado tu desorden. ¿Qué soy?",
+   "zh": "我有很多牙齿，却从不咬人；即使被你握在手里，我也不打任何人。我每天都在你头上走一遍，把你凌乱的头发理得整整齐齐。我是什么？",
+   "kn": "ನನಗೆ ಹಲವು ಹಲ್ಲುಗಳಿವೆ, ಆದರೆ ನಾನು ಕಚ್ಚುವುದಿಲ್ಲ; ನಿನ್ನ ಕೈಯಲ್ಲಿದ್ದರೂ ಯಾರನ್ನೂ ಹೊಡೆಯುವುದಿಲ್ಲ. ಪ್ರತಿದಿನ ನಿನ್ನ ತಲೆಯ ಮೇಲೆ ಸಂಚರಿಸಿ, ಚದುರಿದ ಕೂದಲನ್ನು ಅಚ್ಚುಕಟ್ಟಾಗಿ ಹೊಂದಿಸುತ್ತೇನೆ. ನಾನು ಏನು?",
+   "hi": "मेरे बहुत से दाँत हैं, पर मैं काटता नहीं; तुम्हारे हाथ में रहकर भी किसी को मारता नहीं। हर दिन तुम्हारे सिर पर घूमता हूँ, और तुम्हारे बिखरे बालों को सँवार देता हूँ। मैं क्या हूँ?"
+  },
+  "You are incorrect. I will give you two more tries. I have many teeth, but I do not bite; even when held in your hand, I strike no one. I travel across your head every single day, and neatly arrange your scattered mess. What am I?": {
+   "es": "Te equivocas. Te daré dos intentos más. Tengo muchos dientes, pero no muerdo; aunque me sostengas en la mano, no golpeo a nadie. Recorro tu cabeza todos los días y ordeno con cuidado tu desorden. ¿Qué soy?",
+   "zh": "你答错了。我再给你两次机会。我有很多牙齿，却从不咬人；即使被你握在手里，我也不打任何人。我每天都在你头上走一遍，把你凌乱的头发理得整整齐齐。我是什么？",
+   "kn": "ನಿನ್ನ ಉತ್ತರ ತಪ್ಪು. ನಿನಗೆ ಇನ್ನೂ ಎರಡು ಅವಕಾಶಗಳನ್ನು ಕೊಡುವೆನು. ನನಗೆ ಹಲವು ಹಲ್ಲುಗಳಿವೆ, ಆದರೆ ನಾನು ಕಚ್ಚುವುದಿಲ್ಲ; ನಿನ್ನ ಕೈಯಲ್ಲಿದ್ದರೂ ಯಾರನ್ನೂ ಹೊಡೆಯುವುದಿಲ್ಲ. ಪ್ರತಿದಿನ ನಿನ್ನ ತಲೆಯ ಮೇಲೆ ಸಂಚರಿಸಿ, ಚದುರಿದ ಕೂದಲನ್ನು ಅಚ್ಚುಕಟ್ಟಾಗಿ ಹೊಂದಿಸುತ್ತೇನೆ. ನಾನು ಏನು?",
+   "hi": "तुम्हारा उत्तर ग़लत है। मैं तुम्हें दो और मौक़े दूँगा। मेरे बहुत से दाँत हैं, पर मैं काटता नहीं; तुम्हारे हाथ में रहकर भी किसी को मारता नहीं। हर दिन तुम्हारे सिर पर घूमता हूँ, और तुम्हारे बिखरे बालों को सँवार देता हूँ। मैं क्या हूँ?"
+  },
+  "You are incorrect. I will give you one more try. I have many teeth, but I do not bite; even when held in your hand, I strike no one. I travel across your head every single day, and neatly arrange your scattered mess. What am I?": {
+   "es": "Te equivocas. Te daré un intento más. Tengo muchos dientes, pero no muerdo; aunque me sostengas en la mano, no golpeo a nadie. Recorro tu cabeza todos los días y ordeno con cuidado tu desorden. ¿Qué soy?",
+   "zh": "你答错了。我再给你一次机会。我有很多牙齿，却从不咬人；即使被你握在手里，我也不打任何人。我每天都在你头上走一遍，把你凌乱的头发理得整整齐齐。我是什么？",
+   "kn": "ನಿನ್ನ ಉತ್ತರ ತಪ್ಪು. ನಿನಗೆ ಇನ್ನೊಂದು ಅವಕಾಶ ಕೊಡುವೆನು. ನನಗೆ ಹಲವು ಹಲ್ಲುಗಳಿವೆ, ಆದರೆ ನಾನು ಕಚ್ಚುವುದಿಲ್ಲ; ನಿನ್ನ ಕೈಯಲ್ಲಿದ್ದರೂ ಯಾರನ್ನೂ ಹೊಡೆಯುವುದಿಲ್ಲ. ಪ್ರತಿದಿನ ನಿನ್ನ ತಲೆಯ ಮೇಲೆ ಸಂಚರಿಸಿ, ಚದುರಿದ ಕೂದಲನ್ನು ಅಚ್ಚುಕಟ್ಟಾಗಿ ಹೊಂದಿಸುತ್ತೇನೆ. ನಾನು ಏನು?",
+   "hi": "तुम्हारा उत्तर ग़लत है। मैं तुम्हें एक और मौक़ा दूँगा। मेरे बहुत से दाँत हैं, पर मैं काटता नहीं; तुम्हारे हाथ में रहकर भी किसी को मारता नहीं। हर दिन तुम्हारे सिर पर घूमता हूँ, और तुम्हारे बिखरे बालों को सँवार देता हूँ। मैं क्या हूँ?"
+  },
+  "It has a tuft of hair, yet it is not a sage. Though it has three eyes, it is not the Goddess. Though it has milk, it is not a cow. If broken, it gives sweet meat. What is it?": {
+   "es": "Tiene un mechón de pelo, pero no es un sabio. Aunque tiene tres ojos, no es la Diosa. Aunque tiene leche, no es una vaca. Si se rompe, da una pulpa dulce. ¿Qué es?",
+   "zh": "它有一撮毛，却不是圣人。它有三只眼，却不是女神。它有奶，却不是母牛。把它打开，就有甜甜的果肉。这是什么？",
+   "kn": "ಅದಕ್ಕೆ ಜುಟ್ಟು ಇದೆ, ಆದರೆ ಅದು ಋಷಿಯಲ್ಲ. ಮೂರು ಕಣ್ಣುಗಳಿವೆ, ಆದರೆ ಅದು ದೇವಿಯಲ್ಲ. ಹಾಲು ಇದೆ, ಆದರೆ ಅದು ಹಸುವಲ್ಲ. ಒಡೆದರೆ ಸಿಹಿಯಾದ ತಿರುಳು ಕೊಡುತ್ತದೆ. ಅದು ಏನು?",
+   "hi": "इसकी चोटी है, पर यह साधु नहीं। इसकी तीन आँखें हैं, पर यह देवी नहीं। इसमें दूध है, पर यह गाय नहीं। तोड़ो तो मीठी गिरी देता है। यह क्या है?"
+  },
+  "You are incorrect. I will give you two more tries. It has a tuft of hair, yet it is not a sage. Though it has three eyes, it is not the Goddess. Though it has milk, it is not a cow. If broken, it gives sweet meat. What is it?": {
+   "es": "Te equivocas. Te daré dos intentos más. Tiene un mechón de pelo, pero no es un sabio. Aunque tiene tres ojos, no es la Diosa. Aunque tiene leche, no es una vaca. Si se rompe, da una pulpa dulce. ¿Qué es?",
+   "zh": "你答错了。我再给你两次机会。它有一撮毛，却不是圣人。它有三只眼，却不是女神。它有奶，却不是母牛。把它打开，就有甜甜的果肉。这是什么？",
+   "kn": "ನಿನ್ನ ಉತ್ತರ ತಪ್ಪು. ನಿನಗೆ ಇನ್ನೂ ಎರಡು ಅವಕಾಶಗಳನ್ನು ಕೊಡುವೆನು. ಅದಕ್ಕೆ ಜುಟ್ಟು ಇದೆ, ಆದರೆ ಅದು ಋಷಿಯಲ್ಲ. ಮೂರು ಕಣ್ಣುಗಳಿವೆ, ಆದರೆ ಅದು ದೇವಿಯಲ್ಲ. ಹಾಲು ಇದೆ, ಆದರೆ ಅದು ಹಸುವಲ್ಲ. ಒಡೆದರೆ ಸಿಹಿಯಾದ ತಿರುಳು ಕೊಡುತ್ತದೆ. ಅದು ಏನು?",
+   "hi": "तुम्हारा उत्तर ग़लत है। मैं तुम्हें दो और मौक़े दूँगा। इसकी चोटी है, पर यह साधु नहीं। इसकी तीन आँखें हैं, पर यह देवी नहीं। इसमें दूध है, पर यह गाय नहीं। तोड़ो तो मीठी गिरी देता है। यह क्या है?"
+  },
+  "You are incorrect. I will give you one more try. It has a tuft of hair, yet it is not a sage. Though it has three eyes, it is not the Goddess. Though it has milk, it is not a cow. If broken, it gives sweet meat. What is it?": {
+   "es": "Te equivocas. Te daré un intento más. Tiene un mechón de pelo, pero no es un sabio. Aunque tiene tres ojos, no es la Diosa. Aunque tiene leche, no es una vaca. Si se rompe, da una pulpa dulce. ¿Qué es?",
+   "zh": "你答错了。我再给你一次机会。它有一撮毛，却不是圣人。它有三只眼，却不是女神。它有奶，却不是母牛。把它打开，就有甜甜的果肉。这是什么？",
+   "kn": "ನಿನ್ನ ಉತ್ತರ ತಪ್ಪು. ನಿನಗೆ ಇನ್ನೊಂದು ಅವಕಾಶ ಕೊಡುವೆನು. ಅದಕ್ಕೆ ಜುಟ್ಟು ಇದೆ, ಆದರೆ ಅದು ಋಷಿಯಲ್ಲ. ಮೂರು ಕಣ್ಣುಗಳಿವೆ, ಆದರೆ ಅದು ದೇವಿಯಲ್ಲ. ಹಾಲು ಇದೆ, ಆದರೆ ಅದು ಹಸುವಲ್ಲ. ಒಡೆದರೆ ಸಿಹಿಯಾದ ತಿರುಳು ಕೊಡುತ್ತದೆ. ಅದು ಏನು?",
+   "hi": "तुम्हारा उत्तर ग़लत है। मैं तुम्हें एक और मौक़ा दूँगा। इसकी चोटी है, पर यह साधु नहीं। इसकी तीन आँखें हैं, पर यह देवी नहीं। इसमें दूध है, पर यह गाय नहीं। तोड़ो तो मीठी गिरी देता है। यह क्या है?"
+  },
+  "She has no legs, yet walks forever and does not stop for anyone, not even for a second. Once gone, she never comes back again. Yet, she moves everyone's life forward. Who is she?": {
+   "es": "No tiene piernas, pero camina para siempre y no se detiene por nadie, ni por un segundo. Una vez que se va, nunca regresa. Aun así, hace avanzar la vida de todos. ¿Quién es?",
+   "zh": "她没有腿，却永远在走，不为任何人停留，哪怕一秒。一旦离去，就永不回来。可她推动着每个人的生活向前。她是谁？",
+   "kn": "ಅವಳಿಗೆ ಕಾಲುಗಳಿಲ್ಲ, ಆದರೂ ಎಂದೆಂದಿಗೂ ನಡೆಯುತ್ತಾಳೆ, ಯಾರಿಗಾಗಿಯೂ ಒಂದು ಕ್ಷಣವೂ ನಿಲ್ಲುವುದಿಲ್ಲ. ಒಮ್ಮೆ ಹೋದರೆ ಮತ್ತೆ ಬರುವುದಿಲ್ಲ. ಆದರೂ ಎಲ್ಲರ ಬದುಕನ್ನು ಮುಂದೆ ನಡೆಸುತ್ತಾಳೆ. ಅವಳು ಯಾರು?",
+   "hi": "उसके पैर नहीं, फिर भी वह सदा चलती रहती है, किसी के लिए एक पल भी नहीं रुकती। एक बार चली जाए तो फिर कभी नहीं लौटती। फिर भी वह सबके जीवन को आगे बढ़ाती है। वह कौन है?"
+  },
+  "You are incorrect. I will give you two more tries. She has no legs, yet walks forever and does not stop for anyone, not even for a second. Once gone, she never comes back again. Yet, she moves everyone's life forward. Who is she?": {
+   "es": "Te equivocas. Te daré dos intentos más. No tiene piernas, pero camina para siempre y no se detiene por nadie, ni por un segundo. Una vez que se va, nunca regresa. Aun así, hace avanzar la vida de todos. ¿Quién es?",
+   "zh": "你答错了。我再给你两次机会。她没有腿，却永远在走，不为任何人停留，哪怕一秒。一旦离去，就永不回来。可她推动着每个人的生活向前。她是谁？",
+   "kn": "ನಿನ್ನ ಉತ್ತರ ತಪ್ಪು. ನಿನಗೆ ಇನ್ನೂ ಎರಡು ಅವಕಾಶಗಳನ್ನು ಕೊಡುವೆನು. ಅವಳಿಗೆ ಕಾಲುಗಳಿಲ್ಲ, ಆದರೂ ಎಂದೆಂದಿಗೂ ನಡೆಯುತ್ತಾಳೆ, ಯಾರಿಗಾಗಿಯೂ ಒಂದು ಕ್ಷಣವೂ ನಿಲ್ಲುವುದಿಲ್ಲ. ಒಮ್ಮೆ ಹೋದರೆ ಮತ್ತೆ ಬರುವುದಿಲ್ಲ. ಆದರೂ ಎಲ್ಲರ ಬದುಕನ್ನು ಮುಂದೆ ನಡೆಸುತ್ತಾಳೆ. ಅವಳು ಯಾರು?",
+   "hi": "तुम्हारा उत्तर ग़लत है। मैं तुम्हें दो और मौक़े दूँगा। उसके पैर नहीं, फिर भी वह सदा चलती रहती है, किसी के लिए एक पल भी नहीं रुकती। एक बार चली जाए तो फिर कभी नहीं लौटती। फिर भी वह सबके जीवन को आगे बढ़ाती है। वह कौन है?"
+  },
+  "You are incorrect. I will give you one more try. She has no legs, yet walks forever and does not stop for anyone, not even for a second. Once gone, she never comes back again. Yet, she moves everyone's life forward. Who is she?": {
+   "es": "Te equivocas. Te daré un intento más. No tiene piernas, pero camina para siempre y no se detiene por nadie, ni por un segundo. Una vez que se va, nunca regresa. Aun así, hace avanzar la vida de todos. ¿Quién es?",
+   "zh": "你答错了。我再给你一次机会。她没有腿，却永远在走，不为任何人停留，哪怕一秒。一旦离去，就永不回来。可她推动着每个人的生活向前。她是谁？",
+   "kn": "ನಿನ್ನ ಉತ್ತರ ತಪ್ಪು. ನಿನಗೆ ಇನ್ನೊಂದು ಅವಕಾಶ ಕೊಡುವೆನು. ಅವಳಿಗೆ ಕಾಲುಗಳಿಲ್ಲ, ಆದರೂ ಎಂದೆಂದಿಗೂ ನಡೆಯುತ್ತಾಳೆ, ಯಾರಿಗಾಗಿಯೂ ಒಂದು ಕ್ಷಣವೂ ನಿಲ್ಲುವುದಿಲ್ಲ. ಒಮ್ಮೆ ಹೋದರೆ ಮತ್ತೆ ಬರುವುದಿಲ್ಲ. ಆದರೂ ಎಲ್ಲರ ಬದುಕನ್ನು ಮುಂದೆ ನಡೆಸುತ್ತಾಳೆ. ಅವಳು ಯಾರು?",
+   "hi": "तुम्हारा उत्तर ग़लत है। मैं तुम्हें एक और मौक़ा दूँगा। उसके पैर नहीं, फिर भी वह सदा चलती रहती है, किसी के लिए एक पल भी नहीं रुकती। एक बार चली जाए तो फिर कभी नहीं लौटती। फिर भी वह सबके जीवन को आगे बढ़ाती है। वह कौन है?"
+  },
+  "Born from water and raised within water, yet the moment it meets water again, it fades away and dies.": {
+   "es": "Nace del agua y crece en el agua, pero en el momento en que vuelve a tocar el agua, se desvanece y muere.",
+   "zh": "生于水，长于水，可一旦再遇见水，便消融而逝。",
+   "kn": "ನೀರಿನಲ್ಲಿ ಹುಟ್ಟಿ, ನೀರಿನಲ್ಲೇ ಬೆಳೆದು, ಮತ್ತೆ ನೀರನ್ನು ಸೇರಿದ ಕ್ಷಣವೇ ಕರಗಿ ಮಾಯವಾಗುತ್ತದೆ.",
+   "hi": "पानी से जन्मा, पानी में पला, फिर भी जैसे ही पानी से मिलता है, घुलकर मिट जाता है।"
+  },
+  "You are incorrect. I will give you two more tries. Born from water and raised within water, yet the moment it meets water again, it fades away and dies. What is it?": {
+   "es": "Te equivocas. Te daré dos intentos más. Nace del agua y crece en el agua, pero en el momento en que vuelve a tocar el agua, se desvanece y muere. ¿Qué es?",
+   "zh": "你答错了。我再给你两次机会。生于水，长于水，可一旦再遇见水，便消融而逝。这是什么？",
+   "kn": "ನಿನ್ನ ಉತ್ತರ ತಪ್ಪು. ನಿನಗೆ ಇನ್ನೂ ಎರಡು ಅವಕಾಶಗಳನ್ನು ಕೊಡುವೆನು. ನೀರಿನಲ್ಲಿ ಹುಟ್ಟಿ, ನೀರಿನಲ್ಲೇ ಬೆಳೆದು, ಮತ್ತೆ ನೀರನ್ನು ಸೇರಿದ ಕ್ಷಣವೇ ಕರಗಿ ಮಾಯವಾಗುತ್ತದೆ. ಅದು ಏನು?",
+   "hi": "तुम्हारा उत्तर ग़लत है। मैं तुम्हें दो और मौक़े दूँगा। पानी से जन्मा, पानी में पला, फिर भी जैसे ही पानी से मिलता है, घुलकर मिट जाता है। यह क्या है?"
+  },
+  "You are incorrect. I will give you one more try. Born from water and raised within water, yet the moment it meets water again, it fades away and dies. What is it?": {
+   "es": "Te equivocas. Te daré un intento más. Nace del agua y crece en el agua, pero en el momento en que vuelve a tocar el agua, se desvanece y muere. ¿Qué es?",
+   "zh": "你答错了。我再给你一次机会。生于水，长于水，可一旦再遇见水，便消融而逝。这是什么？",
+   "kn": "ನಿನ್ನ ಉತ್ತರ ತಪ್ಪು. ನಿನಗೆ ಇನ್ನೊಂದು ಅವಕಾಶ ಕೊಡುವೆನು. ನೀರಿನಲ್ಲಿ ಹುಟ್ಟಿ, ನೀರಿನಲ್ಲೇ ಬೆಳೆದು, ಮತ್ತೆ ನೀರನ್ನು ಸೇರಿದ ಕ್ಷಣವೇ ಕರಗಿ ಮಾಯವಾಗುತ್ತದೆ. ಅದು ಏನು?",
+   "hi": "तुम्हारा उत्तर ग़लत है। मैं तुम्हें एक और मौक़ा दूँगा। पानी से जन्मा, पानी में पला, फिर भी जैसे ही पानी से मिलता है, घुलकर मिट जाता है। यह क्या है?"
+  },
+  "You are incorrect. Return to your fate, child. Your head is clouded. Be at Peace.": {
+   "es": "Te equivocas. Vuelve a tu destino, niño. Tu mente está nublada. Ve en paz.",
+   "zh": "你答错了。回到你的命运中去吧，孩子。你的心被迷雾遮蔽了。愿你安宁。",
+   "kn": "ನಿನ್ನ ಉತ್ತರ ತಪ್ಪು. ಮಗುವೇ, ನಿನ್ನ ವಿಧಿಗೆ ಹಿಂದಿರುಗು. ನಿನ್ನ ಮನಸ್ಸು ಮಸುಕಾಗಿದೆ. ಶಾಂತಿಯಿಂದಿರು.",
+   "hi": "तुम्हारा उत्तर ग़लत है। अपनी नियति के पास लौट जाओ, बच्चे। तुम्हारा मन धुंधला है। शांति से रहो।"
+  },
+  "My son, you are correct. I shall give you jewellery. The Mother will find you pleasing. Find my brothers, and they too shall bless the land with her Grace.": {
+   "es": "Hijo mío, tienes razón. Te daré joyas. La Madre te encontrará agradable. Busca a mis hermanos, y ellos también bendecirán la tierra con su Gracia.",
+   "zh": "我的孩子，你答对了。我将赐你珠宝首饰，母神会喜欢你的。去找我的兄弟们吧，他们也会以她的恩典祝福这片土地。",
+   "kn": "ಮಗನೇ, ನಿನ್ನ ಉತ್ತರ ಸರಿ. ನಾನು ನಿನಗೆ ಆಭರಣಗಳನ್ನು ಕೊಡುವೆನು. ತಾಯಿ ನಿನ್ನನ್ನು ಮೆಚ್ಚುವಳು. ನನ್ನ ಸಹೋದರರನ್ನು ಹುಡುಕು, ಅವರೂ ಅವಳ ಕೃಪೆಯಿಂದ ಈ ನೆಲವನ್ನು ಹರಸುವರು.",
+   "hi": "मेरे बेटे, तुम्हारा उत्तर सही है। मैं तुम्हें आभूषण दूँगा। माँ तुमसे प्रसन्न होंगी। मेरे भाइयों को खोजो, वे भी उसकी कृपा से इस धरती को आशीर्वाद देंगे।"
+  },
+  "My son, you are correct. I shall give cotton and sheep to the land to weave clothes for you. The Mother will be pleased. Find my brothers, and they too shall bless the land with her Grace.": {
+   "es": "Hijo mío, tienes razón. Daré algodón y ovejas a la tierra para tejer tu ropa. La Madre estará complacida. Busca a mis hermanos, y ellos también bendecirán la tierra con su Gracia.",
+   "zh": "我的孩子，你答对了。我将赐予这片土地棉花和羊群，为你织衣。母神会很欣慰。去找我的兄弟们吧，他们也会以她的恩典祝福这片土地。",
+   "kn": "ಮಗನೇ, ನಿನ್ನ ಉತ್ತರ ಸರಿ. ನಿನಗಾಗಿ ಬಟ್ಟೆ ನೇಯಲು ಈ ನೆಲಕ್ಕೆ ಹತ್ತಿ ಮತ್ತು ಕುರಿಗಳನ್ನು ಕೊಡುವೆನು. ತಾಯಿ ಸಂತೋಷಪಡುವಳು. ನನ್ನ ಸಹೋದರರನ್ನು ಹುಡುಕು, ಅವರೂ ಅವಳ ಕೃಪೆಯಿಂದ ಈ ನೆಲವನ್ನು ಹರಸುವರು.",
+   "hi": "मेरे बेटे, तुम्हारा उत्तर सही है। तुम्हारे लिए कपड़े बुनने को मैं इस धरती को कपास और भेड़ें दूँगा। माँ प्रसन्न होंगी। मेरे भाइयों को खोजो, वे भी उसकी कृपा से इस धरती को आशीर्वाद देंगे।"
+  },
+  "My son, you are correct. I shall birth the water again. The Goddess will enjoy taking baths once again. Find my brothers, and they too shall bless the land with her Grace.": {
+   "es": "Hijo mío, tienes razón. Haré nacer el agua de nuevo. La Diosa volverá a disfrutar de sus baños. Busca a mis hermanos, y ellos también bendecirán la tierra con su Gracia.",
+   "zh": "我的孩子，你答对了。我将让水重新涌出。女神又能尽情沐浴了。去找我的兄弟们吧，他们也会以她的恩典祝福这片土地。",
+   "kn": "ಮಗನೇ, ನಿನ್ನ ಉತ್ತರ ಸರಿ. ನಾನು ಮತ್ತೆ ನೀರನ್ನು ಹುಟ್ಟಿಸುವೆನು. ದೇವಿ ಮತ್ತೆ ಸ್ನಾನವನ್ನು ಆನಂದಿಸುವಳು. ನನ್ನ ಸಹೋದರರನ್ನು ಹುಡುಕು, ಅವರೂ ಅವಳ ಕೃಪೆಯಿಂದ ಈ ನೆಲವನ್ನು ಹರಸುವರು.",
+   "hi": "मेरे बेटे, तुम्हारा उत्तर सही है। मैं फिर से जल को जन्म दूँगा। देवी फिर से स्नान का आनंद लेंगी। मेरे भाइयों को खोजो, वे भी उसकी कृपा से इस धरती को आशीर्वाद देंगे।"
+  },
+  "My son, you are correct. I will shepherd animals to our land again. The Mother finds the monkeys to be especially lively. Find my brothers, and they too shall bless the land with her Grace.": {
+   "es": "Hijo mío, tienes razón. Volveré a guiar a los animales hasta nuestra tierra. A la Madre los monos le parecen especialmente alegres. Busca a mis hermanos, y ellos también bendecirán la tierra con su Gracia.",
+   "zh": "我的孩子，你答对了。我将再次把动物引回我们的土地。母神觉得猴子格外活泼可爱。去找我的兄弟们吧，他们也会以她的恩典祝福这片土地。",
+   "kn": "ಮಗನೇ, ನಿನ್ನ ಉತ್ತರ ಸರಿ. ನಾನು ಮತ್ತೆ ಪ್ರಾಣಿಗಳನ್ನು ನಮ್ಮ ನೆಲಕ್ಕೆ ಕರೆತರುವೆನು. ತಾಯಿಗೆ ಕೋತಿಗಳು ವಿಶೇಷವಾಗಿ ಚುರುಕಾಗಿ ಕಾಣುತ್ತವೆ. ನನ್ನ ಸಹೋದರರನ್ನು ಹುಡುಕು, ಅವರೂ ಅವಳ ಕೃಪೆಯಿಂದ ಈ ನೆಲವನ್ನು ಹರಸುವರು.",
+   "hi": "मेरे बेटे, तुम्हारा उत्तर सही है। मैं फिर से पशुओं को हमारी धरती पर ले आऊँगा। माँ को बंदर ख़ास तौर पर चंचल लगते हैं। मेरे भाइयों को खोजो, वे भी उसकी कृपा से इस धरती को आशीर्वाद देंगे।"
+  },
+  "My son, you are correct. The grass will be mine, along with the soil. The Goddess has always loved the jasmine flowers and vegetable harvest. I have one brother left. He too shall bless the land with her Grace. Find him.": {
+   "es": "Hijo mío, tienes razón. La hierba será mía, junto con la tierra. A la Diosa siempre le han encantado las flores de jazmín y la cosecha de verduras. Me queda un hermano. Él también bendecirá la tierra con su Gracia. Búscalo.",
+   "zh": "我的孩子，你答对了。青草与土壤将归我掌管。女神一向喜爱茉莉花与蔬菜的丰收。我还剩一位兄弟，他也会以她的恩典祝福这片土地。去找他吧。",
+   "kn": "ಮಗನೇ, ನಿನ್ನ ಉತ್ತರ ಸರಿ. ಹುಲ್ಲು ಮತ್ತು ಮಣ್ಣು ನನ್ನದಾಗುವುದು. ದೇವಿಗೆ ಮಲ್ಲಿಗೆ ಹೂವು ಮತ್ತು ತರಕಾರಿ ಸುಗ್ಗಿ ಎಂದರೆ ಯಾವಾಗಲೂ ಪ್ರೀತಿ. ನನಗೆ ಇನ್ನೊಬ್ಬ ಸಹೋದರ ಉಳಿದಿದ್ದಾನೆ. ಅವನೂ ಅವಳ ಕೃಪೆಯಿಂದ ಈ ನೆಲವನ್ನು ಹರಸುವನು. ಅವನನ್ನು ಹುಡುಕು.",
+   "hi": "मेरे बेटे, तुम्हारा उत्तर सही है। घास और मिट्टी मेरी होंगी। देवी को चमेली के फूल और सब्ज़ियों की फ़सल हमेशा से प्रिय रही है। मेरा एक भाई बाक़ी है। वह भी उसकी कृपा से इस धरती को आशीर्वाद देगा। उसे खोजो।"
+  },
+  "My son, you are correct. I shall give you a spear. Perhaps you will find it useful for ploughing or shielding yourself. The only Son for the Mother needs his defense. You have met all my brothers, yes?": {
+   "es": "Hijo mío, tienes razón. Te daré una lanza. Quizás te sea útil para arar o para protegerte. El único Hijo de la Madre necesita defenderse. Ya conociste a todos mis hermanos, ¿verdad?",
+   "zh": "我的孩子，你答对了。我将赐你一支长矛。也许你可以用它犁地，或用它护身。母神唯一的儿子需要防身之物。我的兄弟们，你都已见过了吧？",
+   "kn": "ಮಗನೇ, ನಿನ್ನ ಉತ್ತರ ಸರಿ. ನಾನು ನಿನಗೆ ಒಂದು ಈಟಿಯನ್ನು ಕೊಡುವೆನು. ಉಳುಮೆಗೋ ನಿನ್ನನ್ನು ರಕ್ಷಿಸಿಕೊಳ್ಳಲೋ ಅದು ಉಪಯೋಗವಾಗಬಹುದು. ತಾಯಿಯ ಏಕೈಕ ಮಗನಿಗೆ ರಕ್ಷಣೆ ಬೇಕು. ನನ್ನ ಎಲ್ಲಾ ಸಹೋದರರನ್ನು ನೀನು ಭೇಟಿಯಾದೆಯಲ್ಲವೇ?",
+   "hi": "मेरे बेटे, तुम्हारा उत्तर सही है। मैं तुम्हें एक भाला दूँगा। शायद यह तुम्हें हल चलाने या अपनी रक्षा करने में काम आए। माँ के इकलौते बेटे को अपनी रक्षा चाहिए। तुम मेरे सभी भाइयों से मिल चुके हो, है न?"
+  },
+  "My, my, you have collected many things from us. The land looks ripe. Won't you look?": {
+   "es": "Vaya, vaya, has reunido muchas cosas de nosotros. La tierra se ve madura. ¿No quieres mirar?",
+   "zh": "哎呀呀，你从我们这里得到了好多东西。这片土地已经丰饶成熟了。你不去看看吗？",
+   "kn": "ಓಹೋ, ನಮ್ಮಿಂದ ನೀನು ಅನೇಕ ಕಾಣಿಕೆಗಳನ್ನು ಪಡೆದಿರುವೆ. ನೆಲ ಸಮೃದ್ಧವಾಗಿ ಕಾಣುತ್ತಿದೆ. ನೋಡುವುದಿಲ್ಲವೇ?",
+   "hi": "अरे वाह, तुमने हमसे बहुत कुछ पा लिया है। धरती पककर लहलहा रही है। देखोगे नहीं?"
+  },
+  "My… my land!": {
+   "es": "¡Mi… mi tierra!",
+   "zh": "我的……我的土地！",
+   "kn": "ನನ್ನ… ನನ್ನ ನೆಲ!",
+   "hi": "मेरी… मेरी धरती!"
+  },
+  "It has returned!": {
+   "es": "¡Ha vuelto!",
+   "zh": "它回来了！",
+   "kn": "ಅದು ಮರಳಿ ಬಂದಿದೆ!",
+   "hi": "यह लौट आई!"
+  },
+  "…I can eat, I can drink water.": {
+   "es": "…Puedo comer, puedo beber agua.",
+   "zh": "……我能吃饭了，我能喝水了。",
+   "kn": "…ನಾನು ತಿನ್ನಬಹುದು, ನೀರು ಕುಡಿಯಬಹುದು.",
+   "hi": "…मैं खा सकता हूँ, पानी पी सकता हूँ।"
+  },
+  "…but besides the animals, I am alone.": {
+   "es": "…pero, aparte de los animales, estoy solo.",
+   "zh": "……可是除了动物，我孤身一人。",
+   "kn": "…ಆದರೆ ಪ್ರಾಣಿಗಳನ್ನು ಬಿಟ್ಟರೆ, ನಾನು ಒಂಟಿ.",
+   "hi": "…पर जानवरों के सिवा, मैं अकेला हूँ।"
+  },
+  "…Besides, I feel empty. I saw the Servants, and they have graced the land for the Goddess. I did not see her.": {
+   "es": "…Además, me siento vacío. Vi a los Servidores, y han bendecido la tierra para la Diosa. A ella no la vi.",
+   "zh": "……而且，我感到空虚。我见到了侍者们，他们为女神恩泽了这片土地。可我没有见到她。",
+   "kn": "…ಅಷ್ಟೇ ಅಲ್ಲ, ನನಗೆ ಒಳಗೆ ಏನೂ ಅನಿಸುತ್ತಿಲ್ಲ. ನಾನು ಸೇವಕರನ್ನು ಕಂಡೆ, ಅವರು ದೇವಿಗಾಗಿ ಈ ನೆಲವನ್ನು ಹರಸಿದರು. ಆದರೆ ನಾನು ಅವಳನ್ನು ಕಾಣಲಿಲ್ಲ.",
+   "hi": "…इसके अलावा, भीतर से खालीपन लगता है। मैंने सेवकों को देखा, और उन्होंने देवी के लिए धरती पर कृपा बरसाई। पर मैंने उसे नहीं देखा।"
+  },
+  "When I had nothing, I only wanted Her. Everything has been given back. She is trying to coax me away. No… I do not want all this. This is an illusion. She is all there is left.": {
+   "es": "Cuando no tenía nada, solo la quería a Ella. Todo me ha sido devuelto. Está intentando apartarme con halagos. No… no quiero todo esto. Esto es una ilusión. Ella es todo lo que queda.",
+   "zh": "当我一无所有时，我只想要她。如今一切都已归还。她想用这些把我哄走。不……我不要这一切。这是幻象。她才是仅剩的一切。",
+   "kn": "ನನ್ನ ಬಳಿ ಏನೂ ಇಲ್ಲದಿದ್ದಾಗ, ನನಗೆ ಅವಳೊಬ್ಬಳೇ ಬೇಕಿತ್ತು. ಎಲ್ಲವೂ ಮರಳಿ ಸಿಕ್ಕಿದೆ. ಅವಳು ನನ್ನನ್ನು ಓಲೈಸಿ ದೂರ ಮಾಡಲು ಯತ್ನಿಸುತ್ತಿದ್ದಾಳೆ. ಇಲ್ಲ… ನನಗೆ ಇದೆಲ್ಲ ಬೇಡ. ಇದು ಮಾಯೆ. ಉಳಿದಿರುವುದು ಅವಳೊಬ್ಬಳೇ.",
+   "hi": "जब मेरे पास कुछ नहीं था, मुझे बस वही चाहिए थी। सब कुछ लौटा दिया गया है। वह मुझे बहलाकर दूर करना चाहती है। नहीं… मुझे यह सब नहीं चाहिए। यह माया है। बस वही बची है।"
+  },
+  "…No, I do not want this. I want to see her.": {
+   "es": "…No, no quiero esto. Quiero verla.",
+   "zh": "……不，我不要这些。我想见她。",
+   "kn": "…ಇಲ್ಲ, ನನಗೆ ಇದು ಬೇಡ. ನಾನು ಅವಳನ್ನು ನೋಡಬೇಕು.",
+   "hi": "…नहीं, मुझे यह नहीं चाहिए। मैं उसे देखना चाहता हूँ।"
+  },
+  "Kiriya… come, my son.": {
+   "es": "Kiriya… ven, hijo mío.",
+   "zh": "基里亚……来吧，我的孩子。",
+   "kn": "ಕಿರಿಯಾ… ಬಾ, ನನ್ನ ಮಗನೇ.",
+   "hi": "किरिया… आओ, मेरे बेटे।"
+  },
+  "You have called out for me for many days. Today, you have met the Brothers and I. You have always been ours to look after.": {
+   "es": "Me has llamado durante muchos días. Hoy nos has conocido, a los Hermanos y a mí. Siempre has estado a nuestro cuidado.",
+   "zh": "你呼唤我已有许多天。今天，你见到了众兄弟，也见到了我。你一直都在我们的守护之下。",
+   "kn": "ಹಲವು ದಿನಗಳಿಂದ ನೀನು ನನ್ನನ್ನು ಕೂಗಿ ಕರೆದಿರುವೆ. ಇಂದು ನೀನು ಸಹೋದರರನ್ನೂ ನನ್ನನ್ನೂ ಕಂಡಿರುವೆ. ನೀನು ಯಾವಾಗಲೂ ನಮ್ಮ ಆರೈಕೆಯಲ್ಲೇ ಇದ್ದವನು.",
+   "hi": "तुमने कई दिनों से मुझे पुकारा है। आज तुम भाइयों से और मुझसे मिल चुके हो। तुम हमेशा से हमारी देखरेख में रहे हो।"
+  },
+  "My child, the day has come. But your people have left. The land is flourishing, but you are what remains of my children. What is it you want?": {
+   "es": "Hijo mío, el día ha llegado. Pero tu gente se ha ido. La tierra florece, pero tú eres lo que queda de mis hijos. ¿Qué es lo que deseas?",
+   "zh": "我的孩子，这一天终于来了。可你的族人已经离去。土地正在繁茂，而你是我仅剩的孩子。你想要什么？",
+   "kn": "ನನ್ನ ಮಗುವೇ, ಆ ದಿನ ಬಂದಿದೆ. ಆದರೆ ನಿನ್ನ ಜನರು ಹೊರಟುಹೋಗಿದ್ದಾರೆ. ನೆಲ ಸಮೃದ್ಧವಾಗಿದೆ, ಆದರೆ ನನ್ನ ಮಕ್ಕಳಲ್ಲಿ ಉಳಿದಿರುವವನು ನೀನೊಬ್ಬನೇ. ನಿನಗೆ ಏನು ಬೇಕು?",
+   "hi": "मेरे बच्चे, वह दिन आ गया है। पर तुम्हारे लोग चले गए हैं। धरती लहलहा रही है, पर मेरे बच्चों में से बस तुम ही बचे हो। तुम क्या चाहते हो?"
+  },
+  "Nothing": {
+   "es": "Nada",
+   "zh": "什么都不要",
+   "kn": "ಏನೂ ಬೇಡ",
+   "hi": "कुछ नहीं"
+  },
+  "Actually…": {
+   "es": "En realidad…",
+   "zh": "其实……",
+   "kn": "ನಿಜ ಹೇಳಬೇಕೆಂದರೆ…",
+   "hi": "दरअसल…"
+  },
+  "Mother, I feel as if there is much more to ask from you.": {
+   "es": "Madre, siento que hay mucho más que pedirte.",
+   "zh": "母亲，我觉得还有很多想向你祈求的。",
+   "kn": "ತಾಯಿ, ನಿನ್ನಿಂದ ಇನ್ನೂ ಬಹಳಷ್ಟು ಕೇಳಬೇಕಿದೆ ಎನಿಸುತ್ತದೆ.",
+   "hi": "माँ, मुझे लगता है कि तुमसे माँगने को अभी बहुत कुछ है।"
+  },
+  "Hm? Is it so? I see. You are clouded, and you do not know what to ask yet. I shall grant time to you. Come back when you deem fit.": {
+   "es": "¿Mm? ¿Es así? Ya veo. Estás nublado y todavía no sabes qué pedir. Te concederé tiempo. Vuelve cuando lo creas conveniente.",
+   "zh": "嗯？是吗？我明白了。你心中迷雾未散，还不知道该求什么。我会给你时间。等你觉得时机到了，再来吧。",
+   "kn": "ಓ? ಹಾಗೆಯೇ? ಅರ್ಥವಾಯಿತು. ನಿನ್ನ ಮನಸ್ಸು ಮಸುಕಾಗಿದೆ, ಏನು ಕೇಳಬೇಕೆಂದು ನಿನಗಿನ್ನೂ ತಿಳಿದಿಲ್ಲ. ನಿನಗೆ ಸಮಯ ಕೊಡುವೆನು. ನಿನಗೆ ಸರಿ ಎನಿಸಿದಾಗ ಮತ್ತೆ ಬಾ.",
+   "hi": "ओह? ऐसा है? समझी। तुम्हारा मन धुंधला है, और तुम अभी नहीं जानते कि क्या माँगना है। मैं तुम्हें समय देती हूँ। जब ठीक लगे, लौट आना।"
+  },
+  "Mother, I saw you all in my lowest. I have lived more than one will because of this. I need nothing more.": {
+   "es": "Madre, os vi a todos en mi momento más bajo. Gracias a ello he vivido más de lo que nadie vivirá. No necesito nada más.",
+   "zh": "母亲，在我最低落的时候，我见到了你们。因此，我此生所经历的已胜过任何人。我别无所求。",
+   "kn": "ತಾಯಿ, ನನ್ನ ಅತ್ಯಂತ ಕಷ್ಟದ ಕಾಲದಲ್ಲಿ ನಾನು ನಿಮ್ಮೆಲ್ಲರನ್ನೂ ಕಂಡೆ. ಇದರಿಂದಾಗಿ ಯಾರೂ ಬದುಕದಷ್ಟು ನಾನು ಬದುಕಿದ್ದೇನೆ. ನನಗೆ ಇನ್ನೇನೂ ಬೇಡ.",
+   "hi": "माँ, अपने सबसे बुरे समय में मैंने तुम सबको देखा। इसी कारण मैंने उतना जिया है जितना कोई कभी नहीं जिएगा। मुझे और कुछ नहीं चाहिए।"
+  },
+  "All I wish is to serve you, my Goddess of the Land, just as you had.": {
+   "es": "Lo único que deseo es servirte, mi Diosa de la Tierra, como tú me serviste.",
+   "zh": "我只愿侍奉你，我的大地女神，就像你曾经照看我一样。",
+   "kn": "ನನ್ನ ಭೂದೇವಿಯೇ, ನೀನು ನನ್ನನ್ನು ಕಾಪಾಡಿದಂತೆಯೇ ನಿನ್ನ ಸೇವೆ ಮಾಡುವುದೊಂದೇ ನನ್ನ ಆಸೆ.",
+   "hi": "मेरी धरती की देवी, जैसे तुमने मेरा ध्यान रखा, वैसे ही मैं बस तुम्हारी सेवा करना चाहता हूँ।"
+  },
+  "My son, you amuse me.": {
+   "es": "Hijo mío, me diviertes.",
+   "zh": "我的孩子，你真有趣。",
+   "kn": "ನನ್ನ ಮಗನೇ, ನೀನು ನನಗೆ ಮುದ ನೀಡುತ್ತೀಯ.",
+   "hi": "मेरे बेटे, तुम मुझे आनंदित करते हो।"
+  },
+  "Do as I say, and you may stay with me.": {
+   "es": "Haz lo que te digo y podrás quedarte conmigo.",
+   "zh": "照我说的做，你便可以留在我身边。",
+   "kn": "ನಾನು ಹೇಳಿದಂತೆ ಮಾಡು, ನೀನು ನನ್ನೊಂದಿಗೇ ಇರಬಹುದು.",
+   "hi": "जैसा मैं कहूँ वैसा करो, और तुम मेरे साथ रह सकते हो।"
+  },
+  "The land, She and I are one…": {
+   "es": "La tierra, Ella y yo somos uno…",
+   "zh": "大地、她与我，合而为一……",
+   "kn": "ಈ ನೆಲ, ಅವಳು ಮತ್ತು ನಾನು ಒಂದೇ…",
+   "hi": "धरती, वह और मैं एक हैं…"
+  },
+  "Mother!": {
+   "es": "¡Madre!",
+   "zh": "母亲！",
+   "kn": "ತಾಯಿ!",
+   "hi": "माँ!"
+  },
+  "Oh, Goddess of all!": {
+   "es": "¡Oh, Diosa de todo!",
+   "zh": "哦，万物的女神！",
+   "kn": "ಓ, ಎಲ್ಲರ ಅಮ್ಮ!",
+   "hi": "ओ, सबकी माँ!"
+  },
+  "We are one.": {
+   "es": "Somos uno.",
+   "zh": "我们合而为一。",
+   "kn": "ನಾವು ಒಂದೇ.",
+   "hi": "हम एक हैं।"
+  },
+  "Text speed": {
+   "es": "Velocidad del texto",
+   "hi": "पाठ की गति",
+   "zh": "文字速度",
+   "kn": "ಪಠ್ಯದ ವೇಗ"
+  },
+  "Slower": {
+   "es": "Más lento",
+   "hi": "धीमा",
+   "zh": "更慢",
+   "kn": "ನಿಧಾನ"
+  },
+  "Faster": {
+   "es": "Más rápido",
+   "hi": "तेज़",
+   "zh": "更快",
+   "kn": "ವೇಗವಾಗಿ"
+  },
+  "Very slow": {
+   "es": "Muy lento",
+   "hi": "बहुत धीमा",
+   "zh": "很慢",
+   "kn": "ತುಂಬಾ ನಿಧಾನ"
+  },
+  "Slow": {
+   "es": "Lento",
+   "hi": "धीमा",
+   "zh": "慢",
+   "kn": "ನಿಧಾನ"
+  },
+  "Fast": {
+   "es": "Rápido",
+   "hi": "तेज़",
+   "zh": "快",
+   "kn": "ವೇಗ"
+  },
+  "Very fast": {
+   "es": "Muy rápido",
+   "hi": "बहुत तेज़",
+   "zh": "很快",
+   "kn": "ತುಂಬಾ ವೇಗ"
+  },
+  "Voices for every line in every language: Kiriya, the Goddess and the Guardians each have their own.": {
+   "es": "Voces para cada línea en todos los idiomas: Kiriya, la Diosa y los Guardianes tienen cada uno la suya.",
+   "hi": "हर भाषा में हर पंक्ति के लिए आवाज़: किरिया, देवी और रक्षकों की अपनी-अपनी आवाज़ है।",
+   "zh": "每种语言的每一句都有配音：基里亚、女神和守护者各有自己的声音。",
+   "kn": "ಪ್ರತಿ ಭಾಷೆಯ ಪ್ರತಿ ಸಾಲಿಗೂ ಧ್ವನಿ: ಕಿರಿಯಾ, ದೇವಿ ಮತ್ತು ರಕ್ಷಕರಿಗೆ ತಮ್ಮದೇ ಆದ ಧ್ವನಿ ಇದೆ."
+  },
+  "Scenes": {
+   "es": "Escenas",
+   "hi": "दृश्य",
+   "zh": "场景",
+   "kn": "ದೃಶ್ಯಗಳು"
+  },
+  "Jump to any scene. The story is set up as if you had played up to it.": {
+   "es": "Salta a cualquier escena. La historia se prepara como si hubieras jugado hasta allí.",
+   "hi": "किसी भी दृश्य पर जाएँ। कहानी ऐसे तैयार होती है जैसे आपने वहाँ तक खेला हो।",
+   "zh": "跳到任意场景。故事会像你已经玩到那里一样准备好。",
+   "kn": "ಯಾವುದೇ ದೃಶ್ಯಕ್ಕೆ ಹೋಗಿ. ನೀವು ಅಲ್ಲಿಯವರೆಗೆ ಆಡಿದಂತೆ ಕಥೆ ಸಿದ್ಧವಾಗುತ್ತದೆ."
+  },
+  "Title screen": {
+   "es": "Pantalla de inicio",
+   "hi": "शीर्षक स्क्रीन",
+   "zh": "标题画面",
+   "kn": "ಶೀರ್ಷಿಕೆ ಪರದೆ"
+  },
+  "Chapter 1": {
+   "es": "Capítulo 1",
+   "hi": "अध्याय 1",
+   "zh": "第一章",
+   "kn": "ಅಧ್ಯಾಯ 1"
+  },
+  "The Sky": {
+   "es": "El cielo",
+   "hi": "आकाश",
+   "zh": "天空",
+   "kn": "ಆಕಾಶ"
+  },
+  "The Land Returns": {
+   "es": "La tierra regresa",
+   "hi": "धरती लौट आई",
+   "zh": "大地归来",
+   "kn": "ಭೂಮಿ ಮರಳಿತು"
+  },
+  "The Goddess": {
+   "es": "La Diosa",
+   "hi": "देवी",
+   "zh": "女神",
+   "kn": "ದೇವಿ"
+  },
+  "We Are the Goddess": {
+   "es": "Somos la Diosa",
+   "hi": "हम ही देवी हैं",
+   "zh": "我们就是女神",
+   "kn": "ನಾವೇ ದೇವಿ"
+  },
+  "The End (out of tries)": {
+   "es": "Fin (sin intentos)",
+   "hi": "समाप्त (मौक़े ख़त्म)",
+   "zh": "完（机会用完）",
+   "kn": "ಮುಕ್ತಾಯ (ಅವಕಾಶಗಳು ಮುಗಿದವು)"
+  },
+  "Settings": {
+   "es": "Ajustes",
+   "hi": "सेटिंग्स",
+   "zh": "设置",
+   "kn": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
+  },
+  "Close": {
+   "es": "Cerrar",
+   "hi": "बंद करें",
+   "zh": "关闭",
+   "kn": "ಮುಚ್ಚಿ"
+  },
+  "Text": {
+   "es": "Texto",
+   "hi": "पाठ",
+   "zh": "文字",
+   "kn": "ಪಠ್ಯ"
+  },
+  "Sound & comfort": {
+   "es": "Sonido y comodidad",
+   "hi": "आवाज़ और आराम",
+   "zh": "声音与舒适",
+   "kn": "ಧ್ವನಿ ಮತ್ತು ಆರಾಮ"
+  },
+  "Beginning": {
+   "es": "Comienzo",
+   "hi": "शुरुआत",
+   "zh": "开始",
+   "kn": "ಆರಂಭ"
+  },
+  "Ending": {
+   "es": "Final",
+   "hi": "अंत",
+   "zh": "结局",
+   "kn": "ಅಂತ್ಯ"
+  }
+ },
+ "answers": {
+  "ram": {
+   "es": [
+    "loro",
+    "papagayo",
+    "cotorra",
+    "perico"
+   ],
+   "zh": [
+    "鹦鹉"
+   ],
+   "kn": [
+    "ಗಿಳಿ",
+    "ಗಿಣಿ"
+   ],
+   "hi": [
+    "तोता",
+    "सुग्गा",
+    "सुआ"
+   ]
+  },
+  "tiger": {
+   "es": [
+    "aguja",
+    "aguja e hilo",
+    "aguja y hilo",
+    "hilo y aguja"
+   ],
+   "zh": [
+    "针",
+    "针线",
+    "针和线",
+    "线和针"
+   ],
+   "kn": [
+    "ಸೂಜಿ",
+    "ಸೂಜಿ ದಾರ",
+    "ಸೂಜಿ ಮತ್ತು ದಾರ",
+    "ದಾರ ಮತ್ತು ಸೂಜಿ"
+   ],
+   "hi": [
+    "सुई",
+    "सुई धागा",
+    "सुई और धागा",
+    "धागा और सुई",
+    "सुई-धागा"
+   ]
+  },
+  "dolphin": {
+   "es": [
+    "peine",
+    "cepillo",
+    "cepillo de pelo",
+    "cepillo para el pelo"
+   ],
+   "zh": [
+    "梳子",
+    "梳",
+    "发梳",
+    "头梳",
+    "发刷"
+   ],
+   "kn": [
+    "ಬಾಚಣಿಗೆ",
+    "ಬಾಚಣಿಕೆ",
+    "ಹಣಿಗೆ"
+   ],
+   "hi": [
+    "कंघी",
+    "कंघा",
+    "ब्रश",
+    "हेयर ब्रश",
+    "बालों का ब्रश"
+   ]
+  },
+  "eagle": {
+   "es": [
+    "coco"
+   ],
+   "zh": [
+    "椰子"
+   ],
+   "kn": [
+    "ತೆಂಗಿನಕಾಯಿ",
+    "ತೆಂಗಿನ ಕಾಯಿ",
+    "ತೆಂಗು",
+    "ಕೊಬ್ಬರಿ"
+   ],
+   "hi": [
+    "नारियल",
+    "नारियल का फल"
+   ]
+  },
+  "bull": {
+   "es": [
+    "tiempo"
+   ],
+   "zh": [
+    "时间",
+    "光阴",
+    "时光"
+   ],
+   "kn": [
+    "ಸಮಯ",
+    "ಕಾಲ"
+   ],
+   "hi": [
+    "समय",
+    "वक्त",
+    "वक़्त",
+    "काल"
+   ]
+  },
+  "dog": {
+   "es": [
+    "sal"
+   ],
+   "zh": [
+    "盐"
+   ],
+   "kn": [
+    "ಉಪ್ಪು"
+   ],
+   "hi": [
+    "नमक",
+    "नून"
+   ]
+  }
+ },
+ "voices": {
+  "en": {
+   "00031316": 1,
+   "0659fc20": 1,
+   "113baab6": 1,
+   "126da937": 1,
+   "1859343a": 1,
+   "1ac18525": 1,
+   "1b863847": 1,
+   "1c59eb64": 1,
+   "207b671b": 1,
+   "20878c0b": 1,
+   "216d0dde": 1,
+   "25d541ec": 1,
+   "27fff181": 1,
+   "2e799527": 1,
+   "41edbf76": 1,
+   "43d6e7a9": 1,
+   "44a96bc4": 1,
+   "45124225": 1,
+   "48308ea9": 1,
+   "4d149bd9": 1,
+   "4e7a0fc7": 1,
+   "52b249c6": 1,
+   "52bf323c": 1,
+   "53b76595": 1,
+   "5affec17": 1,
+   "66ae33c0": 1,
+   "68a5cb2b": 1,
+   "68da9321": 1,
+   "6b4d331e": 1,
+   "71bb5a03": 1,
+   "72171de8": 1,
+   "72dbac8e": 1,
+   "74fb88aa": 1,
+   "77c4eefa": 1,
+   "7e7ff5eb": 1,
+   "7f6476a2": 1,
+   "81072707": 1,
+   "82159c3e": 1,
+   "84aea824": 1,
+   "86394b65": 1,
+   "890ffc10": 1,
+   "8fddd487": 1,
+   "a1daf42c": 1,
+   "a3ec6520": 1,
+   "a5c7b3b0": 1,
+   "a7c78cb6": 1,
+   "a8cf969a": 1,
+   "abe10897": 1,
+   "b1b8a156": 1,
+   "be7d76c2": 1,
+   "c2d5bc49": 1,
+   "c5637ac1": 1,
+   "c63bf3a0": 1,
+   "c884a88a": 1,
+   "cb15ab89": 1,
+   "cc3be162": 1,
+   "d22182cd": 1,
+   "d5d401bb": 1,
+   "d8522158": 1,
+   "de073393": 1,
+   "de43033a": 1,
+   "e0ad433d": 1,
+   "e261c090": 1,
+   "e8405790": 1,
+   "eb6fca43": 1,
+   "ecaeb4b8": 1,
+   "efdaef65": 1,
+   "f13e8c1b": 1,
+   "f4007812": 1,
+   "fcfafb86": 1
+  },
+  "es": {
+   "01c77180": 1,
+   "03e7926b": 1,
+   "0432aa2a": 1,
+   "04499609": 1,
+   "061164b8": 1,
+   "073553b7": 1,
+   "09e7d525": 1,
+   "0aa2dea5": 1,
+   "0b736095": 1,
+   "12aca146": 1,
+   "168ff3fa": 1,
+   "17e2675a": 1,
+   "1e216007": 1,
+   "20e88297": 1,
+   "2301253a": 1,
+   "23871c51": 1,
+   "2730e76e": 1,
+   "2ee3b64d": 1,
+   "2fbedb5a": 1,
+   "349f2dce": 1,
+   "397ad37d": 1,
+   "44a27f9b": 1,
+   "4a6734a9": 1,
+   "4b9a7182": 1,
+   "4ea2df1c": 1,
+   "53f12d6e": 1,
+   "5857ffff": 1,
+   "58b7eadb": 1,
+   "5bafe29a": 1,
+   "631cfe87": 1,
+   "669066bb": 1,
+   "68894f16": 1,
+   "69955a71": 1,
+   "6d14b5ee": 1,
+   "826b9ef7": 1,
+   "86df3368": 1,
+   "89f96af8": 1,
+   "8a585e25": 1,
+   "8e006347": 1,
+   "9206bf47": 1,
+   "92f98ab4": 1,
+   "942cbbb4": 1,
+   "97aa2c73": 1,
+   "9a60e18d": 1,
+   "9a9056e9": 1,
+   "a0f0ae8f": 1,
+   "a3270d07": 1,
+   "a4fe21ba": 1,
+   "a85f6232": 1,
+   "afa795bb": 1,
+   "b83b9452": 1,
+   "bb9497ae": 1,
+   "bbe2b485": 1,
+   "bf87ecf8": 1,
+   "c60edc99": 1,
+   "c87d9304": 1,
+   "d01e876a": 1,
+   "d1c588d8": 1,
+   "d249b26a": 1,
+   "d3261952": 1,
+   "d78c02de": 1,
+   "d7a88c64": 1,
+   "d9417090": 1,
+   "db2ed0cc": 1,
+   "e53d994b": 1,
+   "e554dad0": 1,
+   "f448274a": 1,
+   "f8646645": 1,
+   "f9d66d42": 1,
+   "fd356abc": 1
+  },
+  "hi": {
+   "013ae1c0": 1,
+   "0143fc97": 1,
+   "017755e3": 1,
+   "0538dcfc": 1,
+   "0d396a31": 1,
+   "10b2a023": 1,
+   "129e164f": 1,
+   "184b021f": 1,
+   "19563610": 1,
+   "1f2a31a6": 1,
+   "230a7020": 1,
+   "238bf07f": 1,
+   "25e8dbe0": 1,
+   "2db6fda3": 1,
+   "33e16734": 1,
+   "3571c8a0": 1,
+   "3930cc2f": 1,
+   "3954de2f": 1,
+   "39ed6531": 1,
+   "3b31db0d": 1,
+   "3d44be8e": 1,
+   "4b31f5f9": 1,
+   "4b3b0159": 1,
+   "4c55fb18": 1,
+   "503a68e4": 1,
+   "521013c1": 1,
+   "5eeb4d01": 1,
+   "62ca80b2": 1,
+   "65560b37": 1,
+   "655ff77f": 1,
+   "664947bf": 1,
+   "6e9eaac5": 1,
+   "7422cae4": 1,
+   "796ffc30": 1,
+   "7ff069f2": 1,
+   "84a1d0e9": 1,
+   "84e71d46": 1,
+   "882a6d8d": 1,
+   "89ce1640": 1,
+   "8f770ecd": 1,
+   "9a9e93fc": 1,
+   "9c979cfc": 1,
+   "9ea9d809": 1,
+   "9f11ffcd": 1,
+   "a0ed5944": 1,
+   "a4072636": 1,
+   "a7af2133": 1,
+   "ab86c031": 1,
+   "ae5a517f": 1,
+   "af275aab": 1,
+   "b14d0076": 1,
+   "b4e82693": 1,
+   "b62be963": 1,
+   "b6b0e425": 1,
+   "b89e1b98": 1,
+   "bc02a3f5": 1,
+   "bd0ee77b": 1,
+   "cd166cf7": 1,
+   "cfa1c93e": 1,
+   "d6165a27": 1,
+   "d7948ac6": 1,
+   "d7c52bcd": 1,
+   "dd6d4580": 1,
+   "e542bc61": 1,
+   "e54f8df5": 1,
+   "ea31baf4": 1,
+   "ea765543": 1,
+   "eec1fb91": 1,
+   "f3519a60": 1,
+   "f43f3cde": 1
+  },
+  "kn": {
+   "0179122b": 1,
+   "0716273c": 1,
+   "09c8d8d5": 1,
+   "0bdbd348": 1,
+   "0c83640b": 1,
+   "12d760a2": 1,
+   "155c78ff": 1,
+   "16e6791c": 1,
+   "1a3e0a0d": 1,
+   "2232f709": 1,
+   "23747a01": 1,
+   "2496be90": 1,
+   "2691fb11": 1,
+   "2d5d5b1b": 1,
+   "2f17b4aa": 1,
+   "3643e1b5": 1,
+   "3702db26": 1,
+   "3df48114": 1,
+   "40b7c065": 1,
+   "44fd2838": 1,
+   "50ef452e": 1,
+   "534998ef": 1,
+   "5a757b82": 1,
+   "5ea4e442": 1,
+   "619008d4": 1,
+   "628544ea": 1,
+   "66ba08dc": 1,
+   "69785cb0": 1,
+   "6b6d4fb6": 1,
+   "6d6608f1": 1,
+   "6f2be873": 1,
+   "71e50c32": 1,
+   "7847c573": 1,
+   "7a3063e6": 1,
+   "7fa600e5": 1,
+   "81439454": 1,
+   "814fcf76": 1,
+   "82d8fb0f": 1,
+   "8b4ca2c4": 1,
+   "8e1c1c58": 1,
+   "a1277b62": 1,
+   "ae83c188": 1,
+   "b07b6609": 1,
+   "b0fcbc52": 1,
+   "b7f01c83": 1,
+   "b888821e": 1,
+   "ba09f40c": 1,
+   "bd4f6b24": 1,
+   "bf9d7f06": 1,
+   "c11ca519": 1,
+   "c3fcb3b4": 1,
+   "c8db3658": 1,
+   "c96e3bcf": 1,
+   "cabc96c3": 1,
+   "cb56ea65": 1,
+   "cd157c8f": 1,
+   "d1bfc160": 1,
+   "d264241d": 1,
+   "d2bac69f": 1,
+   "eaf860d7": 1,
+   "eba8ea94": 1,
+   "eeb69c0c": 1,
+   "f15c6cbc": 1,
+   "f20dbb9b": 1,
+   "f51f5c03": 1,
+   "f5ec7295": 1,
+   "f8b2dd52": 1,
+   "fb01abf2": 1,
+   "fe29f120": 1,
+   "ff8fb5f4": 1
+  },
+  "zh": {
+   "009f7bf5": 1,
+   "022793b0": 1,
+   "0276b1fe": 1,
+   "08267ec2": 1,
+   "091f95cf": 1,
+   "0cb2be6f": 1,
+   "0e1c4a16": 1,
+   "0e2d029b": 1,
+   "1300e843": 1,
+   "151093dc": 1,
+   "20ba7ee4": 1,
+   "2453a7f1": 1,
+   "24726d10": 1,
+   "30863f0a": 1,
+   "30ab83f7": 1,
+   "31a67ede": 1,
+   "346e9334": 1,
+   "3495f29b": 1,
+   "35150c0c": 1,
+   "3d0a54ca": 1,
+   "42d6b562": 1,
+   "47fe90e4": 1,
+   "48428d09": 1,
+   "493d4617": 1,
+   "49de0366": 1,
+   "4c2614a4": 1,
+   "4cda1df4": 1,
+   "4f65f248": 1,
+   "548e1273": 1,
+   "57a83e80": 1,
+   "585e670e": 1,
+   "589ca880": 1,
+   "5ab3bd95": 1,
+   "5dac5f6d": 1,
+   "5e1fe454": 1,
+   "612eb7bf": 1,
+   "618ff10f": 1,
+   "67c0f2d4": 1,
+   "68d4e78d": 1,
+   "69d1fc87": 1,
+   "751f6c5d": 1,
+   "75a73f3e": 1,
+   "7c6489e5": 1,
+   "83ebb9cf": 1,
+   "8953bb3d": 1,
+   "8dc835e9": 1,
+   "92eca9aa": 1,
+   "9704ab8a": 1,
+   "9af0d986": 1,
+   "9bc69dbf": 1,
+   "a48f5cf2": 1,
+   "aac9ad66": 1,
+   "ad0d08ea": 1,
+   "aff5813f": 1,
+   "b7c89c53": 1,
+   "b97305d1": 1,
+   "b9b06c69": 1,
+   "bb174207": 1,
+   "cb54f165": 1,
+   "d725da1e": 1,
+   "dc0ae6d8": 1,
+   "dd0467e9": 1,
+   "e3db6cf3": 1,
+   "e43716cf": 1,
+   "ea8e3b2b": 1,
+   "eb826ce9": 1,
+   "ef25c768": 1,
+   "f0ce33a3": 1,
+   "f32df5af": 1,
+   "fa18b7cd": 1
+  }
+ }
+}
