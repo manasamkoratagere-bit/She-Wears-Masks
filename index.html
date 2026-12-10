@@ -771,6 +771,7 @@ setup.gsapLoaded = importScripts(
 setup.T = {};        /* translations: { "English line": { es, hi, zh, kn } } */
 setup.ANSWERS = {};  /* riddle answers in each language: { guardian: { lang: [...] } } */
 setup.VO = {};       /* which lines have a voice file: { lang: { hash: 1 } } */
+setup.VOICE_VERSION = "2";   /* raise this whenever voice files are replaced, so browsers fetch the new ones */
 
 /* ---- load the story data (translations, riddle answers, voice list) as JSON ----
    An asynchronous request with async/await. English is written in the passages,
@@ -866,7 +867,7 @@ setup.speak = function (text) {
   if (!setup.wantVoice()) return;
   var lang = setup.prefs.lang, key = String(text).replace(/\s+/g, " ").trim(), h = setup.hash(key);
   if (setup.VO[lang] && setup.VO[lang][h]) {               /* the game's own voice for this line */
-    var a = new Audio("audio/voice-" + lang + "/" + h + ".mp3");
+    var a = new Audio("audio/voice-" + lang + "/" + h + ".mp3?v=" + setup.VOICE_VERSION);
     setup.voAudio = a; duckMusic(true);
     var lost = function () {                               /* file missing or broken: use the device's voice instead */
       if (setup.voAudio !== a) return;
